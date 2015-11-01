@@ -1,1 +1,32 @@
 Welcome to the rapp-platform wiki! Here you can find the documentation of every package existent in RAPP Platform, as well as tutorials for utilizing the RAPP Platform.
+
+A few words about RAPP Platform + ROS + HOP and class diagram.
+
+Documentation:
+- HOP services
+- RAPP Audio Processing
+- RAPP Cognitive Exercise
+- RAPP Email
+- RAPP Face Detection
+- RAPP Knowrob wrapper
+- RAPP MySQL wrapper
+- RAPP Platform (metapackage)
+- RAPP Platform Launchers
+- RAPP Platform ROS Communications
+- RAPP QR Detection
+- RAPP Scripts
+- RAPP Speech Detection (Google API)
+- RAPP Speech Detection (Sphinx4)
+- RAPP Testing Tools
+- RAPP Text-to-speech using Espeak & Mbrola
+
+Tutorials:
+- What is the RAPP Platform? Why is it useful?
+- How to create a new RAPP Platform ROS node?
+- How to create a HOP service for a ROS service?
+- How to write the API for a HOP service?
+- How to implement an integration test?
+- How can I set-up the RAPP Platform in my PC?
+- How can I see that everything is working properly?
+- Everything is set-up and working! What now?
+- How can I contribute?
