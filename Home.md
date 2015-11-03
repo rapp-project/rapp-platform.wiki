@@ -5,7 +5,7 @@ Welcome to the rapp-platform wiki! Here you can find the documentation of every 
 Documentation:
 -
 
-- RAPP Architecture & component diagram 
+- [RAPP Architecture & component diagram](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture)
 - HOP services
 - RAPP Audio Processing
 - RAPP Cognitive Exercise
