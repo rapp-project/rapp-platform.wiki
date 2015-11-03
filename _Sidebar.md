@@ -1,9 +1,8 @@
 - [Home](https://github.com/rapp-project/rapp-platform/wiki)
 - Documentation:
  - [RAPP overall Architecture](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture)
- - HOP services
-  - [General Information](https://github.com/rapp-project/rapp-platform/wiki/HOP-Services---General-Information)
-  - RAPP HOP services
+ - [HOP services - General Information](https://github.com/rapp-project/rapp-platform/wiki/HOP-Services---General-Information)
+ - RAPP HOP services
  - RAPP Audio Processing
  - RAPP Cognitive Exercise
  - RAPP Email
