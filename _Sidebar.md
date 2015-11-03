@@ -11,7 +11,7 @@
  - RAPP Platform (metapackage)
  - RAPP Platform Launchers
  - RAPP Platform ROS Communications
- - RAPP QR Detection
+ - [RAPP QR Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-QR-Detection)
  - RAPP Scripts
  - RAPP Speech Detection (Google API)
  - RAPP Speech Detection (Sphinx4)
