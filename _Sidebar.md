@@ -1,5 +1,5 @@
 - Documentation:
- - RAPP overall Architecture
+ - [RAPP overall Architecture](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture)
  - HOP services
  - RAPP Audio Processing
  - RAPP Cognitive Exercise
