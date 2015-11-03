@@ -7,7 +7,7 @@ Documentation:
 
 - [RAPP Architecture & component diagram](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture)
 - HOP services
- - General Information
+ - [General Information](https://github.com/rapp-project/rapp-platform/wiki/HOP-Services---General-Information)
  - RAPP HOP services
 - RAPP Audio Processing
 - RAPP Cognitive Exercise
