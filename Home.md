@@ -2,7 +2,7 @@ Welcome to the rapp-platform wiki! Here you can find the documentation of every 
 
 The overall design of the RAPP Architecture is depicted in the following figure.
 
-![ ](/home/manos/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform.wiki/images/rapp_platform_architecture.png)
+![ ](images/rapp_platform_architecture.png)
 
 As evident, the RAPP ecosystem consists of two major components: the RAPP Platform (upper half) and the respective Robot Platform (bottom half). These systems are not only functionally, but also physically separated, as the Platform resides in the cloud and the Robot Platform obviously represents each robot supported by the RAPP system, constituting our architecture two layered. 
 
@@ -22,7 +22,7 @@ As obvious, KnowRob and OpenAAL are two different ontologies, intended for heter
 
 The RAPP Platform component diagram is evident in the image below.
 
-![](/home/manos/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform.wiki/images/rapp_platform_class_diagram.png) 
+![](images/rapp_platform_class_diagram.png) 
 
 Documentation:
 - HOP services
