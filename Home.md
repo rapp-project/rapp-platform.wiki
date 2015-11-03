@@ -9,21 +9,23 @@ Documentation:
 - HOP services
  - [General Information](https://github.com/rapp-project/rapp-platform/wiki/HOP-Services---General-Information)
  - RAPP HOP services
-- RAPP Audio Processing
-- RAPP Cognitive Exercise
-- RAPP Email
-- [RAPP Face Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Face-Detection)
-- RAPP Knowrob wrapper
-- RAPP MySQL wrapper
-- RAPP Platform (metapackage)
-- RAPP Platform Launchers
-- RAPP Platform ROS Communications
-- [RAPP QR Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-QR-Detection)
-- RAPP Scripts
-- RAPP Speech Detection (Google API)
-- RAPP Speech Detection (Sphinx4)
-- RAPP Testing Tools
-- RAPP Text-to-speech using Espeak & Mbrola
+- RAPP Nodes
+ - RAPP Audio Processing
+ - RAPP Cognitive Exercise
+ - RAPP Email
+ - [RAPP Face Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Face-Detection)
+ - RAPP Knowrob wrapper
+ - RAPP MySQL wrapper
+ - RAPP Platform (metapackage)
+ - RAPP Platform Launchers
+ - RAPP Platform ROS Communications
+ - [RAPP QR Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-QR-Detection)
+ - RAPP Scripts
+ - RAPP Speech Detection (Google API)
+ - RAPP Speech Detection (Sphinx4)
+ - RAPP Testing Tools
+ - RAPP Text-to-speech using Espeak & Mbrola
+- RAPP Multi threading issues
 
 Tutorials:
 - What is the RAPP Platform? Why is it useful?
