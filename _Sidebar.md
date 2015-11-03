@@ -1,4 +1,4 @@
-- [Home] https://github.com/rapp-project/rapp-platform/wiki
+- [Home](https://github.com/rapp-project/rapp-platform/wiki)
 - Documentation:
  - [RAPP overall Architecture](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture)
  - HOP services
