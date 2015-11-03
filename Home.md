@@ -10,7 +10,7 @@ Documentation:
 - RAPP Audio Processing
 - RAPP Cognitive Exercise
 - RAPP Email
-- RAPP Face Detection
+- [RAPP Face Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Face-Detection)
 - RAPP Knowrob wrapper
 - RAPP MySQL wrapper
 - RAPP Platform (metapackage)
