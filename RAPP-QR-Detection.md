@@ -9,36 +9,53 @@ A QR consists of square black and white patterns, arranged in a grid in the plan
 #ROS Services
 
 ##Face detection 
-Service URL: ```test```
+Service URL: ```/rapp/rapp_qr_detection/detect_qrs```
 
 Service type:
 ```bash
-test
+# Contains info about time and reference
+Header header
+# The image's filename to perform the detection
+string imageFilename
+---
+# Container for detected qr positions
+geometry_msgs/PointStamped[] qr_centers
+string[] qr_messages
+string error
 ``` 
 
 #Launchers
 
 ##Standard launcher
 
-Launches the **test** node and can be launched using
+Launches the **qr detection** node and can be launched using
 ```
-roslaunch test
+roslaunch rapp_qr_detection qr_detection.launch
 ```
 
 #HOP services
 
 ## URL
-```DOMAIN:9001/hop/test ```
+```DOMAIN:9001/hop/qr_detection ```
 
 ## Input / Output
 
 ```
 Input = {
- test
+ “image”: “THE_ACTUAL_IMAGE_DATA”
 }
 ```
 ```
 Output = {
-  test
+  “qrs”: [
+    {
+      “qr_x” : “QR_X”,
+      “qr_y” : “QR_Y”,
+      “message” : “MESSAGE”
+    },
+    {
+      …
+    }
+  ]
 }
 ```
