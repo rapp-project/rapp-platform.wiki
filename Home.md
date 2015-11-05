@@ -23,7 +23,7 @@ Documentation:
  - RAPP Scripts
  - RAPP Speech Detection (Google API)
  - RAPP Speech Detection (Sphinx4)
- - RAPP Testing Tools
+ - [RAPP Testing Tools](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Testing-Tools)
  - RAPP Text-to-speech using Espeak & Mbrola
 - RAPP Multi threading issues
 
