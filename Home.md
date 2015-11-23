@@ -25,7 +25,6 @@ Documentation:
  - RAPP Speech Detection (Sphinx4)
  - [RAPP Testing Tools](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Testing-Tools)
  - RAPP Text-to-speech using Espeak & Mbrola
-- RAPP Multi threading issues
 
 Tutorials:
 - What is the RAPP Platform? Why is it useful?
