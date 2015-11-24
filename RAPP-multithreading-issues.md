@@ -1,3 +1,5 @@
+#Methodology
+
 Since the RIC (or in other words the RAPP Platform) is a cloud-based service provider, it makes absolute sense for its algorithms to be able to handle multiple and concurrent requests. This requirement translates into the requirement for HOP (which receives the RPSs) and the ROS nodes to be able to handle simultaneous calls. 
 
 HOP is currently in version 3.0 and is indeed capable of receiving simultaneous calls by assigning a different thread the each service call. Next, a rosbridge socket is used for the HOP service to invoke the ROS service. ROS has a special way of treating the ROS services invocation. In general, each ROS service is handled by a single thread, i.e. if two simultaneous calls arrive the one will be served and the other will wait in queue.
