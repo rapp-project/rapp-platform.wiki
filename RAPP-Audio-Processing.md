@@ -105,7 +105,7 @@ roslaunch rapp_audio_processing audio_processing.launch
 
 #HOP services
 
-##Set_denoise_profile RPS
+##Set denoise profile RPS
 
 The only RPS Audio Processing is the set_denoise_profile. The set_denoise_profile RPS is of type 3 since it contains a HOP service frontend, contacting a RAPP ROS service, which utilizes the SoX audio library.
 
