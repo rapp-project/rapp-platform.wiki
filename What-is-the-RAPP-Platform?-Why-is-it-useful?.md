@@ -2,8 +2,8 @@ RAPP Platform is a collection of ROS nodes and back-end processes that aim to de
 
 As stated in [Wikipedia](https://en.wikipedia.org/wiki/Cloud_robotics):
 
-```
+>
 Cloud robotics is a field of robotics that attempts to invoke cloud technologies such as cloud computing, cloud storage, and other Internet technologies centred on the benefits of converged infrastructure and shared services for robotics.
-```
+>
 
 To be continued
