@@ -8,8 +8,8 @@
  - RAPP Audio Processing
  - RAPP Cognitive Exercise
  - [RAPP Face Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Face-Detection)
- - RAPP Knowrob wrapper
- - RAPP MySQL wrapper
+ - [RAPP Knowrob wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Knowrob-wrapper)
+ - [RAPP MySQL wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-MySQL-wrapper)
  - RAPP Platform (metapackage)
  - RAPP Platform Launchers
  - RAPP Platform ROS Communications
