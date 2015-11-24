@@ -341,3 +341,90 @@ Output = {
   “error”: “”
 }
 ```
+
+##Superclasses-of RPS
+
+The superclasses_of RPS is of type 3 since it contains a HOP service frontend, contacting a RAPP ROS ontology wrapper, which performs queries to the KnowRob ontology repository. The superclasses_of RPS can be invoked using the following URL.
+
+Service URL: ```http://rapp.ee.auth.gr:9001/hop/superclasses_of```
+
+###Input/Output
+The superclasses_of RPS has two input arguments, which are the ontology class for which the superclasses must be found and the recursive flag. These are encoded in JSON format in an ASCII string representation.
+
+The superclasses_of RPS returns the superclasses of the input class in an ontology URL form. The encoding is in JSON format.
+
+```
+Input = {
+  “class”: “THE_ONTOLOGY_CLASS”
+  “recursive”: “True of False”
+}
+```
+```
+Output = {
+  “superclasses”: [ “SUPCL_URL_1”, “SUPCL_URL_2”,… , “SUPCL_URL_3” ]
+  “error”: “Possible error”
+}
+```
+###Example
+An example input for the superclasses_of RPS is
+```
+Input = {
+  “class”: “SpatialThing”
+  “recursive”: “False”
+}
+```
+
+For this specific input, the result obtained was
+
+```
+Output = {
+  “superclasses”: 
+  [ 
+    “http://www.w3.org/2002/07/owl#Thing” 
+  ]
+  “error”: “”
+}
+```
+
+##Is Sub-Superclass-of RPS
+
+The is_subsuperclass_of RPS is of type 3 since it contains a HOP service frontend, contacting a RAPP ROS ontology wrapper, which performs queries to the KnowRob ontology repository.
+
+Service URL: ```http://rapp.ee.auth.gr:9001/hop/is_subsuperclass_of```
+
+###Input/Output
+The is_subsuperclass_of RPS has three arguments, which are the parent and child ontology class, as well as the recursive flag. This is encoded in JSON format in an ASCII string representation.
+
+The is_subsuperclass_of RPS returns true if the semantic relation holds. The encoding is in JSON format.
+
+```
+Input = {
+  “parent_class”: “THE_PARENT_ONTOLOGY_CLASS”
+  “child_class”: “THE_CHILD_ONTOLOGY_CLASS”
+  “recursive”: “True of False”
+}
+```
+```
+Output = {
+  “result”: “True or False”
+  “error”: “Possible error”
+}
+```
+###Example
+An example input for the is_subsuperclass_of RPS is
+```
+Input = {
+  “parent_class”: “SpatialThing”
+  “child_class”: “Oven”
+  “recursive”: “True”
+}
+```
+
+For this specific input, the result obtained was
+
+```
+Output = {
+  “result”: “True”
+  “error”: “”
+}
+```
