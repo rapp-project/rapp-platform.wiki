@@ -9,6 +9,7 @@ Documentation:
 - HOP services
  - [General Information](https://github.com/rapp-project/rapp-platform/wiki/HOP-Services---General-Information)
  - RAPP HOP services
+- [RAPP Multithreading issues](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Multithreading-issues)
 - RAPP Nodes
  - RAPP Audio Processing
  - RAPP Cognitive Exercise
