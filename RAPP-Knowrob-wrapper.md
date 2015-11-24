@@ -301,7 +301,7 @@ The subclasses_of RPS is of type 3 since it contains a HOP service frontend, con
 
 Service URL: ```http://rapp.ee.auth.gr:9001/hop/subclasses_of```
 
-## Input/Output
+###Input/Output
 RPS input arguments description: The sublasses_of RPS has two input arguments, which are the ontology class for which the subclasses must be found and the recursive flag. These are encoded in JSON format in an ASCII string representation.
 
 The subclasses_of RPS returns the subclasses of the input class in a ontology URL form. The encoding is in JSON format.
@@ -318,7 +318,7 @@ Output = {
   “error”: “Possible error”
 }
 ```
-##Example
+###Example
 An example input for the subclasses_of RPS is
 ```
 Input = {
