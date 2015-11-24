@@ -1,0 +1,3 @@
+#Methodology
+
+The RAPP MySQL wrapper provides 25 ROS services that aid in selecting, inserting, updating or deleting information from each of the tables. It is obvious that the description of these services is trivial as they are meant solely for internal use from the rest of the nodes. Nevertheless, one of those services is exposed to a HOP service that helps an authenticated robot retrieve basic information about its user. This ROS service takes as input data the user’s username and the SQL query is of this form:
