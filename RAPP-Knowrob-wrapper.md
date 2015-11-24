@@ -295,28 +295,49 @@ roslaunch rapp_knowrob_wrapper knowrob_wrapper.launch
 
 #HOP services
 
-## URL
-```DOMAIN:9001/hop/face_detection ```
+##Subclasses-of RPS
 
-## Input / Output
+The subclasses_of RPS is of type 3 since it contains a HOP service frontend, contacting a RAPP ROS ontology wrapper, which performs queries to the KnowRob ontology repository. The get subclass of RPS can be invoked using the following URL.
+
+Service URL: ```http://rapp.ee.auth.gr:9001/hop/subclasses_of```
+
+## Input/Output
+RPS input arguments description: The sublasses_of RPS has two input arguments, which are the ontology class for which the subclasses must be found and the recursive flag. These are encoded in JSON format in an ASCII string representation.
+
+The subclasses_of RPS returns the subclasses of the input class in a ontology URL form. The encoding is in JSON format.
 
 ```
 Input = {
-  “image”: “THE_ACTUAL_IMAGE_DATA”
+  “class”: “THE_ONTOLOGY_CLASS”
+  “recursive”: “True of False”
 }
 ```
 ```
 Output = {
-  “faces”: [
-    {
-      “top_left_x” : “T_P_X”,
-      “top_left_y” : “T_P_Y”,
-      “bottom_right_x” : “B_R_X”,
-      “bottom_right_y” : “B_R_Y”
-    },
-    {
-      …
-    }
-  ]
+  “subclasses”: [ “SUBCL_URL_1”, “SUBCL_URL_2”,… , “SUBCL_URL_3” ]
+  “error”: “Possible error”
 }
-``
+```
+##Example
+An example input for the subclasses_of RPS is
+```
+Input = {
+  “class”: “Oven”
+  “recursive”: “False”
+}
+```
+
+For this specific input, the result obtained was
+
+```
+Output = {
+  “subclasses”: 
+  [ 
+    “http://knowrob.org/kb/knowrob.owl#Oven”, 
+    “http://knowrob.org/kb/knowrob.owl#MicrowaveOven”,
+    “http://knowrob.org/kb/knowrob.owl#RegularOven”,
+    “http://knowrob.org/kb/knowrob.owl#ToasterOven”
+  ]
+  “error”: “”
+}
+```
