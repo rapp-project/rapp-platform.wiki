@@ -44,24 +44,81 @@ Below is a detailed explanation of how the fetch, write, update and delete servi
 
 ##Fetch Data
 The general format of the service responsible for fetching data from an array is presented below.
-Service type:
+
 ```bash
-# the requested column names
+# the requested column names in the MySQL select query
 string[] req_cols
-# the where clause (in 2 dimensional array)
+# a 2 dimensional array each line of which is a where relationship in the select query
 rapp_platform_ros_communications/StringArrayMsg[] where_data
 ---
 # the resulting column names
 string[] res_cols
-#the resulting column data (in 2 dimensional array)
+#the resulting column data (in 2 dimensional array) where each line is an entry
 rapp_platform_ros_communications/StringArrayMsg[] res_data
 # possible error information
 string[] trace
 # true if successful
 std_msgs/Bool success
 ``` 
+
 ##Write Data
+The general format of the service responsible for writing data to an array is presented below.
+
+```bash
+# the to be written column names
+string[] req_cols
+# the values to be written to the above columns
+rapp_platform_ros_communications/StringArrayMsg[] req_data
+---
+# possible error information
+string[] trace
+# true if successful
+std_msgs/Bool success
+``` 
 
 ##Update Data
+The general format of the service responsible for updating data of an array is presented below.
+
+```bash
+# the to be set columns along with their new values in 'columnName=newValue' format
+string[] set_cols
+# a 2 dimensional array each line of which is a where relationship
+rapp_platform_ros_communications/StringArrayMsg[] where_data
+---
+# possible error information
+string[] trace
+# true if successful
+std_msgs/Bool success
+``` 
 
 ##Delete Data 
+The general format of the service responsible for deleting data of an array is presented below.
+
+```bash
+# a 2 dimensional array each line of which is a where relationship
+rapp_platform_ros_communications/StringArrayMsg[] where_data
+---
+# possible error information
+string[] trace
+# true if successful
+std_msgs/Bool success
+``` 
+
+##whatRappsCanRun
+This service returns what RApps can run on a robot when given the robot's model ID and it's Core Agent version.
+
+```bash
+# the robot's model id
+string model_id
+# the robot's core agent version
+string core_agent_version
+---
+# the resulting column names
+string[] res_cols
+#the resulting column data (in 2 dimensional array) where each line is an entry
+rapp_platform_ros_communications/StringArrayMsg[] res_data
+# possible error information
+string[] trace
+# true if successful
+std_msgs/Bool success
+``` 
