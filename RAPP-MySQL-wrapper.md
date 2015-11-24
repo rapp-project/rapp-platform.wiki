@@ -42,7 +42,22 @@ The URLs of the available services are shown below.
 Below is a detailed explanation of how the fetch, write, update and delete services work in general.
 
 ##Fetch Data
-
+Service type:
+```bash
+# the requested column names
+string[] req_cols
+# the where clause (in 2 dimensional array)
+rapp_platform_ros_communications/StringArrayMsg[] where_data
+---
+# the resulting column names
+string[] res_cols
+#the resulting column data (in 2 dimensional array)
+rapp_platform_ros_communications/StringArrayMsg[] res_data
+# possible error information
+string[] trace
+# true if successful
+std_msgs/Bool success
+``` 
 ##Write Data
 
 ##Update Data
