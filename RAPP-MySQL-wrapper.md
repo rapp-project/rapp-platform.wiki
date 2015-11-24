@@ -39,9 +39,11 @@ The URLs of the available services are shown below.
 /rapp/rapp_mysql_wrapper/view_users_robots_apps_fetch_data
 /rapp/rapp_mysql_wrapper/what_rapps_can_run
 ```
-Below is a detailed explanation of how the fetch, write, update and delete services work in general. Examples of how these services are called can be found in:  ```https://github.com/rapp-project/rapp-platform/blob/master/rapp_mysql_wrapper/test/mysql_wrapper/db_test.py#L217-L304```
+Below is a detailed explanation of how the fetch, write, update and delete services work in general. Examples of how these services are called can be found in:
+[https://github.com/rapp-project/rapp-platform/blob/master/rapp_mysql_wrapper/test/mysql_wrapper/db_test.py#L217-L304](https://github.com/rapp-project/rapp-platform/blob/master/rapp_mysql_wrapper/test/mysql_wrapper/db_test.py#L217-L304)
 
 ##Fetch Data
+The general format of the service responsible for fetching data from an array is presented below.
 Service type:
 ```bash
 # the requested column names
