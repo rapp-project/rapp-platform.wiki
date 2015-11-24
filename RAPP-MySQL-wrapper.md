@@ -1,8 +1,11 @@
 #Methodology
 
-The RAPP MySQL wrapper ROS node provides the means to interact with the developed MySQL database by providing 26 ROS services that aid in selecting, inserting, updating or deleting information from some of the tables of the RAPP MySQL Database. The scheme of the Database and the component diagram of the MySQL wrapper are depicted below.
+The RAPP MySQL wrapper ROS node provides the means to interact with the developed MySQL database by providing 26 ROS services that aid in selecting, inserting, updating or deleting information from some of the tables of the RAPP MySQL Database.
+The scheme of the MySQL Database is depicted below.
 
 [[images/mysql_scheme.png]]
+
+The component diagram of the MySQL wrapper is depicted below.
 [[images/mysql_wrapper_component_diagram.png]]
 
 
