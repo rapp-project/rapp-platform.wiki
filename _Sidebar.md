@@ -5,7 +5,7 @@
  - RAPP HOP services
  - [RAPP Multi threading issues](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Multithreading-issues)
 - RAPP Nodes documentation
- - RAPP Audio Processing
+ - [RAPP Audio Processing](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Audio-Processing)
  - RAPP Cognitive Exercise
  - [RAPP Face Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Face-Detection)
  - [RAPP Knowrob wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Knowrob-wrapper)
