@@ -24,10 +24,10 @@ String testType
 # The test’s name
 string test
 #The test’s type
-string testeType
+string testType
 #The test’s sub type
 string testSubType
-The test’s language
+#The test’s language
 string language
 # The test’s questions
 string[] questions
@@ -80,3 +80,99 @@ bool success
 # Possible error
 string error
 ``` 
+#HOP services
+
+##Test Selector RPS
+
+The test_selector RPS is of type 3 since it contains a HOP service frontend, contacting a RAPP ROS ontology wrapper, which performs queries to the KnowRob ontology repository. The get subclass of RPS can be invoked using the following URL.
+
+Service URL: ```http://rapp.ee.auth.gr:9001/hop/test_selector```
+
+###Input/Output
+The test_selector RPS has two arguments, which are the username of the user and the requested test type. This is encoded in JSON format in an ASCII string representation.
+
+The test_selector RPS the questions, the possible answers and the correct answers of the selected test. The encoding is in JSON format.
+
+```
+Input = {
+  “username”: “THE_USERNAME”
+  “testType”: “THE_TEST_TYPE”
+}
+```
+```
+Output = {
+  “test”: “The test’s name”
+  “testType”: “The test’s type”
+  “testSubType”: “The test’s sub type”
+  “language”: “The test’s language”
+  “questions”: “The questions of the test”
+  “answers”: “The possible answers for each question of the test”
+  “correct_answers”: “The correct answer for each question of the test”
+  “error”: “Possible error”
+}
+
+```
+###Example
+An example input for the test_selector RPS is
+```
+Input = {
+  “instance_name”: “Person_1”
+  “attribute_names”: “ArithmeticCts”
+}
+```
+
+For this specific input, the result obtained was
+
+```
+Output = {
+  “test”: “ArithmeticCts_XXXXXXX”
+  “testType”: “ArithmetiCts”
+  “testSubType”: “BasicArithmetic”
+  “language”: “en”
+  “questions”: “[How much is 2 plus 2?, How much is 5 plus 5?]”
+  “answers”: “[2,3,4,5],[7,8,9,10]”
+  “correct_answers”: “[4,10]"
+}
+```
+
+##Record user cognitive test performance RPS
+
+The record_user_cognitive_test_performance RPS is of type 3 since it contains a HOP service frontend, contacting a RAPP ROS ontology wrapper, which performs queries to the KnowRob ontology repository. The record user cognitive test performance of RPS can be invoked using the following URL.
+
+Service URL: ```http://rapp.ee.auth.gr:9001/hop/record_user_cognitive_test_performance```
+
+###Input/Output
+The record_user_cognitive_test_performance RPS has four arguments, which are the username of the user the test which was taken, the test’s type and the score achieved. This is encoded in JSON format in an ASCII string representation.
+
+The record_user_cognitive_test_performance RPS outputs only a possible error message which is empty when the query was successful. The encoding is in JSON format.
+
+```
+Input = {
+  “username”: “THE_USERNAME”
+  “test”: “THE_TEST”
+  “testType”: “THE_TEST_TYPE”
+}
+```
+```
+Output = {
+  “error”: “Possible error”
+}
+```
+
+###Example
+An example input for the record_user_cognitive_test_performance RPS is
+```
+Input = {
+  “instance_name”: “Person_1”
+  “test”: “Test1”
+  “testType”: “ArithmeticCts”
+  “score”: “90”
+}
+```
+For this specific input, the result obtained was
+
+```
+Output = {
+  “error”: 
+```
+
