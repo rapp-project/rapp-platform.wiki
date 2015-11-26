@@ -8,7 +8,7 @@ Documentation:
 - [RAPP Architecture & component diagram](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture)
 - HOP services
  - [General Information](https://github.com/rapp-project/rapp-platform/wiki/HOP-Services---General-Information)
- - RAPP HOP services
+ - [RAPP HOP services](https://github.com/rapp-project/rapp-platform/wiki/RAPP-HOP-services)
 - [RAPP Multithreading issues](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Multithreading-issues)
 - RAPP Nodes
  - [RAPP Audio Processing](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Audio-Processing)
