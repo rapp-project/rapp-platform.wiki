@@ -34,6 +34,6 @@ Tutorials:
 - [How to implement an integration test? TODO]()
 - [How can I set-up the RAPP Platform in my PC?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-set-up-the-RAPP-Platform-in-my-PC%3F)
 - [How do I launch the RAPP Platform?](https://github.com/rapp-project/rapp-platform/wiki/How-do-I-launch-the-RAPP-Platform%3F)
-- [How can I see that everything is working properly?]()
+- [How can I see that everything is working properly?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-see-that-everything-is-working-properly%3F)
 - [Everything is set-up and working! What now? TODO]()
 - [How can I contribute? TODO]()
