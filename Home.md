@@ -28,7 +28,7 @@ Documentation:
 
 Tutorials:
 - [What is the RAPP Platform? Why is it useful?](https://github.com/rapp-project/rapp-platform/wiki/What-is-the-RAPP-Platform%3F-Why-is-it-useful%3F)
-- [How to create a new RAPP Platform ROS node?]()
+- [How to create a new RAPP Platform ROS node?](https://github.com/rapp-project/rapp-platform/wiki/How-to-create-a-new-RAPP-Platform-ROS-node%3F)
 - [How to create a HOP service for a ROS service?]()
 - [How to write the API for a HOP service?]()
 - [How to implement an integration test?]()
