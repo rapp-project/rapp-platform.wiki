@@ -1,4 +1,4 @@
-HOP framework ani HOP Web Services
+HOP framework and HOP Web Services
 ---------------------------------------------------
 
 RAPP Platform web services developed using [HOP Web Broker](https://github.com/manuel-serrano/hop).
@@ -27,3 +27,16 @@ Rosbridge Server provides a WebSocket transport layer to ROS and so it allows we
 
 Furthermore, user authentication on Hop Web Services requests, is handled by Hop Web Server.
 Currently we use **HTTP-Basic-Authentication** technique for enforcing access controls to the RAPP Platform web resources.
+
+## Initiate HOP Web Services
+In order to run HOP Web Server and the registered HOP Web Services, execute  **run.sh** script located under the ```rapp-platform/rapp_web_services``` directory.
+
+```bash
+./run.sh
+```
+
+Every js file defined under the services/ directory with a .service.js extension is considered to be
+a HOP Web Service js executable file. HOP Server is responsible for registering those services, on run-time, as workers.
+
+
+**Note**: Do not change HOP Server configuration parameters, unless you know what you are doing!!

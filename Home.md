@@ -33,6 +33,7 @@ Tutorials:
 - How to write the API for a HOP service?
 - How to implement an integration test?
 - How can I set-up the RAPP Platform in my PC?
+- How do I launch the RAPP Platform?
 - How can I see that everything is working properly?
 - Everything is set-up and working! What now?
 - How can I contribute?
