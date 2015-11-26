@@ -10,7 +10,7 @@ Before describing the actual implementation, it is necessary to investigate the 
 
 The overall Speech Detection architecture utilizing the Sphinx4 library is presented in the figure below:
 
-[[]]
+[[images/sphinx_diagram.png]]
 
 As evident, two distinct parts exist: the NAO robot and RAPP Cloud part. Let’s assume that a robotic application (RApp) is deployed in the robot, which needs to perform speech detection. The first step is to invoke the Capture Audio service the Core agent provides, which in turn captures an audio file via the NAO microphones. This audio file is sent to the cloud RAPP ASR node in order to perform ASR. The most important module of the RAPP ASR is the Sphinx-4 wrapper. This node is responsible for receiving the service call data and configuring the Sphinx-4 software according to the request. The actual Sphinx-4 library is executed as a separate process and Sphinx-4 wrapper is communicating with it via sockets.
 
