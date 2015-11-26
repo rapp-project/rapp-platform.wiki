@@ -32,7 +32,7 @@ roslaunch rapp_face_detection face_detection.launch
 #HOP services
 
 ## URL
-```DOMAIN:9001/hop/face_detection ```
+```localhost:9001/hop/face_detection ```
 
 ## Input / Output
 
