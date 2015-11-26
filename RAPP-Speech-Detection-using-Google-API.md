@@ -6,7 +6,7 @@ Another limitation of the Google Speech API is that the input audio file must be
 
 The component diagram of the RAPP Speech detection system using the Google API is depicted below.
 
-insert image
+[[images/google_speech_component_diagram.png]]
 
 #ROS Services
 
