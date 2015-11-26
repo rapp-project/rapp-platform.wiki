@@ -21,13 +21,62 @@ string username
 # The test type requested
 String testType
 ---
+# The test’s name
+string test
+#The test’s type
+string testeType
+#The test’s sub type
+string testSubType
+The test’s language
+string language
 # The test’s questions
 string[] questions
 # The list of answers for each test
-string[] answers
+string[][] answers
 # The correct answers for each test
 string[] correct_answers
 # Possible error
 string error
 ``` 
 
+##Record User Performance
+This service was created in order to record the performance, meaning the score, of a user after completing a cognitive exercise test. The name of the test, its type and the user’s score are provided as input arguments. Within the service, a Unix timestamp is automatically generated. The timestamp reflects the time at which the test was performed. The service returns the name of the test performance entry that was created in the ontology.
+
+Service URL: ```/rapp/rapp_cognitive_exercise/record_user_cognitive_test_performance```
+
+Service type:
+```bash
+# Contains info about time and reference
+Header header
+# The username of the user
+string username
+# The type of the test
+string testType
+# The test which was performed
+string test
+# The score the user achieved on the test
+String score
+---
+# Container for the subclasses
+String user_cognitive_test_performance_entry
+# Possible error
+string error
+``` 
+
+##Cognitive Test creator
+This service was created in order to create a cognitive test in the special xml format required and register it to the ontology. It accepts as an input a specially formatted text file containing all the information required for the test including its type, subtype, difficulty, questions, answers etc. The service formats the above information in an xml file and registers the test along with some vital information like it’s type and difficulty setting to the ontology. The service returns a bool variable that is true if xml creation and ontology registration were successful. Any possible error is contained in the error string variable also returned.
+
+Service URL: ```/rapp/rapp_cognitive_exercise/cognitive_test_creator```
+
+Service type:
+```bash
+# Contains info about time and reference
+Header header
+# The text file containing the test information
+string inputFile
+---
+# True if test creation and registration to the ontology was successfull
+bool success
+# Possible error
+string error
+``` 
