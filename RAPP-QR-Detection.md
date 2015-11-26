@@ -36,7 +36,7 @@ roslaunch rapp_qr_detection qr_detection.launch
 #HOP services
 
 ## URL
-```DOMAIN:9001/hop/qr_detection ```
+```localhost:9001/hop/qr_detection ```
 
 ## Input / Output
 
