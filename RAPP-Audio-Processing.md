@@ -109,7 +109,7 @@ roslaunch rapp_audio_processing audio_processing.launch
 
 The only RPS Audio Processing is the set_denoise_profile. The set_denoise_profile RPS is of type 3 since it contains a HOP service frontend, contacting a RAPP ROS service, which utilizes the SoX audio library.
 
-Service URL: ```http://rapp.ee.auth.gr:9001/hop/set_noise_profile ```
+Service URL: ```localhost:9001/hop/set_noise_profile ```
 
 ###Input/Output
 The set_noise_profile RPS has three input arguments, which are the input file, the audio file type and the user. These are encoded in JSON format in an ASCII string representation.
