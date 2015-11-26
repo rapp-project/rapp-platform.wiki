@@ -39,7 +39,7 @@ string error
 
 The QR detection RPS is of type 4 since it contains a HOP service frontend that contacts a ROS node wrapper, which in turn invokes an external service. The speech detection RPS can be invoked using the following URL.
 
-Service URL: ```http://rapp.ee.auth.gr:9001/hop/speech_detection_google ```
+Service URL: ```localhost:9001/hop/speech_detection_google ```
 
 ###Input/Output
 As described, the speech detection RPS takes as input the audio file in which we desire to detect the words. The file path is encoded in JSON format in a binary string representation.
