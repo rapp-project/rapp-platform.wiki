@@ -85,7 +85,7 @@ string error
 
 The test_selector RPS is of type 3 since it contains a HOP service frontend, contacting a RAPP ROS ontology wrapper, which performs queries to the KnowRob ontology repository. The get subclass of RPS can be invoked using the following URL.
 
-Service URL: ```http://rapp.ee.auth.gr:9001/hop/test_selector```
+Service URL: ```localhost:9001/hop/test_selector```
 
 ###Input/Output
 The test_selector RPS has two arguments, which are the username of the user and the requested test type. This is encoded in JSON format in an ASCII string representation.
@@ -138,7 +138,7 @@ Output = {
 
 The record_user_cognitive_test_performance RPS is of type 3 since it contains a HOP service frontend, contacting a RAPP ROS ontology wrapper, which performs queries to the KnowRob ontology repository. The record user cognitive test performance of RPS can be invoked using the following URL.
 
-Service URL: ```http://rapp.ee.auth.gr:9001/hop/record_user_cognitive_test_performance```
+Service URL: ```localhost:9001/hop/record_user_cognitive_test_performance```
 
 ###Input/Output
 The record_user_cognitive_test_performance RPS has four arguments, which are the username of the user the test which was taken, the test’s type and the score achieved. This is encoded in JSON format in an ASCII string representation.
