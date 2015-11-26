@@ -16,24 +16,24 @@ Documentation:
  - [RAPP Face Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Face-Detection)
  - [RAPP Knowrob wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Knowrob-wrapper)
  - [RAPP MySQL wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-MySQL-wrapper)
- - RAPP Platform (metapackage)
- - RAPP Platform Launchers
- - RAPP Platform ROS Communications
+ - [RAPP Platform (metapackage)](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Platform-(metapackage))
+ - [RAPP Platform Launchers]()
+ - [RAPP Platform ROS Communications]()
  - [RAPP QR Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-QR-Detection)
- - RAPP Scripts
+ - [RAPP Scripts]()
  - [RAPP Speech Detection (Google API)](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Speech-Detection-using-Google-API)
  - [RAPP Speech Detection (Sphinx4)](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Speech-Detection-using-Sphinx)
  - [RAPP Testing Tools](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Testing-Tools)
- - RAPP Text-to-speech using Espeak & Mbrola
+ - [RAPP Text-to-speech using Espeak & Mbrola]()
 
 Tutorials:
 - [What is the RAPP Platform? Why is it useful?](https://github.com/rapp-project/rapp-platform/wiki/What-is-the-RAPP-Platform%3F-Why-is-it-useful%3F)
-- How to create a new RAPP Platform ROS node?
-- How to create a HOP service for a ROS service?
-- How to write the API for a HOP service?
-- How to implement an integration test?
-- How can I set-up the RAPP Platform in my PC?
-- How do I launch the RAPP Platform?
-- How can I see that everything is working properly?
-- Everything is set-up and working! What now?
-- How can I contribute?
+- [How to create a new RAPP Platform ROS node?]()
+- [How to create a HOP service for a ROS service?]()
+- [How to write the API for a HOP service?]()
+- [How to implement an integration test?]()
+- [How can I set-up the RAPP Platform in my PC?]()
+- [How do I launch the RAPP Platform?]()
+- [How can I see that everything is working properly?]()
+- [Everything is set-up and working! What now?]()
+- [How can I contribute?]()
