@@ -6,7 +6,7 @@ HOP is currently in version 3.0 and is indeed capable of receiving simultaneous 
 
 ROS has a special way of treating the ROS services invocation. In C++ nodes, each ROS node is handled by a single thread, i.e. if two simultaneous calls arrive the one will be served and the other will wait in queue. If the ROS node is a C++ node, a specific configuration exists that allows the node to accept a predefined number of threads. It should be made clear that we can only allow a number of threads for the whole node and not for a specific service. The number of concurrent threads a C++ node can serve is defined as a parameter in each node's configuration file. For example, in the face detection case, the parameter ```rapp_face_detection_threads``` is equal to 10 (thus 10 concurrent threads can be served). This parameter can be found here:
 
-```rapp-platform/rapp_face_detection/cfg/face_detection_params.yaml```
+> rapp-platform/rapp_face_detection/cfg/face_detection_params.yaml
 
 On the other hand, if we have a Python ROS node, this configuration is not available, but each ROS service call creates a new thread. This means that we do not have any problems regarding parallel calls but we cannot limit the number of calls as well.
 
