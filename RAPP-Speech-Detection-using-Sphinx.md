@@ -89,7 +89,7 @@ string error
 
 The speech_recognition_sphinx RPS is of type 3 since it contains a HOP service frontend, contacting a RAPP ROS node, which utilizes the Sphinx4 library. The speech_recognition_sphinx RPS can be invoked using the following URI: 
 
-Service URL: ```http://rapp.ee.auth.gr:9001/hop/speech_recognition_sphinx```
+Service URL: ```localhost:9001/hop/speech_recognition_sphinx```
 
 ###Input/Output
 The speech_recognition_sphinx RPS has several input arguments, which are encoded in JSON format in an ASCII string representation.
