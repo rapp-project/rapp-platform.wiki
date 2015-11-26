@@ -24,7 +24,7 @@ Documentation:
  - [RAPP Speech Detection (Google API)](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Speech-Detection-using-Google-API)
  - [RAPP Speech Detection (Sphinx4)](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Speech-Detection-using-Sphinx)
  - [RAPP Testing Tools](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Testing-Tools)
- - [RAPP Text-to-speech using Espeak & Mbrola]()
+ - [RAPP Text-to-speech using Espeak & Mbrola](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Text-to-speech-using-Espeak-&-Mbrola)
 
 Tutorials:
 - [What is the RAPP Platform? Why is it useful?](https://github.com/rapp-project/rapp-platform/wiki/What-is-the-RAPP-Platform%3F-Why-is-it-useful%3F)
