@@ -2,6 +2,53 @@
 
 In our case we desire a flexible speech recognition module, capable of multi-language extension and good performance on limited or generalized language models. For this reason, Sphinx-4 was selected. Since we aim for speech detection services for RApps regardless of the actual robot at hand, we decided to install Sphinx-4 in the RAPP Cloud and provide services for uploading or streaming audio, as well as configuring the ASR towards language or vocabulary-specific decisions.
 
+Before describing the actual implementation, it is necessary to investigate the Sphinx-4 configuration capabilities. In order to perform speech detection, Sphinx-4 requires: 
+
+- An acoustic model containing information about senones. Senones are short sound detectors able to represent the specific language's sound elements (phones, diphones, triphones etc.). In order to train an acoustic model for an unsupported language an abundance of data must be available. CMU Sphinx supports a number of high-quality acoustic models, including US English, German, Russian, Spanish, French, Dutch, Mexican and Mandarin.  In the RAPP case we desire multi speakers support, thus as Sphinx-4 suggests, 50 hours of dictation from 200 different speakers are necessary [ref](http://cmusphinx.sourceforge.net/wiki/tutorialam), including the knowledge of the language's phonetic structure, as well as enough time to train the model and optimize its parameters. If these resources are unavailable (which is the current case), a possibility is to utilize the US English acoustic model and perform grapheme to phoneme transformations.
+- A language model, used to restrict word search. Usually n-gram (an n-character slice of a bigger string) language models are used in order to strip non probable words during the speech detection procedure, thus minimizing the search time and optimizing the overall procedure. Sphinx-4 supports two language models: grammars and statistical language models. Statistical language models include a set of sentences from which probabilities of words and succession of words are extracted. A grammar is a more ''strict'' language model, since the ASR tries to match the input speech only to the provided sentences. In our case, we are initially interested in detecting single words from a limited vocabulary, thus no special attention was paid in the construction of a generalized Greek language model.
+- A phonetic dictionary, which essentially is a mapping from words to phones. This procedure is usually performed using G2P converters (Grapheme-to-Phoneme), such as [Phonetisaurus](https://code.google.com/p/phonetisaurus/) or [sequitur-g2p3](http://www-i6.informatik.rwth-aachen.de/web/Software/g2p.html). G2P converters are used in almost all TTSs (Text-to-Speech converters), as they require pronunciation rules to work correctly. Here, we decided to not use a G2P tool, but investigate and document the overall G2P procedure of translating Greek graphemes directly into the CMU Arpabet format (which Sphinx supports). 
+
+The overall Speech Detection architecture utilizing the Sphinx4 library is presented in the figure below:
+
+[[]]
+
+As evident, two distinct parts exist: the NAO robot and RAPP Cloud part. Let’s assume that a robotic application (RApp) is deployed in the robot, which needs to perform speech detection. The first step is to invoke the Capture Audio service the Core agent provides, which in turn captures an audio file via the NAO microphones. This audio file is sent to the cloud RAPP ASR node in order to perform ASR. The most important module of the RAPP ASR is the Sphinx-4 wrapper. This node is responsible for receiving the service call data and configuring the Sphinx-4 software according to the request. The actual Sphinx-4 library is executed as a separate process and Sphinx-4 wrapper is communicating with it via sockets.
+
+Regarding the Sphinx-4 configuration, the user is able to select the ASR language and if they desire ASR on a limited vocabulary or on a generalized one stored in the RAPP cloud. If a limited vocabulary is selected, the user can also define the language model (the sentences of the statistical language model or the grammar). The configuration task is performed by the Sphinx-4 Configuration module. There, the ASR language is retrieved and the corresponding language modules are employed (currently Greek or English). If the user has requested ASR on a limited vocabulary, the corresponding language module must feed the Limited vocabulary creator with the correct grapheme to phoneme transformations, in order to create the necessary configuration files. In the English case, this task is easy, since Sphinx-4 provides a generalized English vocabulary, which includes the words' G2P transformations. When Greek is requested, a simplified G2P method is implemented, which will be discussed next.  In the case where the user requests a generalized ASR, the predefined generalized dictionaries are used (currently only English support exists).
+
+The second major task that needs to be performed before the actual Sphinx-4 ASR is the audio preparation. This involves the employment of the **SoX** audio library utilizing the [Audio processing](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Audio-Processing) node. Then the audio file is provided to the Sphinx4 Java library and the resulting words are extracted and transmitted back to the RApp, as a response to the HOP service call.
+
+Regarding the Greek support, first a description of some basic rules of the Greek language will be presented. The Greek language is equipped with 24 letters (α-β-γ-δ-ε-ζ-η-θ-ι-κ-λ-μ-ν-ξ-ο-π-ρ-σ-τ-υ-φ-χ-ψ-ω) and 25 phonemes (α-ε-ι-ο-ου-β-γ-δ-ζ-θ-κ-λ-μ-ν-π-ρ-σ-τ-φ-χ-μπ-ντ-γκ-τσ-τζ). Phonemes are structural sound components defining a word’s acoustic properties. Some pronunciation rules the Greek language has follow:
+- Double letters are two letters that contain two phonemes. These are ξ=κ+σ and ψ=π+σ.
+- Two digit vowels are two-letter combinations that sound like a single vowel phoneme. These are αι=ε and ει=οι=υι=ι.
+- There is a special “s” letter denoted as ς, which is placed at the word’s end instead of the “normal” σ letter.
+- The common consonants are two common letter combinations that sound exactly like the single case letter. These are ββ-κκ-λλ-μμ-νν-ππ-ρρ-σσ-ττ.
+- There are some special vowel combinations (αυ & ευ) that are pronounced differently according to what letter is next. Specifically if the next letter is one of (π-τ-κ-θ-χ-σ-ξ-ψ) these are pronounced as αφ & εφ, whereas if the next letter is one of the (δ-γ-ζ-λ-ρ-μ-ν-vowel), the pronunciation is αβ & εβ.
+- A grammatical symbol is the acute accent (Greek tonos), denoting where the word is accented.
+- Another special symbol is diaeresis (e.g. ϋ). It is placed at the second letter of a two digit vowel only if it is ι or υ, and splits the two digit vowel in two phonemes.
+- There are some sigma rules, where if sigma is followed by specific letters it sounds like z. These letters are (β-γ-δ-μ-ν-λ-ρ-μπ-ντ).
+
+Finally, there are several other trivial and rare rules that we did not take under consideration in our approach.
+
+Let’s assume that some Greek words are available and we must configure the Sphinx4 library in order to perform speech recognition. These words must be converted to the Sphinx4-supported Arpabet format which contains 39 phonemes. The individual steps followed are:
+
+- Substitute upper case letters by the corresponding lower case
+- Substitute two-letter phonemes and common consonants with CMU phonemes
+- Substitute special vowel combinations
+- Substitute two digit vowels by CMU phonemes
+- Substitute special sigma rules
+- Substitute all remaining letters with CMU phonemes
+
+Some conversion examples are:
+```
+Διαίρεση    =  DH IH EH R EH S IH
+Εξαιρετικά  =  EH K S EH R EH T IH K AA
+Χάσμα       =  HH AA Z M AA
+Αυγό        =  AA V W OW
+```
+
+Then, the appropriate files are created (custom dictionary and language model) and the Sphinx4 library is configured. Then the audio pre-processing takes place, performing denoising similarly to the Google Speech Recognition module by deploying the ROS services of the Audio processing node.
+
 The RAPP Speech Detection using Sphinx component diagram is depicted in the figure.
 
 [[images/sphinx_speech_component_diagram.png]]
@@ -11,7 +58,7 @@ The RAPP Speech Detection using Sphinx component diagram is depicted in the figu
 ## Speech Recognition using Sphinx service
 The Sphinx4 ROS node provides a ROS service, dedicated to perform speech recognition.
 
-Service URL: ```/???```
+Service URL: ```/rapp/rapp_speech_detection_sphinx4/batch_speech_to_text```
 
 Service type:
 ```bash
