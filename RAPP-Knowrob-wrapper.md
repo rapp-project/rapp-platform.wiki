@@ -303,7 +303,7 @@ roslaunch rapp_knowrob_wrapper knowrob_wrapper.launch
 
 The subclasses_of RPS is of type 3 since it contains a HOP service frontend, contacting a RAPP ROS ontology wrapper, which performs queries to the KnowRob ontology repository. The get subclass of RPS can be invoked using the following URL.
 
-Service URL: ```http://rapp.ee.auth.gr:9001/hop/subclasses_of```
+Service URL: ```localhost:9001/hop/subclasses_of```
 
 ###Input/Output
 The sublasses_of RPS has two input arguments, which are the ontology class for which the subclasses must be found and the recursive flag. These are encoded in JSON format in an ASCII string representation.
@@ -350,7 +350,7 @@ Output = {
 
 The superclasses_of RPS is of type 3 since it contains a HOP service frontend, contacting a RAPP ROS ontology wrapper, which performs queries to the KnowRob ontology repository. The superclasses_of RPS can be invoked using the following URL.
 
-Service URL: ```http://rapp.ee.auth.gr:9001/hop/superclasses_of```
+Service URL: ```localhost:9001/hop/superclasses_of```
 
 ###Input/Output
 The superclasses_of RPS has two input arguments, which are the ontology class for which the superclasses must be found and the recursive flag. These are encoded in JSON format in an ASCII string representation.
@@ -394,7 +394,7 @@ Output = {
 
 The is_subsuperclass_of RPS is of type 3 since it contains a HOP service frontend, contacting a RAPP ROS ontology wrapper, which performs queries to the KnowRob ontology repository.
 
-Service URL: ```http://rapp.ee.auth.gr:9001/hop/is_subsuperclass_of```
+Service URL: ```localhost:9001/hop/is_subsuperclass_of```
 
 ###Input/Output
 The is_subsuperclass_of RPS has three arguments, which are the parent and child ontology class, as well as the recursive flag. This is encoded in JSON format in an ASCII string representation.
