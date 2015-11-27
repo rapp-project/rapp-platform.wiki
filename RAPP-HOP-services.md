@@ -18,7 +18,7 @@ and access RIC(RAPP Improvement Center) AI modules.
 | available_services                |  Returns a list of the Platform available services (up-to-date)            |
 | ontology_subclasses_of            |  Perform Ontology, subclasses-of, query                                    |
 | ontology_superclasses_of          |  Perform Ontology, superclasses-of, query                                  |
-| ontology_is_supsuperclass_of      |  Perform Ontology, is-subsuperclass-of, query                              |
+| ontology_is_subsuperclass_of      |  Perform Ontology, is-subsuperclass-of, query                              |
 | cognitive_test_chooser            |  Returns a Cognitive Exercise literal that describes the test              |
 | record_cognitive_test_performance |  Record user's performance on given Cognitive Exercise                     |
 
