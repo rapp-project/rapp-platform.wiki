@@ -1,9 +1,8 @@
-RAPP Platform
--
+##RAPP Platform
+
 Welcome to the rapp-platform wiki! Here you can find the documentation of every package existent in RAPP Platform, as well as tutorials for utilizing the RAPP Platform.
 
-Documentation:
--
+##Documentation:
 
 Theory
  - [RAPP Architecture & component diagram](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture)
