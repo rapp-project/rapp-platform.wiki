@@ -16,6 +16,7 @@ Initially, the user is authenticated against the MySQL database, in order to che
 Service URL: ```/rapp/rapp_audio_processing/set_noise_profile```
 
 Service type:
+
 ```bash
 #The stored audio file containing silence
 string noise_audio_file
@@ -26,7 +27,7 @@ string user
 ---
 #Possible error
 string error
-``` 
+```
 
 ## Denoise service
 
