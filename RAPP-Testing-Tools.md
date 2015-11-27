@@ -1,5 +1,3 @@
-# RAPP Testing Tools
-
 The RAPP Testing Tools have been developed in consideration of providing to **RAPP developers**, a system integration suite.
 While developing independent RIC modules, Web Services, Platform Agents, Robot Agents, the rapp_testing_tools package provides a way to test the integration behavior of those, in a system-wide scope.
 
