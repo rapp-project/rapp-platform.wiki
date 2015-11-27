@@ -112,7 +112,6 @@ Response Sample:
 
 
 ### Speech Detection related services.
----------------------------------------
 
 #### Denoise Audio Profile
 
@@ -216,7 +215,6 @@ the received data.
 
 
 ### Ontology related services.
-------------------------------
 
 The following Platform services give access to the Platform integrated Ontology system.
 
@@ -306,7 +304,6 @@ the received data.
 
 
 ### Text-To-Speech (tts) related services
------------------------------------------
 
 #### Text-To-Speech
 
@@ -337,7 +334,6 @@ the received data.
 
 
 ### Cognitive Exercises related services
------------------------------------------
 
 #### Cognitive-Test-Selector
 
@@ -396,7 +392,6 @@ The returned data are in *JSON* representation. A JSON.load() from client side m
 
 
 ### Health - RAPP Platform Status
----------------------------------
 
 For RAPP developers.
 
