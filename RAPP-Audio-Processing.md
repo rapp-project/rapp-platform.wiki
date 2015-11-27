@@ -1,4 +1,4 @@
-#Methodology
+# Methodology
 
 The audio processing node was created in order to perform necessary operations for the speech recognition modules to operate for all audio cases. Even though both the Google and Sphinx4 speech recognition modules were functional when the input was captured from a headset, the same did not happen with the audio captured from the NAO robot.
 
@@ -6,9 +6,9 @@ NAO is able to record a single audio file at a time (wav or ogg), either from al
 
 It is obvious that in order for the speech recognition modules to operate successfully, denoising operations must take place. Additionally, since each NAO robot creates its own noise with different spectral characteristics, a personalization effort must be performed, storing silence samples from each robot and extracting the NAO noise’s DFT coefficients. These denoising operations are offered as ROS services by the Audio Processing package. This node utilizes the SoX Unix audio library in order to perform spectral denoising, along with other custom made techniques.
 
-#ROS Services
+# ROS Services
 
-##Set noise profile service
+## Set noise profile service
 This service was created in order to store each robot’s noise profile. The service expects three inputs: a string containing the audio file, the audio type and the user that owns the robot. The supported audio types are nao_ogg, nao_wav_1_ch and nao_wav_4_ch. 
 
 Initially, the user is authenticated against the MySQL database, in order to check if they have the necessary access rights to execute speech recognition and audio processing functionalities. Then, the audio file (ogg, wav 1 or 4 channels) is converted to wav, single channel with a sampling rate of 16kHz, employing the SoX library. Finally, the noise profile is acquired using the SoX noiseprof tool and the respective file is stored in the RAPP Platform under the user’s folder.
@@ -28,7 +28,7 @@ string user
 string error
 ``` 
 
-##Denoise service
+## Denoise service
 
 This ROS service utilizes the user’s stored noise profile in order to perform spectral subtraction against the input audio signal. For this reason the SoX library is used, and specifically the noisered plugin.
 
@@ -51,7 +51,7 @@ float32 scale
 string error
 ``` 
 
-##Energy denoise service
+## Energy denoise service
 
 The energy denoise ROS service performs a signal hard gating in the time domain, based on the RMS metric (Root Mean Squared). The hard signal gating is applied in the individual sample’s power when compared with the RMS value.
 
@@ -73,7 +73,7 @@ float32 scale
 # Possible error
 string error
 ``` 
-##Detect silence service
+## Detect silence service
 
 There are cases where the captured audio files from NAO do not contain any speech. Since the recording length is limited (e.g. 3 seconds) it is possible for some cases for the actual speech to miss this critical time slot. If this happens, the detect silence service is capable of indicating this issue in order for the robot to ask again the question it was not answered.
 
@@ -94,24 +94,24 @@ bool silence
 string error
 ``` 
 
-#Launchers
+# Launchers
 
-##Standard launcher
+## Standard launcher
 
 Launches the **rapp_audio_processing** node and can be launched using
 ```
 roslaunch rapp_audio_processing audio_processing.launch
 ```
 
-#HOP services
+# HOP services
 
-##Set denoise profile RPS
+## Set denoise profile RPS
 
 The only RPS Audio Processing is the set_denoise_profile. The set_denoise_profile RPS is of type 3 since it contains a HOP service frontend, contacting a RAPP ROS service, which utilizes the SoX audio library.
 
 Service URL: ```localhost:9001/hop/set_noise_profile ```
 
-###Input/Output
+### Input/Output
 The set_noise_profile RPS has three input arguments, which are the input file, the audio file type and the user. These are encoded in JSON format in an ASCII string representation.
 
 The set_noise_profile RPS returns the success status. The encoding is in JSON format.
