@@ -3,7 +3,7 @@ The setup scripts are located in ```rapp_scripts/setup```.
 These scripts can be executed after a clean Ubuntu 14.04 installation, in order
 to install the appropriate packages and setup the environment.
 
-####Step 0 - Github installation
+#### Step 0 - Github installation
 
 Install git in order to be able to clone the repositories:
 
@@ -11,7 +11,7 @@ Install git in order to be able to clone the repositories:
 
 WARNING: At least 10 GB's of free space are recommended.
 
-####Install RAPP Platform
+#### Install RAPP Platform
 
 It is advised to execute the clean_install.sh script in a clean VM or clean system.
 
@@ -24,15 +24,15 @@ Performs:
 - installs MySQL
 - installs HOP
 
-####What you must do manually
+#### What you must do manually
 
 A new MySQL user was created with username = ```dummyUser``` and password = ```changeMe``` and was granted all on RappStore DB. It is highly recommended that you change the password and the username of the user. The username and password are stored in the file located at /etc/db_credentials. The file db_credentials is used by the RAPP platform services, be sure to update it with the correct username and password. It's first line is the username and it's second line the password.
 
-####Setup in an existing system
+#### Setup in an existing system
 
 If you want to add rapp-platform to an already existent system (Ubuntu 14.04) you should choose which setup scripts you need to execute. For example if you have MySQL install you do not need to execute ```8_mysql_install.sh```.
 
-####Scripts
+#### Scripts
 
 - ```1_system_updates.sh```: Fetches the Ubuntu 14.04 updates and installs them
 - ```2_ros_setup.sh```: Installs ROS Indigo
@@ -46,7 +46,7 @@ If you want to add rapp-platform to an already existent system (Ubuntu 14.04) yo
 - ```10_create_rapp_mysql_user.sh```: Creates a user to enable access the to database from the RAPP Platform code
 - ```11_hop_setup.sh```: Installs HOP and Bigloo, the tools providing the RAPP Platform generic services.
 
-#####NOTES:
+##### NOTES:
 
 The following notes concern the manual setup of rapp-platform (not the clean setup form our scripts):
 
