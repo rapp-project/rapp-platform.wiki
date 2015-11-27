@@ -31,9 +31,7 @@ Currently we use **HTTP-Basic-Authentication** technique for enforcing access co
 ## Initiate HOP Web Services
 In order to run HOP Web Server and the registered HOP Web Services, execute  **run.sh** script located under the ```rapp-platform/rapp_web_services``` directory.
 
-```bash
-./run.sh
-```
+> ./run.sh
 
 Every js file defined under the services/ directory with a .service.js extension is considered to be
 a HOP Web Service js executable file. HOP Server is responsible for registering those services, on run-time, as workers.
