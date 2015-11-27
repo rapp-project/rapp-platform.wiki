@@ -1,4 +1,4 @@
-#Methodology
+# Methodology
 
 For the initial Speech recognition implementation, a proof of concept approach was followed, employing the Google Speech API . This API was created to enable developers to provide web-based speech to text functionalities. There are two modes (one-shot speech and streaming) and the results are returned as a list of hypotheses, along with the most dominant one. Since the aforementioned API is for developing purposes some limitations exist, such as that the input stream cannot be longer than 10-15 seconds of audio and the requests per day cannot be more than 50 if a personal Speech API Key is used. In our implementation we use the one-shot speech functionality, meaning that an audio file must be locally stored.
 
@@ -8,40 +8,40 @@ The component diagram of the RAPP Speech detection system using the Google API i
 
 [[images/google_speech_component_diagram.png]]
 
-#ROS Services
+# ROS Services
 
 
-##Speech to text service using Goolge API
+## Speech to text service using Goolge API
 The Google Speech Recognition node provides a single ROS service.
 
 Service URL: ```/rapp/rapp_speech_detection_google/speech_to_text```
 
 Service type:
 ```bash
-# The stored audio file
+#The stored audio file
 string audio_file
-# The audio type [nao_ogg, nao_wav_1_ch, nao_wav_4_ch]
+#The audio type [nao_ogg, nao_wav_1_ch, nao_wav_4_ch]
 string audio_file_type
-# The user
+#The user
 string user
 ---
-# The words
+#The words
 string[] words
-# The confidence returned by Google
+#The confidence returned by Google
 float64 confidence
-# A list of alternative phrases returned from Google
+#A list of alternative phrases returned from Google
 string[][] alternatives
-# Possible error
+#Possible error
 string error
 ``` 
 
-##Test Selector RPS
+## Test Selector RPS
 
 The QR detection RPS is of type 4 since it contains a HOP service frontend that contacts a ROS node wrapper, which in turn invokes an external service. The speech detection RPS can be invoked using the following URL.
 
 Service URL: ```localhost:9001/hop/speech_detection_google ```
 
-###Input/Output
+### Input/Output
 As described, the speech detection RPS takes as input the audio file in which we desire to detect the words. The file path is encoded in JSON format in a binary string representation.
 
 The speech detection RPS returns as output an array of words determining the dominant guess, the confidence in a probability form and the suggested alternative sentences. The encoding is in JSON format.
@@ -67,7 +67,7 @@ Output = {
   ]
 }
 ```
-###Example
+### Example
 An example input for the speech detection RPS was created. The actual input was a flac file, having a size of 242.6 KB, where the “I want to use the Skype” sentence was recorded. For this specific input, the result obtained was:
 
 For this specific input, the result obtained was
