@@ -17,14 +17,14 @@ Service URL: ```/rapp/rapp_audio_processing/set_noise_profile```
 
 Service type:
 ```bash
-# The stored audio file containing silence
+#The stored audio file containing silence
 string noise_audio_file
-# The audio type [nao_ogg, nao_wav_1_ch, nao_wav_4_ch]
+#The audio type [nao_ogg, nao_wav_1_ch, nao_wav_4_ch]
 string audio_file_type
-# The user
+#The user
 string user
 ---
-# Possible error
+#Possible error
 string error
 ``` 
 
@@ -36,15 +36,15 @@ Service URL: ```/rapp/rapp_audio_processing/denoise```
 
 Service type:
 ```bash
-# The stored audio file containing the user’s input
+#The stored audio file containing the user’s input
 string audio_file
-# The audio type [nao_ogg, nao_wav_1_ch, nao_wav_4_ch]
+#The audio type [nao_ogg, nao_wav_1_ch, nao_wav_4_ch]
 string audio_type
-# The denoised audio file
+#The denoised audio file
 string denoised_audio_file
-# The user
+#The user
 string user
-# The denoising scale
+#The denoising scale
 float32 scale
 ---
 # Possible error
@@ -59,18 +59,18 @@ Service URL: ```/rapp/rapp_audio_processing/energy_denoise```
 
 Service type:
 ```bash
-# The stored audio file containing the user’s input
+#The stored audio file containing the user’s input
 string audio_file
-# The audio type [nao_ogg, nao_wav_1_ch, nao_wav_4_ch]
+#The audio type [nao_ogg, nao_wav_1_ch, nao_wav_4_ch]
 string audio_type
-# The denoised audio file
+#The denoised audio file
 string denoised_audio_file
-# The user
+#The user
 string user
-# The denoising scale
+#The denoising scale
 float32 scale
 ---
-# Possible error
+#Possible error
 string error
 ``` 
 ## Detect silence service
@@ -83,14 +83,14 @@ Service URL: ```/rapp/rapp_audio_processing/detect_silence```
 
 Service type:
 ```bash
-# The stored audio file containing the user’s input
+#The stored audio file containing the user’s input
 string audio_file
-# The silence threshold
+#The silence threshold
 float32 threshold
 ---
-# The result
+#The result
 bool silence
-# Possible error
+#Possible error
 string error
 ``` 
 
