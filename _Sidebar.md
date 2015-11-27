@@ -1,31 +1,40 @@
-- [Home](https://github.com/rapp-project/rapp-platform/wiki)
-- Documentation:
- - [RAPP overall Architecture](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture)
- - [HOP services - General Information](https://github.com/rapp-project/rapp-platform/wiki/HOP-Services---General-Information)
- - RAPP HOP services
- - [RAPP Multi threading issues](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Multithreading-issues)
-- RAPP Nodes documentation
+[Home](https://github.com/rapp-project/rapp-platform/wiki)
+
+Theory
+ - [RAPP Architecture & component diagram](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture)
+ - [RAPP Multithreading issues](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Multithreading-issues)
+
+HOP services
+ - [General Information](https://github.com/rapp-project/rapp-platform/wiki/HOP-Services---General-Information)
+ - [RAPP HOP services](https://github.com/rapp-project/rapp-platform/wiki/RAPP-HOP-services)
+
+RAPP Nodes
  - [RAPP Audio Processing](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Audio-Processing)
  - [RAPP Cognitive Exercise](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Cognitive-Exercise)
  - [RAPP Face Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Face-Detection)
  - [RAPP Knowrob wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Knowrob-wrapper)
  - [RAPP MySQL wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-MySQL-wrapper)
- - RAPP Platform (metapackage)
- - RAPP Platform Launchers
- - RAPP Platform ROS Communications
+ - [RAPP Platform (metapackage)](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Platform-(metapackage))
+ - [RAPP Platform Launchers](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Platform-Launchers)
+ - [RAPP Platform ROS Communications](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Platform-ROS-Communications)
  - [RAPP QR Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-QR-Detection)
- - RAPP Scripts
+ - [RAPP Scripts](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Scripts)
  - [RAPP Speech Detection (Google API)](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Speech-Detection-using-Google-API)
  - [RAPP Speech Detection (Sphinx4)](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Speech-Detection-using-Sphinx)
- - RAPP Testing Tools
- - RAPP Text-to-speech using Espeak & Mbrola
-- Tutorials:
- - What is the RAPP Platform? Why is it useful?
- - How to create a new RAPP Platform ROS node?
- - How to create a HOP service for a ROS service?
- - How to write the API for a HOP service?
- - How to implement an integration test?
- - How can I set-up the RAPP Platform in my PC?
- - How can I see that everything is working properly?
- - Everything is set-up and working! What now?
- - How can I contribute?
+ - [RAPP Testing Tools](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Testing-Tools)
+ - [RAPP Text-to-speech using Espeak & Mbrola](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Text-to-speech-using-Espeak-&-Mbrola)
+
+Tutorials / Q&A:
+- [What is the RAPP Platform? Why is it useful?](https://github.com/rapp-project/rapp-platform/wiki/What-is-the-RAPP-Platform%3F-Why-is-it-useful%3F)
+- [How to create a new RAPP Platform ROS node?](https://github.com/rapp-project/rapp-platform/wiki/How-to-create-a-new-RAPP-Platform-ROS-node%3F)
+- [How to create a HOP service for a ROS service? ###########](https://github.com/rapp-project/rapp-platform/wiki/How-to-create-a-HOP-service-for-a-ROS-service%3F)
+- [How to write the API for a HOP service? ###########](https://github.com/rapp-project/rapp-platform/wiki/How-to-write-the-API-for-a-HOP-service%3F)
+- [How to call the HOP service I created? #######](https://github.com/rapp-project/rapp-platform/wiki/How-to-call-the-HOP-service-I-created%3F)
+- [How to implement an integration test? ##########](https://github.com/rapp-project/rapp-platform/wiki/How-to-implement-an-integration-test%3F)
+- [How can I set-up the RAPP Platform in my PC?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-set-up-the-RAPP-Platform-in-my-PC%3F)
+- [How do I launch the RAPP Platform?](https://github.com/rapp-project/rapp-platform/wiki/How-do-I-launch-the-RAPP-Platform%3F)
+- [How can I see that everything is working properly?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-see-that-everything-is-working-properly%3F)
+- [Everything is set-up and working! What now?](https://github.com/rapp-project/rapp-platform/wiki/Everything-is-set-up-and-working!-What-now%3F)
+- [I do not want to install RAPP Platform. Is there an easier way to use it?](https://github.com/rapp-project/rapp-platform/wiki/I-do-not-want-to-install-RAPP-Platform.-Is-there-an-easier-way-to-use-it%3F)
+- [I do not even want to try the easier way. Do you have something up and running to test?](https://github.com/rapp-project/rapp-platform/wiki/I-do-not-even-want-to-try-the-easier-way.-Do-you-have-something-up-and-running-to-test%3F)
+- [How can I contribute?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-contribute%3F)
