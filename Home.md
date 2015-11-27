@@ -42,4 +42,4 @@ Tutorials / Q&A:
 - [Everything is set-up and working! What now?](https://github.com/rapp-project/rapp-platform/wiki/Everything-is-set-up-and-working!-What-now%3F)
 - [I do not want to install RAPP Platform. Is there an easier way to use it?](https://github.com/rapp-project/rapp-platform/wiki/I-do-not-want-to-install-RAPP-Platform.-Is-there-an-easier-way-to-use-it%3F)
 - [I do not even want to try the easier way. Do you have something up and running to test?](https://github.com/rapp-project/rapp-platform/wiki/I-do-not-even-want-to-try-the-easier-way.-Do-you-have-something-up-and-running-to-test%3F)
-- [How can I contribute? ########](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-contribute%3F)
+- [How can I contribute?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-contribute%3F)
