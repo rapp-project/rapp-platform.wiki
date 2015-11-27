@@ -5,12 +5,15 @@ Welcome to the rapp-platform wiki! Here you can find the documentation of every 
 Documentation:
 -
 
-- [RAPP Architecture & component diagram](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture)
-- HOP services
+Theory
+ - [RAPP Architecture & component diagram](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture)
+ - [RAPP Multithreading issues](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Multithreading-issues)
+
+HOP services
  - [General Information](https://github.com/rapp-project/rapp-platform/wiki/HOP-Services---General-Information)
  - [RAPP HOP services](https://github.com/rapp-project/rapp-platform/wiki/RAPP-HOP-services)
-- [RAPP Multithreading issues](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Multithreading-issues)
-- RAPP Nodes
+
+RAPP Nodes
  - [RAPP Audio Processing](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Audio-Processing)
  - [RAPP Cognitive Exercise](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Cognitive-Exercise)
  - [RAPP Face Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Face-Detection)
