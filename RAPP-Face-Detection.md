@@ -1,35 +1,35 @@
-#Methodology
+# Methodology
 
 In the RAPP case, the face detection functionality is implemented in the form of a C++ developed ROS node, interfaced by a HOP service. The HOP service is invoked using the RAPP API and gets an RGB image as input, in which faces must be detected. The second step is for the HOP service to locally save the input image. At the same time, the Face Detection ROS node is executed in the background, waiting to server requests. The HOP service calls the ROS service via the ROS Bridge, the ROS node make the necessary computations and a response is delivered.
 
-#ROS Services
+# ROS Services
 
-##Face detection 
+## Face detection 
 Service URL: ```/rapp/rapp_face_detection/detect_faces```
 
 Service type:
 ```bash
-# Contains info about time and reference
+#Contains info about time and reference
 Header header
-# The image's filename to perform face detection
+#The image's filename to perform face detection
 string imageFilename
 ---
-# Container for detected face positions
+#Container for detected face positions
 geometry_msgs/PointStamped[] faces_up_left
 geometry_msgs/PointStamped[] faces_down_right
 string error
 ``` 
 
-#Launchers
+# Launchers
 
-##Standard launcher
+## Standard launcher
 
 Launches the **face detection** node and can be launched using
 ```
 roslaunch rapp_face_detection face_detection.launch
 ```
 
-#HOP services
+# HOP services
 
 ## URL
 ```localhost:9001/hop/face_detection ```
