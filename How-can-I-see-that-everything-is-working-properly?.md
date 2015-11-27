@@ -25,4 +25,8 @@ Again all tests should be passing.
 
 ### Check the RAPP Platform health webpage.
 
-> Kostas here
+Invoke this service from your favourite web browser:
+
+```javascript
+localhost/9001/hop/rapp_platform_status
+```
