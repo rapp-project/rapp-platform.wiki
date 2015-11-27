@@ -6,8 +6,8 @@ In order to create a new functionality in the RAPP Platform, usually a new ROS p
  - ```cfg```: Contains configuration files
  - ```launch```: Contains the ROS package's launchers
  - ```src```: Contains the source files (either C++ or Python)
- - ```tests```: Contains the unit and functional tests
- - ```README.md```: Contains a link to the RAPP Platform wiki corresponding page
+ - ```tests```: Contains the unit and functional tests (the folder's name **must** be ```tests```!)
+ - ```README.md```: Contains the same information to the RAPP Platform wiki corresponding page
  - ```setup.py```: If you have a python node this file should exist. Also a ```__init__.py``` file should exist in the ```src``` folder in order to create functional tests.
 - Rename the srv file and the service topic to comply with the rest of the platform
 - Rename the launch file to comply with the rest of the platform
@@ -15,3 +15,4 @@ In order to create a new functionality in the RAPP Platform, usually a new ROS p
 - Add unit / functional tests
 - Add Doxygen documentation in your code
 - Add a description of your package here: https://github.com/rapp-project/rapp-platform/wiki
+- Create a README.md in the ROS package with the same information as in the wiki registration
