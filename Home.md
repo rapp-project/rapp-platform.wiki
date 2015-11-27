@@ -38,4 +38,4 @@ Tutorials / Q&A:
 - [Everything is set-up and working! What now? ########]()
 - [I do not want to install RAPP Platform. Is there an easier way to use it? ########]()
 - [I do not even want to try the easier way. Do you have something up and running to test? #########]()
-- [How can I contribute? TODO]()
+- [How can I contribute? ########]()
