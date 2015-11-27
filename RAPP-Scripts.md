@@ -93,3 +93,10 @@ The following notes concern the manual setup of rapp-platform (not the clean set
 ## documentation
 
 Scripts to automatically create documentation from the RAPP Platform code, the services and this wiki, using Doxygen.
+All documents can be bound in ```${HOME}/rapp_platform_files/documentation```.
+
+- `create_source_documentation.sh` : Creates the platform's source code documentation (cpp, h, py, java).
+- `create_wiki_documentation.sh` : Creates the platform's GitHub Wiki documentation.
+- `create_test_documentation.py` : Creates the platform's test source code documentation.
+- `create_web_services_documentation.sh` : Creates the rapp_web_services documentation.
+- `create_documentation.sh` : Creates all aforementioned documentations.
