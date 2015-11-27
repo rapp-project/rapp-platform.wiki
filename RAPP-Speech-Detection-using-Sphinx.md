@@ -18,15 +18,15 @@ Regarding the Sphinx-4 configuration, the user is able to select the ASR languag
 
 The second major task that needs to be performed before the actual Sphinx-4 ASR is the audio preparation. This involves the employment of the **SoX** audio library utilizing the [Audio processing](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Audio-Processing) node. Then the audio file is provided to the Sphinx4 Java library and the resulting words are extracted and transmitted back to the RApp, as a response to the HOP service call.
 
-Regarding the Greek support, first a description of some basic rules of the Greek language will be presented. The Greek language is equipped with 24 letters (α-β-γ-δ-ε-ζ-η-θ-ι-κ-λ-μ-ν-ξ-ο-π-ρ-σ-τ-υ-φ-χ-ψ-ω) and 25 phonemes (α-ε-ι-ο-ου-β-γ-δ-ζ-θ-κ-λ-μ-ν-π-ρ-σ-τ-φ-χ-μπ-ντ-γκ-τσ-τζ). Phonemes are structural sound components defining a word’s acoustic properties. Some pronunciation rules the Greek language has follow:
-- Double letters are two letters that contain two phonemes. These are ξ=κ+σ and ψ=π+σ.
-- Two digit vowels are two-letter combinations that sound like a single vowel phoneme. These are αι=ε and ει=οι=υι=ι.
-- There is a special “s” letter denoted as ς, which is placed at the word’s end instead of the “normal” σ letter.
-- The common consonants are two common letter combinations that sound exactly like the single case letter. These are ββ-κκ-λλ-μμ-νν-ππ-ρρ-σσ-ττ.
-- There are some special vowel combinations (αυ & ευ) that are pronounced differently according to what letter is next. Specifically if the next letter is one of (π-τ-κ-θ-χ-σ-ξ-ψ) these are pronounced as αφ & εφ, whereas if the next letter is one of the (δ-γ-ζ-λ-ρ-μ-ν-vowel), the pronunciation is αβ & εβ.
+Regarding the Greek support, first a description of some basic rules of the Greek language will be presented. The Greek language is equipped with 24 letters and 25 phonemes. Phonemes are structural sound components defining a word’s acoustic properties. Some pronunciation rules the Greek language has follow:
+- Double letters are two letters that contain two phonemes.
+- Two digit vowels are two-letter combinations that sound like a single vowel phoneme.
+- There is a special “s” letter, which is placed at the word’s end instead of the “normal” 's' letter.
+- The common consonants are two common letter combinations that sound exactly like the single case letter. 
+- There are some special vowel combinations that are pronounced differently according to what letter is next.
 - A grammatical symbol is the acute accent (Greek tonos), denoting where the word is accented.
-- Another special symbol is diaeresis (e.g. ϋ). It is placed at the second letter of a two digit vowel only if it is ι or υ, and splits the two digit vowel in two phonemes.
-- There are some sigma rules, where if sigma is followed by specific letters it sounds like z. These letters are (β-γ-δ-μ-ν-λ-ρ-μπ-ντ).
+- Another special symbol is diaeresis.
+- There are some sigma rules, where if sigma is followed by specific letters it sounds like z. 
 
 Finally, there are several other trivial and rare rules that we did not take under consideration in our approach.
 
@@ -39,13 +39,7 @@ Let’s assume that some Greek words are available and we must configure the Sph
 - Substitute special sigma rules
 - Substitute all remaining letters with CMU phonemes
 
-Some conversion examples are:
-```
-Διαίρεση    =  DH IH EH R EH S IH
-Εξαιρετικά  =  EH K S EH R EH T IH K AA
-Χάσμα       =  HH AA Z M AA
-Αυγό        =  AA V W OW
-```
+For more information you can read the full description [here - 2bchanged](http://rapp-project.eu/wp-content/uploads/2015/03/RAPP_D2.1.1_V1.0_13032015.pdf)
 
 Then, the appropriate files are created (custom dictionary and language model) and the Sphinx4 library is configured. Then the audio pre-processing takes place, performing denoising similarly to the Google Speech Recognition module by deploying the ROS services of the Audio processing node.
 
