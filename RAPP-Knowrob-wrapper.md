@@ -1,5 +1,3 @@
-# Methodology
-
 The RAPP Knowrob wrapper ROS node is needed to expose specific services to the other ROS nodes and RPSs (similarly to the MySQL wrapper concept). In our implementation, the pure KnowRob ontology was enhanced after the insertion of extra classes derived from the OpenAAL ontology, as well as others needed to implement the desired RApps. The RAPP Knowrob wrapper component diagram is depicted in the figure.
 
 [[images/knowrob_wrapper_component_diagram.png]]
