@@ -77,6 +77,16 @@ bool success
 #Possible error
 string error
 ``` 
+
+# Launchers
+
+## Standard launcher
+
+Launches the **rapp_cognitive_exercise** node and can be launched using
+```
+roslaunch rapp_cognitive_exercise cognitive_exercise.launch
+```
+
 # HOP services
 
 ## Test Selector RPS
