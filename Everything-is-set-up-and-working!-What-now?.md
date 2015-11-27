@@ -1,1 +1,1 @@
-a
+Well, now you have to use it! You can deploy the RAPP Platform using the instructions [here](https://github.com/rapp-project/rapp-platform/wiki/How-do-I-launch-the-RAPP-Platform%3F) and you can start invoking the HOP services from your PC or or your robot following [this tutorial](https://github.com/rapp-project/rapp-platform/wiki/How-to-call-the-HOP-service-I-created%3F).
