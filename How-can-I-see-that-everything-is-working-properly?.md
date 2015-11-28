@@ -28,5 +28,5 @@ Again all tests should be passing.
 Invoke this service from your favourite web browser:
 
 ```javascript
-localhost/9001/hop/rapp_platform_status
+localhost:9001/hop/rapp_platform_status
 ```
