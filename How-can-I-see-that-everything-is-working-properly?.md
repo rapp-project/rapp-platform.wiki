@@ -2,8 +2,7 @@ In order to check that everything works properly, you can do the following:
 
 ### Run the unit / functional tests
 
-The RAPP Platform must not be running for these tests to run (as they will attempt to launch it prior to running themselves), so please make sure you have not launched the platform, or terminate/kill the processes if you already have.
-Then use the following script:
+The RAPP Platform must not be running for these tests to run as they will attempt to launch it prior to running themselves, so please make sure you have not launched the platform, or terminate/kill the processes if you already have. Then use the following script:
 
 ```
 cd ~/rapp_platform/rapp-platform-catkin-ws/
