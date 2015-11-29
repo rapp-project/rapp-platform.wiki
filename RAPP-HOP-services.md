@@ -1,8 +1,3 @@
-RAPP Platform Front-End Web Services
--------------------------------------
-
-## Synopsis
-
 **RAPP Platform Web Services** are developed under the  [HOP web broker](https://github.com/manuel-serrano/hop).
 These services are used in order to communicate with the RAPP Platform ecosystem and access RIC(RAPP Improvement Center) AI modules.
 
