@@ -1,12 +1,9 @@
 HOP framework and HOP Web Services
 ---------------------------------------------------
 
-RAPP Platform web services developed using [HOP Web Broker](https://github.com/manuel-serrano/hop).
-These services are used in order to communicate with the RAPP Platform ecosystem and access RIC(RAPP Improvement Center) AI modules.
+Developed algorithms located under RAPP Improvement Center (RIC), can be utilized by robots via the RAPP Platform Web Services, exposed by RIC and furthermore the RAPP Platform. We consider RAPP Platform Web Services an imperative component of the RAPP Improvement Center (RIC) as they define the client-server interface layer.
 
-Developed algorithms located under RAPP Improvement Center (RIC), can be utilized by robots via the HOP Web Services exposed by RIC and furthermore by the RAPP Platform. We consider HOP Web Services an imperative component of the RAPP Improvement Center (RIC) as they define the client-server interface layer.
-
-HOP Web Services run under HOP Web Server as a part of RIC. Communication between remote clients and the HOP Server, and furthermore HOP Web Services, is achieved via **HTTP Post requests**. HOP Web Server is exposed to the web via a public IPv4 Address. Furthermore the HOP Web Services run on a specific system port and so those are accessible from remote clients via the HOP Web Server running IPv4 Address followed by a port (**xxx.xxx.xxx.xxx:8080**).
+HOP Web Services run under HOP Web Broker, as a part of RIC. Communication between remote clients and the HOP Server, and furthermore HOP Web Services, is achieved via **HTTP Post requests**. HOP Web Server is exposed to the web via a public IPv4 Address. Furthermore the HOP Web Services run on a specific system port and so those are accessible from remote clients via the HOP Web Server running IPv4 Address followed by a port (**xxx.xxx.xxx.xxx:8080**).
 
 As HOP Web Services act as the interface layer between the Robot Platform and the Cloud Platform (along with the RAPP API), the development of those depends on both Client (User/Developer) and RIC requirements.
 
@@ -29,12 +26,12 @@ Furthermore, user authentication on Hop Web Services requests, is handled by Hop
 Currently we use **HTTP-Basic-Authentication** technique for enforcing access controls to the RAPP Platform web resources.
 
 ## Initiate HOP Web Services
-In order to run HOP Web Server and the registered HOP Web Services, execute  **run.sh** script located under the ```rapp-platform/rapp_web_services``` directory.
+For initiating HOP Web Server (and HOP Web Services), execute, under the ***rapp-platform/rapp_web_services*** directory.
 
-> ./run.sh
+```shell
+$  npm start
+```
 
-Every js file defined under the services/ directory with a .service.js extension is considered to be
+Every js file, stored under the services/ directory with a .service.js extension, is considered to be
 a HOP Web Service js executable file. HOP Server is responsible for registering those services, on run-time, as workers.
 
-
-**Note**: Do not change HOP Server configuration parameters, unless you know what you are doing!!
