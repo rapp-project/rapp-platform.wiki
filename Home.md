@@ -31,7 +31,7 @@ RAPP Nodes
 Tutorials / Q&A:
 - [What is the RAPP Platform? Why is it useful?](https://github.com/rapp-project/rapp-platform/wiki/What-is-the-RAPP-Platform%3F-Why-is-it-useful%3F)
 - [How to create a new RAPP Platform ROS node?](https://github.com/rapp-project/rapp-platform/wiki/How-to-create-a-new-RAPP-Platform-ROS-node%3F)
-- [How to create a HOP service for a ROS service? ###########](https://github.com/rapp-project/rapp-platform/wiki/How-to-create-a-HOP-service-for-a-ROS-service%3F)
+- [How to create a HOP service for a ROS service?](https://github.com/rapp-project/rapp-platform/wiki/How-to-create-a-HOP-service-for-a-ROS-service%3F)
 - [How to write the API for a HOP service? ###########](https://github.com/rapp-project/rapp-platform/wiki/How-to-write-the-API-for-a-HOP-service%3F)
 - [How to call the HOP service I created? #######](https://github.com/rapp-project/rapp-platform/wiki/How-to-call-the-HOP-service-I-created%3F)
 - [How to implement an integration test? ##########](https://github.com/rapp-project/rapp-platform/wiki/How-to-implement-an-integration-test%3F)
