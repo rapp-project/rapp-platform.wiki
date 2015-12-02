@@ -151,7 +151,7 @@ Call the ROS-Service (/rapp/rapp_face_detection/detect_faces):
         {success: callback, fail: onerror});
 ```
 
-## Use the provided by us Templates:
+## Use the provided by us, HOP Service Creation Templates:
 
 To make development of HOP Web Services more attractive and understandable, we provide two template source files:
 
