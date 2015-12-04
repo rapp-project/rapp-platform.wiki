@@ -162,3 +162,11 @@ Using these templates as a reference while developing HOP Web Services for a ROS
 In most cases, you might have to change just a few lines of code!
 
 For more information read [here](https://github.com/rapp-project/rapp-platform/tree/master/rapp_web_services/services/templates).
+
+## Where to store HOP Service source files and how to register the service under the HOP Server.
+
+HOP Service source files are stored under the **services/** directory, of the rapp_web_services package.
+
+Any **.js** file, stored under this directory with a **.service.js** extension, is considered to be a HOP Web Service source file.
+
+HOP Server is responsible for registering those services, on run-time, as workers, so you will never have to write code to register your HOP Web Service. Just store the source file under the aforementioned directory with a **.service.js** extension.
