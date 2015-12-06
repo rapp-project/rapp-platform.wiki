@@ -39,7 +39,7 @@ Tutorials / Q&A:
 - [How do I launch the RAPP Platform?](https://github.com/rapp-project/rapp-platform/wiki/How-do-I-launch-the-RAPP-Platform%3F)
 - [How can I see that everything is working properly?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-see-that-everything-is-working-properly%3F)
 - [Everything is set-up and working! What now?](https://github.com/rapp-project/rapp-platform/wiki/Everything-is-set-up-and-working!-What-now%3F)
-- [Create and authenticate a new RAPP user #####](https://github.com/rapp-project/rapp-platform/wiki/Create-and-authenticate-a-new-RAPP-user)
+- [Create and authenticate a new RAPP User](https://github.com/rapp-project/rapp-platform/wiki/Create-and-authenticate-a-new-RAPP-user)
 - [I do not want to install RAPP Platform. Is there an easier way to use it?](https://github.com/rapp-project/rapp-platform/wiki/I-do-not-want-to-install-RAPP-Platform.-Is-there-an-easier-way-to-use-it%3F)
 - [I do not even want to try the easier way. Do you have something up and running to test?](https://github.com/rapp-project/rapp-platform/wiki/I-do-not-even-want-to-try-the-easier-way.-Do-you-have-something-up-and-running-to-test%3F)
 - [How can I contribute?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-contribute%3F)
