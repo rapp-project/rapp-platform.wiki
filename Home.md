@@ -4,15 +4,15 @@ Welcome to the rapp-platform wiki! Here you can find the documentation of every 
 
 ##Documentation:
 
-Theory
+###Theory
  - [RAPP Architecture & component diagram](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture)
  - [RAPP Multithreading issues](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Multithreading-issues)
 
-HOP services
+###HOP services
  - [General Information](https://github.com/rapp-project/rapp-platform/wiki/HOP-Services---General-Information)
  - [RAPP HOP services](https://github.com/rapp-project/rapp-platform/wiki/RAPP-HOP-services)
 
-RAPP Nodes
+###RAPP Nodes
  - [RAPP Audio Processing](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Audio-Processing)
  - [RAPP Cognitive Exercise](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Cognitive-Exercise)
  - [RAPP Face Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Face-Detection)
@@ -28,18 +28,25 @@ RAPP Nodes
  - [RAPP Testing Tools](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Testing-Tools)
  - [RAPP Text-to-speech using Espeak & Mbrola](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Text-to-speech-using-Espeak-&-Mbrola)
 
-Tutorials / Q&A:
+###Tutorials / Q&A:
+
+####General - Before the installation
 - [What is the RAPP Platform? Why is it useful?](https://github.com/rapp-project/rapp-platform/wiki/What-is-the-RAPP-Platform%3F-Why-is-it-useful%3F)
+
+####After the installation
+- [How can I set-up the RAPP Platform in my PC?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-set-up-the-RAPP-Platform-in-my-PC%3F)
+- [How do I launch the RAPP Platform?](https://github.com/rapp-project/rapp-platform/wiki/How-do-I-launch-the-RAPP-Platform%3F)
+- [How can I see that everything is working properly?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-see-that-everything-is-working-properly%3F)
+- [Everything is set-up and working! What now?](https://github.com/rapp-project/rapp-platform/wiki/Everything-is-set-up-and-working!-What-now%3F)
+- [I do not want to install RAPP Platform. Is there an easier way to use it?](https://github.com/rapp-project/rapp-platform/wiki/I-do-not-want-to-install-RAPP-Platform.-Is-there-an-easier-way-to-use-it%3F)
+- [I do not even want to try the easier way. Do you have something up and running to test?](https://github.com/rapp-project/rapp-platform/wiki/I-do-not-even-want-to-try-the-easier-way.-Do-you-have-something-up-and-running-to-test%3F)
+
+####Ways to improve rapp-platform
+- [How can I contribute?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-contribute%3F)
 - [How to create a new RAPP Platform ROS node?](https://github.com/rapp-project/rapp-platform/wiki/How-to-create-a-new-RAPP-Platform-ROS-node%3F)
 - [How to create a HOP service for a ROS service?](https://github.com/rapp-project/rapp-platform/wiki/How-to-create-a-HOP-service-for-a-ROS-service%3F)
 - [How to write the API for a HOP service?](https://github.com/rapp-project/rapp-platform/wiki/How-to-write-the-API-for-a-HOP-service%3F)
 - [How to call the HOP service I created?](https://github.com/rapp-project/rapp-platform/wiki/How-to-call-the-HOP-service-I-created%3F)
 - [How to implement an integration test?](https://github.com/rapp-project/rapp-platform/wiki/How-to-implement-an-integration-test%3F)
-- [How can I set-up the RAPP Platform in my PC?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-set-up-the-RAPP-Platform-in-my-PC%3F)
-- [How do I launch the RAPP Platform?](https://github.com/rapp-project/rapp-platform/wiki/How-do-I-launch-the-RAPP-Platform%3F)
-- [How can I see that everything is working properly?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-see-that-everything-is-working-properly%3F)
-- [Everything is set-up and working! What now?](https://github.com/rapp-project/rapp-platform/wiki/Everything-is-set-up-and-working!-What-now%3F)
 - [Create and authenticate a new RAPP User](https://github.com/rapp-project/rapp-platform/wiki/Create-and-authenticate-a-new-RAPP-user)
-- [I do not want to install RAPP Platform. Is there an easier way to use it?](https://github.com/rapp-project/rapp-platform/wiki/I-do-not-want-to-install-RAPP-Platform.-Is-there-an-easier-way-to-use-it%3F)
-- [I do not even want to try the easier way. Do you have something up and running to test?](https://github.com/rapp-project/rapp-platform/wiki/I-do-not-even-want-to-try-the-easier-way.-Do-you-have-something-up-and-running-to-test%3F)
-- [How can I contribute?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-contribute%3F)
+
