@@ -5,7 +5,7 @@ There are two files aimed for deployment:
 - ```deploy_rapp_ros.sh```: Deploys the RAPP Platform back-end, i.e. all the ROS nodes
 - ```deploy_hop_services.sh```: Deploys the corresponding HOP services
 
-Follow the next steps to deploy the RAPP Platform software:
+If you want to deploy the RAPP Platform in the background you can use ```screen```. Just follow the next steps:
 
 - ```screen```
 - ```./deploy_rapp_ros.sh```
