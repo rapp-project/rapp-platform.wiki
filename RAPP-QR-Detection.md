@@ -6,7 +6,7 @@ A QR consists of square black and white patterns, arranged in a grid in the plan
 
 # ROS Services
 
-##Face detection 
+##QR detection 
 Service URL: ```/rapp/rapp_qr_detection/detect_qrs```
 
 Service type:
