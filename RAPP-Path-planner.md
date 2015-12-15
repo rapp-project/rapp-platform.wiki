@@ -1,7 +1,4 @@
-<img src="https://farm6.staticflickr.com/5199/7369580478_aef5890b05_o_d.png" alt="Rapp_path_planner incon" align="right"  width="250" />
-========
-
-
+<img src="https://farm6.staticflickr.com/5199/7369580478_aef5890b05_o_d.png" alt="Rapp_path_planner incon" align="right"  width="350" />
 
 **Components**
 ----------
@@ -62,7 +59,8 @@ uint8 plan_found
 # error_message : error explanation
 string error_message
 # path : vector of PoseStamped objects
-# if plan_found is true, this is an array of waypoints from start to goal, where the first one equals start and the last one equals goal
+# if plan_found is true, this is an array of waypoints from start to goal, where the first 
+# one equals start and the last one equals goal
 geometry_msgs/PoseStamped[] path
 ``` 
 
