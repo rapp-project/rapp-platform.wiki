@@ -1,5 +1,3 @@
-Documentation about the RAPP Path Planner: [link](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Path-Planner)
-
 **Rapp_path_planner** <img src="https://farm6.staticflickr.com/5199/7369580478_aef5890b05_o_d.png" alt="Rapp_path_planner incon" align="right"  width="250" />
 ========
 
