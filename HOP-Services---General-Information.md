@@ -25,11 +25,17 @@ Rosbridge Server provides a WebSocket transport layer to ROS and so it allows we
 Furthermore, user authentication on Hop Web Services requests, is handled by Hop Web Server.
 Currently we use **HTTP-Basic-Authentication** technique for enforcing access controls to the RAPP Platform web resources.
 
-## Initiate HOP Web Services
+## Initiate RAPP Web Services
 For initiating HOP Web Server (and HOP Web Services), execute, under the ***rapp-platform/rapp_web_services*** directory.
 
 ```shell
-$  npm start
+$  grunt init-hop
+```
+
+OR
+
+```shell
+$ ./run.sh
 ```
 
 Every js file, stored under the services/ directory with a .service.js extension, is considered to be
