@@ -23,43 +23,10 @@ HopScript is based on JavaScript and aims at ensuring compatibility with this la
     - typed Arrays.
 - HopScript supports most Nodejs APIs (see Section Nodejs)
 
-Hop programs execute in the context of a builtin web server. They define services, which are super JavaScript functions that get automatically invoked when HTTP requests are received. Functions and services are almost syntactically similar but the latter are defined using the service keyword:
+Hop programs execute in the context of a builtin web server. They define services, which are super JavaScript functions that get automatically invoked when HTTP requests are received.
 
-```javascript
-service hello() {
-  return "hello world";
-}
-```
+Complete Documentation of Hop.js can be found [here](http://hop.inria.fr/home/index.html).
 
-To run this program put this code in the file hello.js and execute:
-
-```shell
-$ hop -p 8080 hello.js
-```
-
-Hop extends JavaScript with the geniune HTML. if we want to modify our service to make it return an HTML document, we can use:
-
-```javascript
-service hello() {
-  return <html><div>hello world</div></html>;
-}
-```
-
-Hop is multitier. That is client-side codes are also implemented in Hop. The ~{ mark switches from server-side context to client-side context:
-
-```javascript
-service hello() {
-  return <html><div onclick=~{ alert( "world" ) }>hello</html>;
-}
-```
-
-Hop client-side code and server-side can also be mixed using the ${ mark:
-
-```javascript
-service hello( { who: "foo" } ) {
-  return <html><div onclick=~{ alert( "Hi " + ${who} + "!") }>hello</html>;
-}
-```
 
 ## Integration with the ROS Framework
 
