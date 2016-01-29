@@ -178,7 +178,7 @@ The returned data are in *JSON* representation. A JSON.load() from client side m
 #### Speech-Detection-Google
 
 ```javascript
-speech_detection_sphinx4 ( { file_uri: '', audio_source: '',  user: '', language: ''} )
+speech_detection_google ( { file_uri: '', audio_source: '',  user: '', language: ''} )
 ```
 
 ##### Input parameters
