@@ -45,8 +45,6 @@ Let’s assume that some Greek words are available and we must configure the Sph
 - Substitute special sigma rules
 - Substitute all remaining letters with CMU phonemes
 
-For more information you can read the full description [here - 2bchanged](http://rapp-project.eu/wp-content/uploads/2015/03/RAPP_D2.1.1_V1.0_13032015.pdf)
-
 Then, the appropriate files are created (custom dictionary and language model) and the Sphinx4 library is configured. Then the audio pre-processing takes place, performing denoising similarly to the Google Speech Recognition module by deploying the ROS services of the Audio processing node.
 
 The RAPP Speech Detection using Sphinx component diagram is depicted in the figure.
