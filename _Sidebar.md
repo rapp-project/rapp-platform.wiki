@@ -13,6 +13,7 @@
 ###RAPP Nodes
  - [RAPP Audio Processing](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Audio-Processing)
  - [RAPP Cognitive Exercise](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Cognitive-Exercise)
+ - [RAPP Email](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Email)
  - [RAPP Face Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Face-Detection)
  - [RAPP Knowrob wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Knowrob-wrapper)
  - [RAPP MySQL wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-MySQL-wrapper)
