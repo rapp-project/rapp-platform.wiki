@@ -19,6 +19,7 @@ Welcome to the rapp-platform wiki! Here you can find the documentation of every 
  - [RAPP Face Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Face-Detection)
  - [RAPP Knowrob wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Knowrob-wrapper)
  - [RAPP MySQL wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-MySQL-wrapper)
+ - [RAPP News Explorer](https://github.com/rapp-project/rapp-platform/wiki/RAPP-News-Explorer)
  - [RAPP Platform (metapackage)](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Platform-(metapackage))
  - [RAPP Platform Launchers](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Platform-Launchers)
  - [RAPP Platform ROS Communications](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Platform-ROS-Communications)
