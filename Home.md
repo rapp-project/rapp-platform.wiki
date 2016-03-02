@@ -20,6 +20,7 @@ Welcome to the rapp-platform wiki! Here you can find the documentation of every 
  - [RAPP Knowrob wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Knowrob-wrapper)
  - [RAPP MySQL wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-MySQL-wrapper)
  - [RAPP News Explorer](https://github.com/rapp-project/rapp-platform/wiki/RAPP-News-Explorer)
+ - [RAPP Path planner](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Path-planner)
  - [RAPP Platform (metapackage)](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Platform-(metapackage))
  - [RAPP Platform Launchers](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Platform-Launchers)
  - [RAPP Platform ROS Communications](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Platform-ROS-Communications)
@@ -29,7 +30,7 @@ Welcome to the rapp-platform wiki! Here you can find the documentation of every 
  - [RAPP Speech Detection (Sphinx4)](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Speech-Detection-using-Sphinx4)
  - [RAPP Testing Tools](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Testing-Tools)
  - [RAPP Text-to-speech using Espeak & Mbrola](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Text-to-speech-using-Espeak-&-Mbrola)
- - [RAPP Path planner](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Path-planner)
+ - [RAPP Weather Reporter](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Weather-Reporter)
 
 ###Tutorials / Q&A:
 
