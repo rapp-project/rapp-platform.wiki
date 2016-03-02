@@ -49,5 +49,6 @@ string url
 # Launchers
 
 ## Standard launcher
-Launches the rapp_news_explorer node and can be invoked using:
-```roslaunch rapp_news_explorer news_explorer.launch```
+Launches the rapp_news_explorer node and can be invoked by executing:
+
+`roslaunch rapp_news_explorer news_explorer.launch`
