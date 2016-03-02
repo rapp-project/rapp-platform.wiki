@@ -1,4 +1,4 @@
-RAPP Email provides an interface to allow users to handle their email accounts. It provides two services; fetch user's emails and send new email.
+RAPP Email provides an interface to allow users to handle their email accounts. It provides two services; fetch user's emails and send new email. The receive email service supports the IMAP protocol and the send mail the classic SMTP protocol. RAPP Email *does* **not** *implement an email server* and requires the user to have his own email provider who allows connections to the IMAP and SMTP servers.
 
 # ROS Services
 
