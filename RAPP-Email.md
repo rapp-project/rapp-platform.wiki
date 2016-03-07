@@ -96,3 +96,53 @@ Launches the **rapp email** node and can be invoked using:
 ```bash
 roslaunch rapp_email email.launch
 ```
+
+# HOP Services
+
+## Send Email
+
+Service URL: `localhost:9001/hop/email_send`
+
+### Input/Output
+```
+Input = {
+    file_uri: '',
+    email: '',
+    passwd: '',
+    server: '',
+    port: '',
+    recipients: [],
+    body: '',
+    subject: ''
+  }
+```
+```
+Output = {
+    error: ''
+  }
+```
+
+## Receive Email
+
+Service URL: `localhost:9001/hop/email_fetch`
+
+### Input/Output
+```
+Input = {
+    email: '',
+    passwd: '',
+    server: '',
+    port: '',
+    email_status: '',
+    from_date: 0,
+    to_date: 0,
+    num_emails: 0
+  }
+```
+```
+Output = {
+    emails: [],
+    error: ''
+  }
+```
+
