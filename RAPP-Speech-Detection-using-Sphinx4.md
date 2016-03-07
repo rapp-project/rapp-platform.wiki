@@ -53,6 +53,8 @@ The RAPP Speech Detection using Sphinx component diagram is depicted in the figu
 
 # ROS Services
 
+It should be stated that the language model is created based on the ARPA model for the ```sentences``` and on the JSGS for the ```grammar``` parameters, nevertheless only pure sentences are supported (i.e. the advanced JSGF uses cannot be employed). More information on the Sphinx language model can be found [here](http://cmusphinx.sourceforge.net/wiki/tutoriallm). 
+
 ## Speech Recognition using Sphinx service
 The Sphinx4 ROS node provides a ROS service, dedicated to perform speech recognition.
 
