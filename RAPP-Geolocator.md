@@ -28,6 +28,8 @@ string regionName
 string timezone
 string zip
 ```
+**Available geolocator values:**
+* 'ip-api'
 
 # Launchers
 
@@ -49,6 +51,8 @@ Input = {
     engine: ''
   }
 ```
+**Available engine values:**
+* 'ip-api'
 
 ```
 Output = {
