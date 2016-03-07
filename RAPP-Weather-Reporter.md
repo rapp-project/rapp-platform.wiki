@@ -29,6 +29,10 @@ string wind_speed
 string wind_temperature
 string wind_direction
 ```
+**Available weather_reporter values:**
+* '' (uses default weather reporter)
+* 'yweather'
+
 
 ## Weather Forecast
 Service URL: `/rapp/rapp_weather_reporter/weather_forecast`
@@ -46,6 +50,10 @@ string error
 
 rapp_platform_ros_communications/WeatherForecastMsg[] forecast
 ```
+
+**Available weather_reporter values:**
+* '' (uses default weather reporter)
+* 'yweather'
 
 WeatherForecastMsg.msg
 
@@ -78,6 +86,11 @@ Input = {
     metric: 0
   }
 ```
+
+**Available weather_reporter values:**
+* '' (uses default weather reporter)
+* 'yweather'
+
 ```
 Output = {
     date: '',
@@ -105,10 +118,14 @@ Input = {
     metric: 0
   }
 ```
+
+**Available weather_reporter values:**
+* '' (uses default weather reporter)
+* 'yweather'
+
 ```
 Output = {
     forecast: [],
     error: ''
   }
 ```
-
