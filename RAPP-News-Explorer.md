@@ -1,5 +1,8 @@
 Rapp News Explorer allows users to search for news articles employing various news search engine APIs. The user can specify the desired news search engine, topics (i.e. sports, economy, headlines, etc.), desired keywords, language/region (can be specified employing [RAPP Geolocator](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Geolocator)), etc. The node returns a list of related articles.
 
+Currently supported News Engines:
+* Google News ([API](https://developers.google.com/news-search/v1/devguide))
+
 # ROS Services
 
 ## Fetch News
@@ -52,3 +55,27 @@ string url
 Launches the rapp_news_explorer node and can be invoked by executing:
 
 `roslaunch rapp_news_explorer news_explorer.launch`
+
+# HOP Services
+
+Service URL: `localhost:9001/hop/news_explore`
+
+## Input/Output
+
+```
+Input = {
+    news_engine: '',
+    keywords: [],
+    exclude_titles: [],
+    region: '',
+    topic: '',
+    num_news: 25
+  }
+```
+
+```
+Output = {
+    news_stories: [],
+    error: ''
+  }
+```
