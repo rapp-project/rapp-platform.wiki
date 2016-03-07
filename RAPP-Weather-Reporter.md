@@ -1,5 +1,8 @@
 RAPP Weather Reporter allows users to get details about current or future weather conditions. It provides two services; a) current weather conditions and b) weather forecast. The user has to provide his current city, which could be evaluated using [RAPP Geolocator](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Geolocator).
 
+Currently supported weather reporters:
+* [YWeather](https://pypi.python.org/pypi/yweather/)
+
 # ROS Services
 
 ## Current Weather
@@ -60,3 +63,52 @@ string date
 Launches the rapp weather reporter node and can be invoked by executing:
 
 `roslaunch rapp_weather_reporter weather_reporter.launch`
+
+# HOP Services
+
+## Current weather
+
+Service URL: `localhost:9001/hop/weather_report_current`
+
+### Input/Output
+```
+Input = {
+    city: '',
+    weather_reporter: '',
+    metric: 0
+  }
+```
+```
+Output = {
+    date: '',
+    temperature: '',
+    weather_description: '',
+    humidity: '',
+    visibility: '',
+    pressure: '',
+    wind_speed: '',
+    wind_temperature: '',
+    wind_direction: '',
+    error = ''
+  }
+```
+
+## Weather forecast
+
+Service URL: `localhost:9001/hop/weather_report_forecast`
+
+### Input/Output
+```
+Input = {
+    city: '',
+    weather_reporter: '',
+    metric: 0
+  }
+```
+```
+Output = {
+    forecast: [],
+    error: ''
+  }
+```
+
