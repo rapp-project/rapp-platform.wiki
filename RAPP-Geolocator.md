@@ -1,5 +1,8 @@
 RAPP Geolocator allows a user to get information about his location using his IP address. It is mainly considered an intermediate node that provides information to other nodes such as [RAPP Weather Reporter](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Weather-Reporter).
 
+Currently supported geolocators:
+* [IP-API](http://ip-api.com/)
+
 # ROS Service
 
 ## Locate
@@ -33,3 +36,30 @@ string zip
 Launches the rapp geolocator node and can be invoked by executing:
 
 `roslaunch rapp_geolocator geolocator.launch`
+
+# HOP Services
+
+Service URL: `localhost:9001/hop/geolocation`
+
+## Input/Output
+
+```
+Input = {
+    ipaddr: '',
+    engine: ''
+  }
+```
+
+```
+Output = {
+    city: '',
+    country: '',
+    country_code: '',
+    latitude: 0.0,
+    longtitude: 0.0,
+    region: '',
+    timezone: '',
+    zip: '',
+    error: ''
+  }
+```
