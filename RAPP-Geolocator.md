@@ -29,6 +29,7 @@ string timezone
 string zip
 ```
 **Available geolocator values:**
+* '' (uses a default geolocator)
 * 'ip-api'
 
 # Launchers
@@ -52,6 +53,7 @@ Input = {
   }
 ```
 **Available engine values:**
+* '' (uses a default engine)
 * 'ip-api'
 
 ```
