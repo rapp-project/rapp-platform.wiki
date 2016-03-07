@@ -34,6 +34,9 @@ string error           # Error description
 # List of news articles
 rapp_platform_ros_communications/NewsStoryMsg[] stories
 ```
+**Available newsEngine values:**
+* '' (uses default news engine)
+* 'google' 
 
 NewsStoryMsg.msg
 ```
@@ -72,6 +75,9 @@ Input = {
     num_news: 25
   }
 ```
+**Available news_engine values:**
+* '' (uses default news engine)
+* 'google' 
 
 ```
 Output = {
