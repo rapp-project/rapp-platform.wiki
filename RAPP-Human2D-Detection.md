@@ -7,7 +7,7 @@ Service type:
 ```bash
 #Contains info about time and reference
 Header header
-#The image's filename to perform face detection
+#The image's filename to perform human detection
 string imageFilename
 ---
 #Container for detected face positions
