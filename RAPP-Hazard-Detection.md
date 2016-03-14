@@ -2,6 +2,8 @@ In the RAPP case, the hazard detection functionality is implemented in the form 
 
 ## Light checking
 
+Sample image (taken at exposure of 1ms) present a lamp that is switched on (see figure). Final result for image is computed by comparison of average brightness of eight surrounding regions (red) with central region (blue). In the case of looking at the lamp central region will be much brighter than surrounding (light left switched on). In case of looking through the door into other room central column will be brighter than border ones for light left switched on.
+
 [[images/hazard_detection/lamp_on_small.jpg]]
 
 ## Door checking
