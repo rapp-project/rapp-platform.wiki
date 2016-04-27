@@ -17,13 +17,15 @@ We will navigate to the rapp-platform/rapp_platform_ros_communications/srv folde
     # Contains info about time and reference
     Header header
     # General string for simple queries
-    string instance_name
-    string[] attribute_names
-    string[] attribute_values
+    string username
+    int32 a
+    int32 b
     ---
     # The results of the query
-    string[] trace
-    string[] confirmation
+    string userOntologyAlias
+    int32 timestamp
     bool success 
     string error
 
+The success and error variables are used to identify whether the application executed successfully and if any error was encountered. Great, now save the file and lets move on to declaring it in the package. Open the rapp-platform/rapp_platform_ros_communications/CMakeLists.txt file and add the following line within the add_service_files() block, ExampleServices/tutorialExampleServiceSrv.srv. This line will declare the srv file we created and stage it to be compiled.
+Now we need to recompile the package. Please navigate to the root RAPP Platform directory, /rapp-platform and invoke the command catkin_make --pkg rapp_platform_ros_communications. In case you encounter problems, please delete the folders build and devel within the /rapp_platform directory and run catkin_make, this will recompile the whole project.
