@@ -1,7 +1,7 @@
 In this example, a very detailed guide will be presented that will cover the basics of creating an example RAPP Platform service. It is addressed to the novice user and as such, experienced users may find it too detailed or need to skip over some sections. By the end of the tutorial you should be able to call the service itself and obtain meaningful results. What you will learn:
 
 
-* How to create a ROS service in the RAPP Platform that can either stand alone or even depend to other RAPP Platform services.
+* How to create a ROS service in the RAPP Platform that can either stand alone or even depend on other RAPP Platform services (meaning it will directly call other ROS services).
 * How to write functional tests for the ROS service and how to execute them.
 * How to create a HOP service for the ROS service that you created. The HOP service will be exposed on the network and will allow you to call the service over an http web request.
 * How to write a final integration test that tests the whole procedure and how to call it
@@ -23,6 +23,7 @@ We will navigate to the rapp-platform/rapp_platform_ros_communications/srv folde
     ---
     # The results of the query
     string userOntologyAlias
+    int32 additionResult
     int32 timestamp
     bool success 
     string error
@@ -40,16 +41,14 @@ declare main, declare callbacks, etcetc
 create launcher file, add to rapp platform launchers
 
 
+Code of the service follows.
 
     #!/usr/bin/env python
     #Copyright 2015 RAPP
     
+
     import rospy
-import sys
-import calendar
-import time
-from datetime import datetime
-from os.path import expanduser
+    import time
 
     from rapp_platform_ros_communications.srv import (
       tutorialExampleServiceSrv,
@@ -61,8 +60,11 @@ from os.path import expanduser
 
       def exampleServiceFunction(self,req):
         try:
-            res = tutorialExampleServiceSrvResponse()         
-            res.success=False
+            res = tutorialExampleServiceSrvResponse()    
+            res.additionResult=req.a+req.b
+            res.timestamp=int(time.time())
+            res.userOntologyAlias=self.getUserOntologyAlias(req.username)                 
+            res.success=True
         except IOError:
             print "Error: can\'t find login file or read data"
             res.success=False
@@ -70,7 +72,7 @@ from os.path import expanduser
         return res
 
 
-    def getUserOntologyAlias(username):
+    def getUserOntologyAlias(self, username):
         serv_topic = rospy.get_param('rapp_knowrob_wrapper_create_ontology_alias')      
         knowrob_service = rospy.ServiceProxy(serv_topic, createOntologyAliasSrv)
         createOntologyAliasReq = createOntologyAliasSrvRequest()
