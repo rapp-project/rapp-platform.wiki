@@ -38,3 +38,42 @@ get example package
 declare main, declare callbacks, etcetc
 
 create launcher file, add to rapp platform launchers
+
+
+
+    #!/usr/bin/env python
+    #Copyright 2015 RAPP
+    
+    import rospy
+import sys
+import calendar
+import time
+from datetime import datetime
+from os.path import expanduser
+
+    from rapp_platform_ros_communications.srv import (
+      tutorialExampleServiceSrv,
+      tutorialExampleServiceSrvRequest,
+      tutorialExampleServiceSrvResponse
+    )
+
+    class ExampleService:
+
+      def exampleServiceFunction(self,req):
+        try:
+            res = tutorialExampleServiceSrvResponse()         
+            res.success=False
+        except IOError:
+            print "Error: can\'t find login file or read data"
+            res.success=False
+            res.trace.append("Error: can\'t find login file or read data")
+        return res
+
+
+continue
+
+
+
+
+
+
