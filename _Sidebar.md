@@ -53,4 +53,5 @@
 - [How to call the HOP service I created?](https://github.com/rapp-project/rapp-platform/wiki/How-to-call-the-HOP-service-I-created%3F)
 - [How to implement an integration test?](https://github.com/rapp-project/rapp-platform/wiki/How-to-implement-an-integration-test%3F)
 - [Create and authenticate a new RAPP User](https://github.com/rapp-project/rapp-platform/wiki/Create-and-authenticate-a-new-RAPP-user)
+- [A full RAPP Platform service creation example](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example)
 
