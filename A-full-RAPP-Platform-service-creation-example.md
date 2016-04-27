@@ -58,29 +58,29 @@ Code of the service follows.
 
     class ExampleService:
 
-      def exampleServiceFunction(self,req):
-        try:
-            res = tutorialExampleServiceSrvResponse()    
-            res.additionResult=req.a+req.b
-            res.timestamp=int(time.time())
-            res.userOntologyAlias=self.getUserOntologyAlias(req.username)                 
-            res.success=True
-        except IOError:
-            print "Error: can\'t find login file or read data"
-            res.success=False
-            res.trace.append("Error: can\'t find login file or read data")
-        return res
+        def exampleServiceFunction(self,req):
+            try:
+                res = tutorialExampleServiceSrvResponse()    
+                res.additionResult=req.a+req.b
+                res.timestamp=int(time.time())
+                res.userOntologyAlias=self.getUserOntologyAlias(req.username)                 
+                res.success=True
+            except IOError:
+                print "Error: can\'t find login file or read data"
+                res.success=False
+                res.trace.append("Error: can\'t find login file or read data")
+            return res
 
 
-    def getUserOntologyAlias(self, username):
-        serv_topic = rospy.get_param('rapp_knowrob_wrapper_create_ontology_alias')      
-        knowrob_service = rospy.ServiceProxy(serv_topic, createOntologyAliasSrv)
-        createOntologyAliasReq = createOntologyAliasSrvRequest()
-        createOntologyAliasReq.username=username
-        createOntologyAliasResponse = knowrob_service(createOntologyAliasReq)
-        if(createOntologyAliasResponse.success!=True):
-            return "None"      
-        return createOntologyAliasResponse.ontology_alias
+        def getUserOntologyAlias(self, username):
+            serv_topic = rospy.get_param('rapp_knowrob_wrapper_create_ontology_alias')      
+            knowrob_service = rospy.ServiceProxy(serv_topic, createOntologyAliasSrv)
+            createOntologyAliasReq = createOntologyAliasSrvRequest()
+            createOntologyAliasReq.username=username
+            createOntologyAliasResponse = knowrob_service(createOntologyAliasReq)
+            if(createOntologyAliasResponse.success!=True):
+                return "None"      
+            return createOntologyAliasResponse.ontology_alias
 
 
 continue
