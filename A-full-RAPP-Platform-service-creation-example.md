@@ -70,6 +70,17 @@ from os.path import expanduser
         return res
 
 
+    def getUserOntologyAlias(username):
+        serv_topic = rospy.get_param('rapp_knowrob_wrapper_create_ontology_alias')      
+        knowrob_service = rospy.ServiceProxy(serv_topic, createOntologyAliasSrv)
+        createOntologyAliasReq = createOntologyAliasSrvRequest()
+        createOntologyAliasReq.username=username
+        createOntologyAliasResponse = knowrob_service(createOntologyAliasReq)
+        if(createOntologyAliasResponse.success!=True):
+            return "None"      
+        return createOntologyAliasResponse.ontology_alias
+
+
 continue
 
 
