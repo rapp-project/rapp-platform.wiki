@@ -10,4 +10,20 @@ In this example, a very detailed guide will be presented that will cover the bas
 In this section we will cover how to create a basic ROS RAPP Platform service.
 
 ### Creating the service's srv file
-When creating a ROS service, the first thing to decide is what the service will accept as input, and what it will return as output. These must be declared in a special file, called the service's srv file.
+When creating a ROS service, the first thing to decide is what the service will accept as input, and what it will return as output. These must be declared in a special file, called the service's srv file. RAPP Platform conveniently places all ROS service srv files, as well as ROS service message files in the rapp-platform/rapp_platform_ros_communications/ package. Let us assume that the service we should to create takes as input two integer number, adds them together and returns the result. To make it even spicier we will add to that to also take as input a username, so it can return some user specific information by calling another ROS service and finally also return a unix timestamp of the time the service was called.
+
+We will navigate to the rapp-platform/rapp_platform_ros_communications/srv folder, and create a new dir there named ExampleServices. In this directory then we will create a file named tutorialExampleServiceSrv.srv. Now open this file, and put the following code within, that will declare the inputs and outputs of the service:
+
+    # Contains info about time and reference
+    Header header
+    # General string for simple queries
+    string instance_name
+    string[] attribute_names
+    string[] attribute_values
+    ---
+    # The results of the query
+    string[] trace
+    string[] confirmation
+    bool success 
+    string error
+
