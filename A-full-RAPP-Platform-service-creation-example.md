@@ -9,4 +9,5 @@ In this example, a very detailed guide will be presented that will cover the bas
 ##  Section 1: Creating a ROS RAPP Platform example service
 In this section we will cover how to create a basic ROS RAPP Platform service.
 
-### When creating a ROS service, the first thing to decide is what the service will accept as input, and what it will return as output. These must be declared in a special file, called the service's srv file.
+### Creating the service's srv file
+When creating a ROS service, the first thing to decide is what the service will accept as input, and what it will return as output. These must be declared in a special file, called the service's srv file.
