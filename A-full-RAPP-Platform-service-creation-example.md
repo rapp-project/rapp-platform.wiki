@@ -1,4 +1,8 @@
-In this example, a basic guide will be presented that will cover the basics of creating an example RAPP Platform service. It is addressed to the novice user and as such, experienced users may find it too detailed or need to skip over some sections. By the end of the tutorial you should be able to call the service itself and obtain meaningful results. What you will learn:
+In this example, a basic guide will be presented that will cover the basics of creating an example RAPP Platform service. It is addressed to the novice user and as such, experienced users may find it too detailed or need to skip over some sections. This tutorial assumes some basic ROS knowledge. Users not familiar with ROS are advised to first complete relevant ROS tutorials that can be found at
+
+http://wiki.ros.org/ROS/Tutorials
+
+By the end of the tutorial you should be able to call the service itself and obtain meaningful results. What you will learn:
 
 
 * How to create a ROS service in the RAPP Platform.
@@ -48,7 +52,49 @@ Within this file, any parameter can be declared. What we declared was the name o
     command="load" />
     </launch>
     
+This file declares the launcher of the service.
 
+Now, navigate into the rapp-platform/rapp_example_service/src folder where we will create our source code files according to the coding standards of the RAPP project.
+The first file we will create is named rapp_example_service_main.py, where only the main function will be declared. The code follows below.
+
+    #!/usr/bin/env python
+
+    import rospy
+    from rapp_example_service import ExampleService
+
+    ## @brief The main function that initiates the CognitiveExercise ROS Node  
+    if __name__ == "__main__":
+        rospy.init_node('ExampleService')
+        ExampleServicesNode = ExampleService()
+        rospy.spin()
+  
+We have declared the main function of the ROS node and launched the ROS node with the rospy.spin() command.
+Now we will create the rapp_example_service.py file. The code follows below.
+
+#!/usr/bin/env python
+    # -*- encode: utf-8 -*-
+    
+    import rospy
+    from add_two_integers import AddTwoIntegers
+    from rapp_platform_ros_communications.srv import (
+        tutorialExampleServiceSrv,
+        tutorialExampleServiceSrvRequest,
+        tutorialExampleServiceSrvResponse
+    )
+    
+    class ExampleService:
+    
+        def __init__(self): 
+            self.serv_topic = rospy.get_param("rapp_example_service_topic")
+            if(not self.serv_topic):
+              rospy.logerror("rapp_example_service_topic")
+            self.serv=rospy.Service(self.serv_topic, tutorialExampleServiceSrv, self.tutorialExampleServiceDataHandler)
+    
+        def tutorialExampleServiceDataHandler(self,req):
+            res = tutorialExampleServiceSrvResponse()
+            it = AddTwoIntegers()
+            res=it.addTwoIntegersFunction(req)
+            return res   
 
 create launcher file, add to rapp platform launchers
 
