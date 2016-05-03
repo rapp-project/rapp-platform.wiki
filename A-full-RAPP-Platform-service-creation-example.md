@@ -35,7 +35,7 @@ Open the rapp-platform/rapp_platform_ros_communications/CMakeLists.txt file and 
 
 Now we need to recompile the package. Please navigate to the root RAPP Platform directory, /rapp-platform and invoke the command catkin_make --pkg rapp_platform_ros_communications, this will recompile only the specific package. In case you encounter problems, please delete the folders build and devel within the /rapp_platform directory and run catkin_make, this will recompile the whole project.
 
-##  Section 2: Creating a new ROS node and launching the ROS service
+##  Section 2: Creating a new ROS node and launch the ROS service
 In order to create a new ROS node, navigate within the rapp-platform and execute the command
 
     catkin_create_pkg rapp_example_service std_msgs rospy rapp_platform_ros_communications
