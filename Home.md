@@ -56,5 +56,7 @@ Welcome to the rapp-platform wiki! Here you can find the documentation of every 
 - [Create and authenticate a new RAPP User](https://github.com/rapp-project/rapp-platform/wiki/Create-and-authenticate-a-new-RAPP-user)
 
 ####Full tutorials
-- [A full RAPP Platform service creation example](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example)
-
+- [A full RAPP Platform service creation example (novice)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example)
+- [A full RAPP Platform service creation example (advanced)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example)
+- [Create a robotic application for NAO in Python (novice)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example)
+- [Create a robotic application for NAO in Python (advanced)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example)
