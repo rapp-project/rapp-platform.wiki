@@ -71,9 +71,8 @@ The first file we will create is named rapp_example_service_main.py, where only 
 We have declared the main function of the ROS node and launched the ROS node with the rospy.spin() command.
 Now we will create the rapp_example_service.py file. The code follows below.
 
-#!/usr/bin/env python
-    # -*- encode: utf-8 -*-
-    
+    #!/usr/bin/env python
+        
     import rospy
     from add_two_integers import AddTwoIntegers
     from rapp_platform_ros_communications.srv import (
@@ -96,36 +95,34 @@ Now we will create the rapp_example_service.py file. The code follows below.
             res=it.addTwoIntegersFunction(req)
             return res   
 
-create launcher file, add to rapp platform launchers
+In this file, we initially declare python dependencies, one of them is the AddTwoIntegers class which we will define in a new file next. As you can see, we have imported the srv message files that we declared in the rapp_platform_ros_communications package. We also imported the name of the service from the .yaml file located in the cfg folder by the rospy.get_param() command. The return message of the service is handled by the DataHandler function we created, named tutorialExampleServiceDataHandler.
 
-
-Code of the service follows.
+The last file we need to create is the add_two_integers.py file. The code follows below.
 
     #!/usr/bin/env python
-    #Copyright 2015 RAPP
     
-
     import rospy
-    import time
-
     from rapp_platform_ros_communications.srv import (
-      tutorialExampleServiceSrv,
-      tutorialExampleServiceSrvRequest,
-      tutorialExampleServiceSrvResponse
+        tutorialExampleServiceSrv,
+        tutorialExampleServiceSrvRequest,
+        tutorialExampleServiceSrvResponse
     )
-
-    class ExampleService:
-
-        def exampleServiceFunction(self,req):
-            res = tutorialExampleServiceSrvResponse()    
+    
+    class AddTwoIntegers:
+    
+        def addTwoIntegersFunction(self,req):
+            res = tutorialExampleServiceSrvResponse()
             res.additionResult=req.a+req.b
             return res
 
+In this file, initially we define the imports again and following we define the AddTwoIntegers class and within it a simple function named addTwoIntegersFunction that accepts the service requirements as input and returns the service response. We initially construct the response named res, and we assign to the addition value the addition of the parameters a and b.
 
-continue
+In order to test that our ROS service works, we navigate back to our workspace, the rapp-platform-catkin-ws/ folder and we invoke the catkin_make command. Next, we will launch our service using the launcher we created by the command
 
+    roslaunch rapp_example_service rapp_example_service.launch
 
+With our service launched, use a different terminal and type
 
+    rosservice call /rapp/rapp_example_service/add_two_integers
 
-
-
+and immediately press tab twice in order to auto complete the service requirements. Please assign values on the parameters a and b and hit enter. Voila! You can see the result in the additionResult parameter.
