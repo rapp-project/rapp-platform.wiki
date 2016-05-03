@@ -42,3 +42,32 @@ cd ~/rapp_nao
 git clone https://github.com/rapp-project/rapp-robots-api.git
 ```
 
+Similarly to the NaoQi Python libraries, the ```PYTHONPATH``` variable has to be updated:
+
+```
+echo 'export PYTHONPATH=$PYTHONPATH:~/rapp_nao/rapp-robots-api/python/abstract_classes' >> ~/.bashrc
+export 'PYTHONPATH=$PYTHONPATH:~/rapp_nao/rapp-robots-api/python/implementations/nao_v4_naoqi2.1.4' >> ~/.bashrc
+source ~/.bashrc
+```
+
+The last step to configure the ```rapp-robots-api``` is to declare the NAO IP. It should be stated that the PC and NAO **must** be in the same LAN. In order to find the NAO IP just press once its chest button while in operation and the robot will dictate it.
+
+The IP must be declared in the first line of [this](https://github.com/rapp-project/rapp-robots-api/blob/master/python/implementations/nao_v4_naoqi2.1.4/nao_connectivity) file, thus if the IP is ```192.168.0.101``` the ```nao_connectivity``` file located under ```~/rapp_nao/rapp-robots-api/python/implementations/nao_v4_naoqi2.1.4/nao_connectivity``` should contain:
+
+```
+192.168.0.101
+9559
+```
+
+Now all tools are in place to write our simple NAO Python application.
+
+##Writing a simple application
+
+Let's create a Python file for our application and give it execution rights:
+
+```
+cd ~/rapp_nao
+mkdir rapps && cd rapps
+touch simple_app.py
+chmod +x simple_app.py
+```
