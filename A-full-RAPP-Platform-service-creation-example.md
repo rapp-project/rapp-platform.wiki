@@ -32,8 +32,23 @@ Open the rapp-platform/rapp_platform_ros_communications/CMakeLists.txt file and 
 Now we need to recompile the package. Please navigate to the root RAPP Platform directory, /rapp-platform and invoke the command catkin_make --pkg rapp_platform_ros_communications, this will recompile only the specific package. In case you encounter problems, please delete the folders build and devel within the /rapp_platform directory and run catkin_make, this will recompile the whole project.
 
 ##  Section 2: Creating a new ROS node and launching the ROS service
-get example package
-declare main, declare callbacks, etcetc
+In order to create a new ROS node, navigate within the rapp-platform and execute the command
+
+    catkin_create_pkg rapp_example_service std_msgs rospy rapp_platform_ros_communications
+
+This command creates a new package named rapp_example_service and adds the its dependencies upon the std_msgs, rospy and rapp_platform_ros_communications packages. You can now navigate within the newly created rapp-platform/rapp_example_service folder and create a folder named cfg. Within it create a file named rapp_example_service_params.yaml. Open the file and type the following within:
+
+    rapp_example_service_topic: /rapp/rapp_example_service/add_two_integers
+
+Within this file, any parameter can be declared. What we declared was the name of the service. Now please navigate back into the rapp-platform/rapp_example_service folder, and create a folder named launch. Within it create a file named rapp_example_service.launch. Open the file and type the following within:
+
+    <launch>
+      <node name="rapp_example_service_node" pkg="rapp_example_service" type="rapp_example_service_main.py" output="screen" />
+      <rosparam file="$(find rapp_example_service)/cfg/rapp_example_service_params.yaml" 
+    command="load" />
+    </launch>
+    
+
 
 create launcher file, add to rapp platform launchers
 
