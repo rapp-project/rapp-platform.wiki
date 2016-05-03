@@ -61,8 +61,7 @@ The first file we will create is named rapp_example_service_main.py, where only 
 
     import rospy
     from rapp_example_service import ExampleService
-
-    ## @brief The main function that initiates the CognitiveExercise ROS Node  
+     
     if __name__ == "__main__":
         rospy.init_node('ExampleService')
         ExampleServicesNode = ExampleService()
