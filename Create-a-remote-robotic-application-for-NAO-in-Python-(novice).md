@@ -71,3 +71,86 @@ mkdir rapps && cd rapps
 touch simple_app.py
 chmod +x simple_app.py
 ```
+
+The first step is to check if everything is in place. Write the following in the ```simple_app.py``` file:
+
+```python
+#!/usr/bin/env python
+from rapp_robot_api import RappRobot
+rh = RappRobot()
+rh.audio.speak("Hello there!")
+```
+
+If everything was set-up correctly the NAO robot should talk and say "Hello there!" to you. If not, one of the aforementioned instructions was not performed correctly (or if it they all were, please submit a bug to correct this tutorial!).
+
+Now for the real application, you can use any of the documented API calls that exist [here](https://github.com/rapp-project/rapp-robots-api/tree/master/python). Insert the following in the ```simple_app.py``` file:
+
+```python
+#!/usr/bin/env python
+
+# Import the RAPP Robot API
+from rapp_robot_api import RappRobot
+# Create an object in order to call the desired functions
+rh = RappRobot()
+
+# Adjust the NAO master volume and ask for instructions. The valid commands are 'stand' and 'sit' and NAO waits for 5 seconds
+rh.audio.setVolume(75)
+rh.audio.speak("Hello there! What do you want me to do? I can sit or stand.")
+[r, e] = rh.audio.speechDetection(['sit', 'stand'], 5)
+
+# Check which command was dictated by the human
+if r == 'sit':
+    # The motors must be enabled for NAO to move
+    rh.motion.enableMotors()
+    # NAO sits with 75% of its maximum speed
+    rh.humanoid_motion.goToPosture('Sit', 0.75)
+elif r == 'stand':
+    # The motors must be enabled for NAO to move
+    rh.motion.enableMotors()
+    # NAO stands with 75% of its maximum speed
+    rh.humanoid_motion.goToPosture('Stand', 0.75)
+else:
+    # No command was dictated or the command was not understood
+    pass
+
+# Ask the human what movement to do: move the hands or the head?
+rh.audio.speak("Do you want me to move my hands or my head?")
+[r, e] = rh.audio.speechDetection(['hands', 'head'], 5)
+
+rh.motion.enableMotors()
+if r == 'hands':
+    nh.audio.speak("Do you want me to open the left or right hand?")
+    [res, err] = rh.audio.speechDetection(['left', 'right'], 5)
+    if res == 'left':
+        nh.humanoid_motion.openHand('Left')
+    elif res == 'right':
+        nh.humanoid_motion.openHand('Right')
+    else:
+        pass
+     
+    nh.audio.speak("I will close my hands now")
+    nh.humanoid_motion.closeHand('Right')
+    nh.humanoid_motion.closeHand('Left')
+elif r == 'head':
+    nh.audio.speak("Do you want me to turn my head left or right?")
+    [res, err] = rh.audio.speechDetection(['left', 'right'], 5)
+
+    # The head moves by 0.4 rads left or right with 50% of its maximum speed
+    if res == 'left':
+        nh.humanoid_motion.setJointAngles(['HeadYaw'], [-0.4], 0.5)
+    elif res == 'right':
+        nh.humanoid_motion.setJointAngles(['HeadYaw'], [0.4], 0.5)
+    else:
+        pass
+     
+    nh.audio.speak("I will look straight now")
+    nh.humanoid_motion.setJointAngles(['HeadYaw'], [0], 0.5)
+else:
+    pass
+
+nh.audio.speak("And now I will sit down and sleep!")
+nh.humanoid_motion.goToPosture('Sit', 0.7)
+nh.motion.disableMotors()
+```
+
+As you may have noticed the API calls are robot-agnostic, meaning that the developer (you) can create applications without having to specify on which robot they will be executed. If a specific function is not implemented in a robot that will execute this application, the specific command will simply have no effect.
