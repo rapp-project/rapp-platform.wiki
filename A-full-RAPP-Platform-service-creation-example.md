@@ -12,7 +12,7 @@ By the end of the tutorial you should be able to call the service itself and obt
 ##  Section 1: Creating a ROS RAPP Platform example service
 In this section we will cover how to create a basic ROS RAPP Platform service.
 
-### Creating the service's srv file
+### Create the service srv file
 When creating a ROS service, the first thing to decide is what the service will accept as input, and what it will return as output. These must be declared in a special file, called the service's srv file. RAPP Platform conveniently places all ROS service srv files, as well as ROS service message files in the rapp-platform/rapp_platform_ros_communications/ package. Let us assume that the service we should to create takes as input two integer number, adds them together and returns the result. 
 
 We will navigate to the rapp-platform/rapp_platform_ros_communications/srv folder, and create a new dir there named ExampleServices. In this directory then we will create a file named tutorialExampleServiceSrv.srv. Now open this file, and put the following code within, that will declare the inputs and outputs of the service:
@@ -30,7 +30,7 @@ Open the rapp-platform/rapp_platform_ros_communications/CMakeLists.txt file and 
 
 Now we need to recompile the package. Please navigate to the root RAPP Platform directory, /rapp-platform and invoke the command catkin_make --pkg rapp_platform_ros_communications, this will recompile only the specific package. In case you encounter problems, please delete the folders build and devel within the /rapp_platform directory and run catkin_make, this will recompile the whole project.
 
-##  Section 2: Creating a new ROS node and launch the ROS service
+##  Section 2: Create a new ROS node and launch the ROS service
 In order to create a new ROS node, navigate within the rapp-platform and execute the command
 
     catkin_create_pkg rapp_example_service std_msgs rospy rapp_platform_ros_communications
@@ -120,3 +120,5 @@ With our service launched, use a different terminal and type
     rosservice call /rapp/rapp_example_service/add_two_integers
 
 and immediately press tab twice in order to auto complete the service requirements. Please assign values on the parameters a and b and hit enter. Voila! You can see the result in the additionResult parameter.
+
+##  Section 2: Create the HOP web service
