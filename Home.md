@@ -57,6 +57,6 @@ Welcome to the rapp-platform wiki! Here you can find the documentation of every 
 
 ####Full tutorials
 - [A full RAPP Platform service creation example (novice)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example)
-- [A full RAPP Platform service creation example (advanced)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example)
-- [Create a robotic application for NAO in Python (novice)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example)
-- [Create a robotic application for NAO in Python (advanced)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example)
+- [A full RAPP Platform service creation example (advanced)]()
+- [Create a robotic application for NAO in Python (novice)]()
+- [Create a robotic application for NAO in Python (advanced)]()
