@@ -18,7 +18,6 @@ When creating a ROS service, the first thing to decide is what the service will 
 We will navigate to the rapp-platform/rapp_platform_ros_communications/srv folder, and create a new dir there named ExampleServices. In this directory then we will create a file named tutorialExampleServiceSrv.srv. Now open this file, and put the following code within, that will declare the inputs and outputs of the service:
     
     Header header    
-    string username
     int32 a
     int32 b
     ---       
