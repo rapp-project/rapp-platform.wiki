@@ -30,3 +30,15 @@ Next, the PYTHONPATH environmental variable must be updated with the location of
 echo 'export PYTHONPATH=$PYTHONPATH:~/rapp_nao/pynaoqi-python2.7-2.1.4.13-linux64' >> ~/.bashrc
 source ~/.bashrc
 ```
+
+Now, the NaoQi is ready for utilization. The next step is to setup the ```rapp-robots-api``` Python libraries.
+
+####RAPP Robots API libraries setup
+
+The first step is to clone the appropriate GitHub repository:
+
+```
+cd ~/rapp_nao
+git clone https://github.com/rapp-project/rapp-robots-api.git
+```
+
