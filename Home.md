@@ -58,12 +58,15 @@ Welcome to the rapp-platform wiki! Here you can find the documentation of every 
 ####Full tutorials
 
 #####RAPP Platform
-- [--Under construction-- A full RAPP Platform service creation example (easy)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example)
-- [--Todo-- A full RAPP Platform service creation example (medium)]()
+- TODO: [A full RAPP Platform service creation example: Simple addition (easy)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example)
+- TODO: [A full RAPP Platform service creation example (medium)]()
 
 #####Robotic applications
 - [Remote application for NAO in Python: Move by speech (easy)](https://github.com/rapp-project/rapp-platform/wiki/Create-a-remote-robotic-application-for-NAO-in-Python-(novice))
 - [In-robot application for NAO in Python: Move by speech (easy)](https://github.com/rapp-project/rapp-platform/wiki/Create-an-in-robot-application-for-NAO-in-Python-(novice))
-- [Remote application for NAO in Python: Detect and track QR tags (medium)]()
-- [Remote application for NAO in Python: Use ROS & TLD tracker to approach arbitrary objects (hard)]()
-- [In-robot application for NAO in Python: Create a cognitive game (hard)]()
+- TODO: [Remote application for NAO in Python: Detect and track QR tags (medium)]()
+- TODO: [Remote application for NAO in Python: Use ROS & TLD tracker to approach arbitrary objects (hard)]()
+- TODO: [In-robot application for NAO in Python: Create a cognitive game (hard)]()
+
+#####Cloud agents
+- TODO: [Create a simple custom Cloud-agent based service: Addition]()
