@@ -122,3 +122,5 @@ With our service launched, use a different terminal and type
 and immediately press tab twice in order to auto complete the service requirements. Please assign values on the parameters a and b and hit enter. Voila! You can see the result in the additionResult parameter.
 
 ##  Section 2: Create the HOP web service
+
+##  Section 3: Update the RAPP Platform API
