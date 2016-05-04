@@ -154,3 +154,9 @@ nh.motion.disableMotors()
 ```
 
 As you may have noticed the API calls are robot-agnostic, meaning that the developer (you) can create applications without having to specify on which robot they will be executed. If a specific function is not implemented in a robot that will execute this application, the specific command will simply have no effect.
+
+Finally, the last step is to execute the RApp:
+
+```
+python ~/rapp_nao/rapps/simple_app.py
+```
