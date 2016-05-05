@@ -59,7 +59,7 @@ Welcome to the rapp-platform wiki! Here you can find the documentation of every 
 
 #####RAPP Platform
 - TODO: [A full RAPP Platform service creation example: Simple addition (easy)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example)
-- TODO: [A full RAPP Platform service creation example (medium)]()
+- TODO: [A full RAPP Platform service creation example (advanced)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example-advanced)
 
 #####Robotic applications
 - [Remote application for NAO in Python: Move by speech (easy)](https://github.com/rapp-project/rapp-platform/wiki/Create-a-remote-robotic-application-for-NAO-in-Python-(novice))
