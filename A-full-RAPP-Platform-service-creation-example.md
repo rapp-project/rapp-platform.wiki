@@ -1,4 +1,8 @@
-In this example, a basic guide will be presented that will cover the basics of creating an example RAPP Platform service. It is addressed to the novice user and as such, experienced users may find it too detailed or need to skip over some sections. This tutorial assumes some basic ROS knowledge. Users not familiar with ROS are advised to first complete relevant ROS tutorials that can be found at
+In this example, a basic guide will be presented that will cover the basics of creating an example RAPP Platform service. We assume that you have successfully installed the RAPP Platform and run the tests, if not please see our installation guide located at
+
+https://github.com/rapp-project/rapp-platform/wiki/How-can-I-set-up-the-RAPP-Platform-in-my-PC%3F
+
+It is addressed to the novice user and as such, experienced users may find it too detailed or need to skip over some sections. This tutorial assumes some basic ROS knowledge. Users not familiar with ROS are advised to first complete relevant ROS tutorials that can be found at
 
 http://wiki.ros.org/ROS/Tutorials
 
@@ -28,7 +32,9 @@ Great, now save the file and lets move on to declaring it in the package.
 
 Open the rapp-platform/rapp_platform_ros_communications/CMakeLists.txt file and add the following line within the add_service_files() block, ExampleServices/tutorialExampleServiceSrv.srv. This line will declare the srv file we created and stage it to be compiled.
 
-Now we need to recompile the package. Please navigate to the root RAPP Platform directory, /rapp-platform and invoke the command catkin_make --pkg rapp_platform_ros_communications, this will recompile only the specific package. In case you encounter problems, please delete the folders build and devel within the /rapp_platform directory and run catkin_make, this will recompile the whole project.
+Now we need to recompile the package. Please navigate to the root RAPP Platform directory, /rapp-platform and invoke the command
+    catkin_make --pkg rapp_platform_ros_communications
+this will recompile only the specific package. In case you encounter problems, please delete the folders build and devel within the /rapp_platform directory and run catkin_make, this will recompile the whole project.
 
 ##  Section 2: Create a new ROS node and launch the ROS service
 In order to create a new ROS node, navigate within the rapp-platform and execute the command
