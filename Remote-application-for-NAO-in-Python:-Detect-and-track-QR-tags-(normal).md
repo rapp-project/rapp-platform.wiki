@@ -22,14 +22,14 @@ Please check [here](https://github.com/rapp-project/rapp-platform/wiki/Create-a-
 
 It is assumed that till now you have created the ```~/rapp_nao``` folder where the NaoQi Python libraries and the RAPP Robots API Python libraries exist. The next step is to clone the RAPP Platform API:
 
-```
+```bash
 cd ~/rapp_nao
 git clone https://github.com/rapp-project/rapp-api.git
 ```
 
 In order to utilize the RAPP Platform API the PYTHONPATH environmental variable has to be updated:
 
-```
+```bash
 export 'PYTHONPATH=$PYTHONPATH:~/rapp_nao/rapp-api/python' >> ~/.bashrc
 source ~/.bashrc
 ```
@@ -41,3 +41,52 @@ It should be stated that if you have already set-up the RAPP Platform in your PC
 In order to set-up the RAPP Platform you can follow [this tutorial](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-set-up-the-RAPP-Platform-in-my-PC%3F). Have in mind that the RAPP Platform installation is quite time consuming.
 
 ##Writing the application
+
+Let's create a Python file for our application and give it execution rights:
+
+```bash
+cd ~/rapp_nao
+mkdir rapps && cd rapps
+touch qr_app.py
+chmod +x qr_app.py
+```
+
+The robotic application follows:
+
+```python
+#!/usr/bin/env python
+
+import time, threading
+# Import the RAPP Robot API
+from rapp_robot_api import RappRobot
+# Import the QR detection module
+from RappCloud import QrDetection
+
+# Create an object in order to call the desired functions
+rh = RappRobot()
+# Instantiate a new FaceDetection service.
+qrDetector = QrDetection(image='')
+
+# Enable the NAO motors for the head to move
+rh.motion.enableMotors()
+
+def callback():
+    # Capture an image from the NAO cameras
+    rh.vision.capturePhoto("/home/nao/qr.jpg", "front", "640x480")
+    # Get the photo to the PC
+    rh.utilities.moveFileToPC("/home/nao/qr.jpg", "~/rapp_nao/qr.jpg")
+    # Check if QRs exist
+    qrDetector.file = "~/rapp_nao/qr.jpg"
+    res = qrDetector.call()
+
+    qr_center = ? ## Todo here
+ 
+    # Directions are computed bounded in [-1,1]
+    direction_x = (qr_center.x - (640/2)) / (640.0 / 2.0)
+    direction_y = (qr_center.y - (480/2)) / (480.0 / 2.0)
+    # Set NAO angles according to the QR center
+    rh.humanoid_motion.setJointAngles(["HeadYaw", "HeadPitch"], [direction_x * 0.1, direction_y * 0.1], 0.5)
+
+# Call the callback every 1 sec
+threading.Timer(1, callback).start()
+```
