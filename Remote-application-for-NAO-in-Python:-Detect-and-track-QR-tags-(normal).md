@@ -82,10 +82,10 @@ def callback():
     qr_center = ? ## Todo here
  
     # Directions are computed bounded in [-1,1]
-    direction_x = (qr_center.x - (640/2)) / (640.0 / 2.0)
-    direction_y = (qr_center.y - (480/2)) / (480.0 / 2.0)
+    dir_x = (qr_center.x - (640/2)) / (640.0 / 2.0)
+    dir_y = (qr_center.y - (480/2)) / (480.0 / 2.0)
     # Set NAO angles according to the QR center
-    rh.humanoid_motion.setJointAngles(["HeadYaw", "HeadPitch"], [direction_x * 0.1, direction_y * 0.1], 0.5)
+    rh.humanoid_motion.setJointAngles(["HeadYaw", "HeadPitch"], [dir_x * 0.1, dir_y * 0.1], 0.5)
 
 # Call the callback every 1 sec
 threading.Timer(1, callback).start()
