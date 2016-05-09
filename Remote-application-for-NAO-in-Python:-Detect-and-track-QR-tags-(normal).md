@@ -93,3 +93,5 @@ def callback():
 # Call the callback every 1 sec
 threading.Timer(1, callback).start()
 ```
+
+Finally, you just have to execute ```python ~/rapp_nao/rapps/qr_app.py``` to deploy the application.
