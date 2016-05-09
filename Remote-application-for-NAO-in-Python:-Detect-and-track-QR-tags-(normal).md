@@ -79,7 +79,10 @@ def callback():
     qrDetector.file = "~/rapp_nao/qr.jpg"
     res = qrDetector.call()
 
-    qr_center = ? ## Todo here
+    if len(res.qr_centers) == 0: # No QR codes were detected
+        return
+    else: # One or more QR codes detected
+        qr_center = res.qr_centers[0]
  
     # Directions are computed bounded in [-1,1]
     dir_x = (qr_center.x - (640/2)) / (640.0 / 2.0)
