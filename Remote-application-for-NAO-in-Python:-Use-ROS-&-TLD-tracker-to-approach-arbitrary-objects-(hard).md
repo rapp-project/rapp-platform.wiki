@@ -50,7 +50,7 @@ Initially a ROS package must be created that will facilitate the code. The packa
 
 ```bash
 cd ~/rapp_nao/rapps/rapp_catkin_ws/src
-catkin_create_pkg tld_tracker_nao rospy
+catkin_create_pkg tld_tracker_nao rospy geometry_msgs sensor_msgs std_msgs
 mkdir -p tld_tracker_nao/scripts
 touch tld_tracker_nao/scripts/tracker.py
 chmod +x tld_tracker_nao/scripts/tracker.py
