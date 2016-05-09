@@ -28,11 +28,18 @@ The installation procedure can be found [here](http://wiki.ros.org/indigo/Instal
 
 Initially, a ```catkin_repository``` must be created and the ROS packages cloned in it:
 
-```
+```bash
+# Create the proper folders
 mkdir -p ~/rapp_nao/rapps && cd ~/rapp_nao/rapps
 mkdir -p rapp_catkin_ws/src && cd rapp_catkin_ws/src
+# Initialize the Catkin workspace
 catkin_init_workspace
+# Clone the OpenTLD and PANDORA TLD packages
 git clone https://github.com/pandora-auth-ros-pkg/pandora_tld.git
 git clone https://github.com/pandora-auth-ros-pkg/open_tld.git
+# Build the packages
 cd ~/rapp_nao/rapps/rapp_catkin_ws && catkin_make
+# Export the proper environmental variables
+export 'source ~/rapp_nao/rapps/rapp_catkin_ws/devel/setup.bash --extend' >> ~/.bashrc
+source ~/.bashrc
 ```
