@@ -48,7 +48,19 @@ source ~/.bashrc
 
 Initially a ROS package must be created that will facilitate the code. The package will have ```rospy``` as dependency and will be named ```tld_tracker_nao```:
 
-```
+```bash
 cd ~/rapp_nao/rapps/rapp_catkin_ws/src
 catkin_create_pkg tld_tracker_nao rospy
+mkdir -p tld_tracker/scripts
+touch tld_tracker/scripts/tracker.py
+chmod +x tld_tracker/scripts/tracker.py
+```
+
+The contents of ```tracker.py``` follow:
+
+```python
+#!/usr/bin/env python
+
+# Import the RAPP Robot API
+from rapp_robot_api import RappRobot
 ```
