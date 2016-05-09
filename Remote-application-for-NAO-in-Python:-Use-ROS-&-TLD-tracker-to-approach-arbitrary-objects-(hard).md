@@ -38,9 +38,9 @@ catkin_init_workspace
 git clone https://github.com/pandora-auth-ros-pkg/pandora_tld.git
 git clone https://github.com/pandora-auth-ros-pkg/open_tld.git
 # Build the packages
-cd ~/rapp_nao/rapps/rapp_catkin_ws && catkin_make
+cd ~/rapp_nao/rapps/rapp_catkin_ws && catkin_make -j1
 # Export the proper environmental variables
-export 'source ~/rapp_nao/rapps/rapp_catkin_ws/devel/setup.bash --extend' >> ~/.bashrc
+echo 'source ~/rapp_nao/rapps/rapp_catkin_ws/devel/setup.bash --extend' >> ~/.bashrc
 source ~/.bashrc
 ```
 
