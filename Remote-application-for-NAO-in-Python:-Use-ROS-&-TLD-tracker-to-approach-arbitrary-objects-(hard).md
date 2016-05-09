@@ -43,3 +43,12 @@ cd ~/rapp_nao/rapps/rapp_catkin_ws && catkin_make
 export 'source ~/rapp_nao/rapps/rapp_catkin_ws/devel/setup.bash --extend' >> ~/.bashrc
 source ~/.bashrc
 ```
+
+##Creating the application
+
+Initially a ROS package must be created that will facilitate the code. The package will have ```rospy``` as dependency and will be named ```tld_tracker_nao```:
+
+```
+cd ~/rapp_nao/rapps/rapp_catkin_ws/src
+catkin_create_pkg tld_tracker_nao rospy
+```
