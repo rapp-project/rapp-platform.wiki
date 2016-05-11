@@ -57,6 +57,7 @@ Now all tools are in place to write our simple NAO Python application.
 Let's create a Python file for our application and give it execution rights:
 
 ```bash
+mkdir ~/rapp_nao
 cd /home/nao/rapp_nao
 mkdir rapps && cd rapps
 touch simple_app.py
