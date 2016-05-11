@@ -30,7 +30,7 @@ git clone https://github.com/rapp-project/rapp-api.git
 In order to utilize the RAPP Platform API the PYTHONPATH environmental variable has to be updated:
 
 ```bash
-export 'PYTHONPATH=$PYTHONPATH:~/rapp_nao/rapp-api/python' >> ~/.bashrc
+echo 'export PYTHONPATH=$PYTHONPATH:~/rapp_nao/rapp-api/python' >> ~/.bashrc
 source ~/.bashrc
 ```
 
