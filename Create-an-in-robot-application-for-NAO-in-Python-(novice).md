@@ -37,7 +37,7 @@ The next step is to update the ```PYTHONPATH``` variable. Since NAO has Gentoo a
 
 ```bash
 echo 'export PYTHONPATH=$PYTHONPATH:~/rapp-robots-api/python/abstract_classes' >> /home/nao/.bash_profile
-export 'PYTHONPATH=$PYTHONPATH:~/rapp-robots-api/python/implementations/nao_v4_naoqi2.1.4' >> /home/nao/.bash_profile
+echo 'export PYTHONPATH=$PYTHONPATH:~/rapp-robots-api/python/implementations/nao_v4_naoqi2.1.4' >> /home/nao/.bash_profile
 source ~/.bash_profile
 ```
 
