@@ -160,3 +160,5 @@ Finally, the last step is to execute the RApp:
 ```
 python ~/rapp_nao/rapps/simple_app.py
 ```
+
+This application can be found [here](https://github.com/rapp-project/rapps-nao/tree/master/1.move_by_speech-easy).
