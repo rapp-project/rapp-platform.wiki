@@ -94,4 +94,14 @@ def callback():
 threading.Timer(1, callback).start()
 ```
 
+In order to execute the application the RAPP Platform must be up and running. This can be done by executing the two deployment scripts:
+
+```
+bash ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_scripts/deploy/deploy_rapp_ros.sh
+```
+and
+```
+bash ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_scripts/deploy/deploy_web_services.sh
+```
+
 Finally, you just have to execute ```python ~/rapp_nao/rapps/qr_app.py``` to deploy the application.
