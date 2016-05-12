@@ -9,7 +9,9 @@ http://wiki.ros.org/ROS/Tutorials
 By the end of the tutorial you should be able to call the service itself and obtain meaningful results. What you will learn:
 
 
-* How to create a ROS service in the RAPP Platform.
+* How to create a ROS service in the RAPP Platform and how to incorporate its launcher in the RAPP Platform launchers in order for the service to start along with the other services of the RAPP Platform
+* How to call another ROS service within your service
+* How to create a ROS test for your service
 * How to create a HOP service for the ROS service that you created. The HOP service will be exposed on the network and will allow you to call the service over an http web request.
 
 
