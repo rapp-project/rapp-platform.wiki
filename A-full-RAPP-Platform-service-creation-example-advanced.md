@@ -19,14 +19,16 @@ By the end of the tutorial you should be able to call the service itself and obt
 In this section we will cover how to create a basic ROS RAPP Platform service.
 
 ### Create the service srv file
-When creating a ROS service, the first thing to decide is what the service will accept as input, and what it will return as output. These must be declared in a special file, called the service's srv file. RAPP Platform conveniently places all ROS service srv files, as well as ROS service message files in the rapp-platform/rapp_platform_ros_communications/ package. Let us assume that the service we should to create takes as input two integer number, adds them together and returns the result. 
+When creating a ROS service, the first thing to decide is what the service will accept as input, and what it will return as output. These must be declared in a special file, called the service's srv file. RAPP Platform conveniently places all ROS service srv files, as well as ROS service message files in the rapp-platform/rapp_platform_ros_communications/ package. Let us assume that the service we should to create takes as input two integer number, adds them together and returns the result. It also takes as input a string containing the username of a user and it returns a string containing the ontology alias of the user, by making a call to the appropriate ROS RAPP Platform service.
 
 We will navigate to the rapp-platform/rapp_platform_ros_communications/srv folder, and create a new dir there named ExampleServices. In this directory then we will create a file named tutorialExampleServiceSrv.srv. Now open this file, and put the following code within, that will declare the inputs and outputs of the service:
     
     Header header    
     int32 a
     int32 b
+    string username
     ---       
+    string ontologyAlias
     int32 additionResult
 
 
@@ -55,8 +57,11 @@ Within this file, any parameter can be declared. What we declared was the name o
     command="load" />
     </launch>
     
-This file declares the launcher of the service.
+This file declares the launcher of the service. As we want the service to launch automatically when we launch the RAPP Platform services, we need to declare it in the RAPP Platform launcher file, located at rapp-platform/rapp_platform_launchers/launch/rapp_platform_launch.launch. Open the file and add the following line between
+<launch> and </launch>
 
+    <include file="$(find rapp_example_service)/launch/rapp_example_service.launch" />
+    
 Now, navigate into the rapp-platform/rapp_example_service/src folder where we will create our source code files according to the coding standards of the RAPP project.
 The first file we will create is named rapp_example_service_main.py, where only the main function will be declared. The code follows below.
 
