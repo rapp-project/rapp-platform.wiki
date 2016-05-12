@@ -1,4 +1,4 @@
-The current tutorial describes a more complicated application, as it will employ both the robot-agnostic RAPP robot API and the RAPP Platform API, aiming to implement a simple closed-loop tracking of a QR code. This application will be executed remotely in a PC.
+The current tutorial describes a more complicated application, as it will employ both the robot-agnostic RAPP robot API and the RAPP Platform API, aiming to implement a simple detection of a QR code, as well as a reaction from NAO. This application will be executed remotely in a PC.
 
 For this tutorial we will use the following tools:
 
