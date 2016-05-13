@@ -301,4 +301,14 @@ Finally, the application can be launched by:
 roslaunch tld_tracker_nao tld_tracker_nao.launch
 ```
 
-NOTE: Not finished yet
+If everything is correct, a TLD window must be raised, showing live the stream from the NAO front camera. Click on this window, press ```r``` and select a rectangle with your mouse for the NAO to track. Have in mind that the object-to-track must have sufficient features for the TLD to succeed (e.g. a white wall won't work).
+
+Then, NAO should center the object with its head and start moving towards there. There are four reasons for NAO to stop:
+- To loose tracking for 2 seconds
+- To have a sonar measurement under 30 cm 
+- For the head pitch angle to be larger than 0.4 rad or smaller than -0.4 rad (the object is on the floor or very high)
+- The battery level to be under 25%
+
+Below you can see an example where NAO tracks an orange!
+
+![](https://raw.githubusercontent.com/wiki/rapp-project/rapp-platform/images/orange_track.gif)
