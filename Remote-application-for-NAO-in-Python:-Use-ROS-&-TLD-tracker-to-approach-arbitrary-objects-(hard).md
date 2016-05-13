@@ -27,7 +27,7 @@ The installation procedure can be found [here](http://wiki.ros.org/indigo/Instal
 
 After ROS installation, install the NaoQi ROS packages by:
 
-```
+```bash
 sudo apt-get install ros-indigo-naoqi-*
 sudo apt-get install ros-indigo-nao-bringup ros-indigo-nao-apps ros-indigo-usb-cam 
 ```
@@ -54,7 +54,7 @@ source ~/.bashrc
 
 Next, you must change the input image topic to TLD in order to bind the callback from the NAO camera. The ```~/rapp_nao/rapps/rapp_catkin_ws/src/pandora_tld/config/predator_topics.yaml``` must include the following:
 
-```
+```yaml
 predator_alert : /vision/predator_alert
 input_image_topic: /nao_robot/camera/top/camera/image_raw
 begin_hunt_topic: /predator/hunt
