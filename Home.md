@@ -65,7 +65,7 @@ Welcome to the rapp-platform wiki! Here you can find the documentation of every 
 - [Remote application for NAO in Python: Move by speech (easy)](https://github.com/rapp-project/rapp-platform/wiki/Create-a-remote-robotic-application-for-NAO-in-Python-(novice))
 - [In-robot application for NAO in Python: Move by speech (easy)](https://github.com/rapp-project/rapp-platform/wiki/Create-an-in-robot-application-for-NAO-in-Python-(novice))
 - [Remote application for NAO in Python: Detect and track QR tags (normal)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Detect-and-track-QR-tags-(normal))
-- TODO: [Remote application for NAO in Python: Use ROS & TLD tracker to approach arbitrary objects (hard)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Use-ROS-&-TLD-tracker-to-approach-arbitrary-objects-(hard))
+- [Remote application for NAO in Python: Use ROS & TLD tracker to approach arbitrary objects (hard)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Use-ROS-&-TLD-tracker-to-approach-arbitrary-objects-(hard))
 - TODO: [In-robot application for NAO in Python: Create a cognitive game (hard)]()
 
 #####Cloud agents
