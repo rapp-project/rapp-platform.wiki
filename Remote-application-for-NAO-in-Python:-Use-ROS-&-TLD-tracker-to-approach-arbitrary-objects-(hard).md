@@ -9,6 +9,7 @@ Thus for this tutorial we will need:
 - the OpenTLD GitHub repository
 - the PANDORA OpenTLD wrapper
 - ROS Indigo installed
+- ROS packages for NaoQi
 
 ##Preparation
 
@@ -20,9 +21,15 @@ Check [here](https://github.com/rapp-project/rapp-platform/wiki/Create-a-remote-
 
 Check [here](https://github.com/rapp-project/rapp-platform/wiki/Create-a-remote-robotic-application-for-NAO-in-Python-(novice)#rapp-robots-api-libraries-setup) for details.
 
-####Install ROS Indigo
+####Install ROS Indigo and ROS packages for NaoQi
 
 The installation procedure can be found [here](http://wiki.ros.org/indigo/Installation/Ubuntu) for the Ubuntu 14.04 distribution.
+
+After ROS installation, install the NaoQi ROS packages by:
+
+```
+sudo apt-get install ros-indigo-naoqi-*
+```
 
 ####Setup OpenTLD and PANDORA TLD ROS packages
 
