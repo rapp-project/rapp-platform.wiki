@@ -29,6 +29,7 @@ After ROS installation, install the NaoQi ROS packages by:
 
 ```
 sudo apt-get install ros-indigo-naoqi-*
+sudo apt-get install ros-indigo-nao-bringup ros-indigo-nao-apps ros-indigo-usb-cam 
 ```
 
 ####Setup OpenTLD and PANDORA TLD ROS packages
@@ -51,6 +52,13 @@ echo 'source ~/rapp_nao/rapps/rapp_catkin_ws/devel/setup.bash --extend' >> ~/.ba
 source ~/.bashrc
 ```
 
+Next, you must change the input image topic to TLD in order to bind the callback from the NAO camera. The ```~/rapp_nao/rapps/rapp_catkin_ws/src/pandora_tld/config/predator_topics.yaml``` must include the following:
+
+```
+predator_alert : /vision/predator_alert
+input_image_topic: /nao_robot/camera/top/camera/image_raw
+begin_hunt_topic: /predator/hunt
+```
 ##Creating the application
 
 Initially a ROS package must be created that will facilitate the code. The package will have ```rospy``` as dependency and will be named ```tld_tracker_nao```:
