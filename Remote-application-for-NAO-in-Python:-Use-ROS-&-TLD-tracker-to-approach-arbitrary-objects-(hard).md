@@ -185,4 +185,26 @@ if __name__ == "__main__":
     rospy.spin()
 ```
 
+The next step is to create a ROS launcher to deploy the node:
+
+```
+cd ~/rapp_nao/rapps/rapp_catkin_ws/src/tld_tracker_nao/
+mkdir launch && cd launch
+touch tld_tracker_nao.launch
+```
+
+The ```tld_tracker_nao.launch``` must contain:
+
+```
+<launch>
+  <node name="nao_tld_tracker_node" type="tracker.py" pkg="tld_tracker_nao" output="screen" />
+</launch>
+```
+
+Finally, the application can be launched by:
+
+```
+roslaunch tld_tracker_nao tld_tracker_nao.launch
+```
+
 NOTE: Not finished yet
