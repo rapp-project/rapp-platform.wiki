@@ -11,6 +11,8 @@ Thus for this tutorial we will need:
 - ROS Indigo installed
 - ROS packages for NaoQi
 
+This application's code can be found [here](https://github.com/rapp-project/rapps-nao/tree/master/3.track_object_TLD/tld_tracker_nao) in the form of a ROS package.
+
 ##Preparation
 
 ####Setup the NaoQi Python libraries
