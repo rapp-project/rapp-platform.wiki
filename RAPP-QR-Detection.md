@@ -4,6 +4,7 @@ A QR code (Quick Response code) is a visual two dimensional matrix, firstly intr
 
 A QR consists of square black and white patterns, arranged in a grid in the plane, which can be detected by a camera in order to perform the decoding process. Regarding the RAPP implementation, a ROS node was developed that uses the well-known ZBar library, in conjunction to OpenCV for image manipulation. 
 
+
 # ROS Services
 
 ##QR detection 
@@ -31,7 +32,7 @@ Launches the **qr detection** node and can be launched using
 roslaunch rapp_qr_detection qr_detection.launch
 ```
 
-# HOP services
+# Web services
 
 ## URL
 ```localhost:9001/hop/qr_detection ```
@@ -40,20 +41,15 @@ roslaunch rapp_qr_detection qr_detection.launch
 
 ```
 Input = {
- “image”: “THE_ACTUAL_IMAGE_DATA”
+ “file”: “THE_ACTUAL_IMAGE_DATA”
 }
 ```
 ```
 Output = {
-  “qrs”: [
-    {
-      “qr_x” : “QR_X”,
-      “qr_y” : “QR_Y”,
-      “message” : “MESSAGE”
-    },
-    {
-      …
-    }
-  ]
+  “qr_centers”: [ {x: 100, y: 200} ],
+  "qr_messages": ["rapp project qr sample"],
+  "error": ""
 }
 ```
+
+The full documentation exists [here](https://github.com/rapp-project/rapp-platform/tree/master/rapp_web_services/services#qr-detection)
