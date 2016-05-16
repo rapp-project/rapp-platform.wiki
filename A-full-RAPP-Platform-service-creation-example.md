@@ -8,7 +8,6 @@ http://wiki.ros.org/ROS/Tutorials
 
 By the end of the tutorial you should be able to call the service itself and obtain meaningful results. What you will learn:
 
-
 * How to create a ROS service in the RAPP Platform, how to launch it and how to call it and obtain its response
 * How to create a HOP service for the ROS service that you created. The HOP service will be exposed on the network and will allow you to call the service over an http web request.
 
@@ -17,9 +16,13 @@ By the end of the tutorial you should be able to call the service itself and obt
 In this section we will cover how to create a basic ROS RAPP Platform service.
 
 ### Create the service srv file
-When creating a ROS service, the first thing to decide is what the service will accept as input, and what it will return as output. These must be declared in a special file, called the service's srv file. RAPP Platform conveniently places all ROS service srv files, as well as ROS service message files in the rapp-platform/rapp_platform_ros_communications/ package. Let us assume that the service we should to create takes as input two integer number, adds them together and returns the result. 
+When creating a ROS service, the first thing to decide is what the service will accept as input, and what it will return as output. These must be declared in a special file, called the service's srv file. RAPP Platform conveniently places all ROS service srv files, as well as ROS service message files in the 
+    rapp-platform/rapp_platform_ros_communications/ 
+package. Let us assume that the service we should to create takes as input two integer number, adds them together and returns the result. 
 
-We will navigate to the rapp-platform/rapp_platform_ros_communications/srv folder, and create a new dir there named ExampleServices. In this directory then we will create a file named tutorialExampleServiceSrv.srv. Now open this file, and put the following code within, that will declare the inputs and outputs of the service:
+We will navigate to the 
+    rapp-platform/rapp_platform_ros_communications/srv 
+folder, and create a new dir there named ExampleServices. In this directory then we will create a file named tutorialExampleServiceSrv.srv. Now open this file, and put the following code within, that will declare the inputs and outputs of the service:
     
     Header header    
     int32 a
@@ -30,33 +33,50 @@ We will navigate to the rapp-platform/rapp_platform_ros_communications/srv folde
 
 Great, now save the file and lets move on to declaring it in the package. 
 
-Open the rapp-platform/rapp_platform_ros_communications/CMakeLists.txt file and add the following line within the add_service_files() block, ExampleServices/tutorialExampleServiceSrv.srv. This line will declare the srv file we created and stage it to be compiled.
+Open the 
+    rapp-platform/rapp_platform_ros_communications/CMakeLists.txt 
+file and add the following line within the add_service_files() block,
+    ExampleServices/tutorialExampleServiceSrv.srv.
+This line will declare the srv file we created and stage it to be compiled.
 
 Now we need to recompile the package. Please navigate to the root RAPP Platform directory, /rapp-platform and invoke the command
     catkin_make --pkg rapp_platform_ros_communications
-this will recompile only the specific package. In case you encounter problems, please delete the folders build and devel within the /rapp_platform directory and run catkin_make, this will recompile the whole project.
+this will recompile only the specific package. In case you encounter problems, please delete the folders build and devel within the 
+    /rapp_platform directory
+and run
+    catkin_make
+this will recompile the whole project.
 
 ##  Section 2: Create a new ROS node and launch the ROS service
-In order to create a new ROS node, navigate within the rapp-platform and execute the command
-
+In order to create a new ROS node, navigate within the 
+    rapp-platform
+and execute the command
     catkin_create_pkg rapp_example_service std_msgs rospy rapp_platform_ros_communications
-
-This command creates a new package named rapp_example_service and adds the its dependencies upon the std_msgs, rospy and rapp_platform_ros_communications packages. You can now navigate within the newly created rapp-platform/rapp_example_service folder and create a folder named cfg. Within it create a file named rapp_example_service_params.yaml. Open the file and type the following within:
-
+This command creates a new package named rapp_example_service and adds the its dependencies upon the std_msgs, rospy and rapp_platform_ros_communications packages. You can now navigate within the newly created
+    rapp-platform/rapp_example_service
+folder and create a folder named cfg. Within it create a file named 
+  rapp_example_service_params.yaml
+Open the file and type the following within:
     rapp_example_service_topic: /rapp/rapp_example_service/add_two_integers
-
-Within this file, any parameter can be declared. What we declared was the name of the service. Now please navigate back into the rapp-platform/rapp_example_service folder, and create a folder named launch. Within it create a file named rapp_example_service.launch. Open the file and type the following within:
-
+Within this file, any parameter can be declared. What we declared was the name of the service. Now navigate back into the
+     rapp-platform/rapp_example_service folder
+and create a folder named launch. Within it create a file named 
+    rapp_example_service.launch.
+Open the file and type the following within:
     <launch>
       <node name="rapp_example_service_node" pkg="rapp_example_service" type="rapp_example_service_main.py" output="screen" />
       <rosparam file="$(find rapp_example_service)/cfg/rapp_example_service_params.yaml" 
     command="load" />
     </launch>
-    
+ 
 This file declares the launcher of the service.
 
-Now, navigate into the rapp-platform/rapp_example_service/src folder where we will create our source code files according to the coding standards of the RAPP project.
-The first file we will create is named rapp_example_service_main.py, where only the main function will be declared. The code follows below.
+Now, navigate into the 
+    rapp-platform/rapp_example_service/src
+folder where we will create our source code files according to the coding standards of the RAPP project.
+The first file we will create is named 
+    rapp_example_service_main.py
+where only the main function will be declared. The code follows below.
 
     #!/usr/bin/env python
 
@@ -69,7 +89,9 @@ The first file we will create is named rapp_example_service_main.py, where only 
         rospy.spin()
   
 We have declared the main function of the ROS node and launched the ROS node with the rospy.spin() command.
-Now we will create the rapp_example_service.py file. The code follows below.
+Now we will create the 
+    rapp_example_service.py file
+The code follows below.
 
     #!/usr/bin/env python
         
@@ -117,7 +139,12 @@ The last file we need to create is the add_two_integers.py file. The code follow
 
 In this file, initially we define the imports again and following we define the AddTwoIntegers class and within it a simple function named addTwoIntegersFunction that accepts the service requirements as input and returns the service response. We initially construct the response named res, and we assign to the addition value the addition of the parameters a and b.
 
-In order to test that our ROS service works, we navigate back to our workspace, the rapp-platform-catkin-ws/ folder and we invoke the catkin_make command. Next, we will launch our service using the launcher we created by the command
+In order to test that our ROS service works, we navigate back to our workspace, the 
+    rapp-platform-catkin-ws/
+folder and we invoke the 
+    catkin_make command
+
+Next, we will launch our service using the launcher we created by the command
 
     roslaunch rapp_example_service rapp_example_service.launch
 
