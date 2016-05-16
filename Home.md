@@ -18,6 +18,7 @@ Welcome to the rapp-platform wiki! Here you can find the documentation of every 
  - [RAPP Email](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Email)
  - [RAPP Face Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Face-Detection)
  - [RAPP Geolocator](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Geolocator)
+ - [RAPP Hazard detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Hazard-Detection)
  - [RAPP Knowrob wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Knowrob-wrapper)
  - [RAPP MySQL wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-MySQL-wrapper)
  - [RAPP News Explorer](https://github.com/rapp-project/rapp-platform/wiki/RAPP-News-Explorer)
