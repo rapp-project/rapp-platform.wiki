@@ -53,40 +53,44 @@ Launches the **hazard_detection** node and can be launched using
 roslaunch rapp_hazard_detection hazard_detection.launch
 ```
 
-#HOP services
+#Web services
 
 ## Light checking
 
 ### URL
-```localhost:9001/hop/light_check ```
+```localhost:9001/hop/hazard_detection_light_check ```
 
 ### Input / Output
 
 ```
 Input = {
-  "image": "THE_ACTUAL_IMAGE_DATA"
+  "file": “THE_ACTUAL_IMAGE_DATA”
 }
 ```
 ```
 Output = {
-  "light_level": 50
+  "light_level": 50,
+  "error": ""
 }
 ```
 
 ## Door checking
 
 ### URL
-```localhost:9001/hop/door_check ```
+```localhost:9001/hop/hazard_detection_door_check ```
 
 ### Input / Output
 
 ```
 Input = {
-  "image": "THE_ACTUAL_IMAGE_DATA"
+  "file": "THE_ACTUAL_IMAGE_DATA"
 }
 ```
 ```
 Output = {
-  "door_angle": 50
+  "door_angle": 50,
+  "error": ""
 }
 ```
+
+The full documentation exists [here](https://github.com/rapp-project/rapp-platform/tree/master/rapp_web_services/services#hazard-detection-door-check) and [here](https://github.com/rapp-project/rapp-platform/tree/master/rapp_web_services/services#hazard-detection-door-check)
