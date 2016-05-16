@@ -20,6 +20,8 @@ string language
 string error
 ``` 
 
+It should be mentioned that there are cases where Espeak fails to produce the entirety of the given text as audio (for example if the input is a long sentence in Greek, it would probably create a shorter audio than the desired).
+
 # Launchers
 
 ## Standard launcher
@@ -29,7 +31,7 @@ Launches the **rapp_text_to_speech_espeak** node and can be launched using
 roslaunch rapp_text_to_speech_espeak text_to_speech_espeak.launch
 ```
 
-# HOP services
+# Web services
 
 ## URL
 ```localhost:9001/hop/text_to_speech ```
@@ -44,6 +46,11 @@ Input = {
 ```
 ```
 Output = {
-  THE_AUDIO_FILE
+  "payload": THE_AUDIO_DATA,
+  "basename": "test.wav",
+  "encoding": "base64",
+  "error": ""
 }
 ```
+
+The full documentation exists [here]://github.com/rapp-project/rapp-platform/tree/master/rapp_web_services/services#text-to-speech)
