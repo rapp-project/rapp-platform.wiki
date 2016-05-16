@@ -16,8 +16,10 @@ By the end of the tutorial you should be able to call the service itself and obt
 In this section we will cover how to create a basic ROS RAPP Platform service.
 
 ### Create the service srv file
-When creating a ROS service, the first thing to decide is what the service will accept as input, and what it will return as output. These must be declared in a special file, called the service's srv file. RAPP Platform conveniently places all ROS service srv files, as well as ROS service message files in the 
-    rapp-platform/rapp_platform_ros_communications/ 
+When creating a ROS service, the first thing to decide is what the service will accept as input, and what it will return as output. These must be declared in a special file, called the service's srv file. RAPP Platform conveniently places all ROS service srv files, as well as ROS service message files in the
+
+    rapp-platform/rapp_platform_ros_communications/
+
 package. Let us assume that the service we should to create takes as input two integer number, adds them together and returns the result. 
 
 We will navigate to the 
