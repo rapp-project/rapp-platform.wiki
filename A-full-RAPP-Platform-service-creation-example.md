@@ -57,7 +57,7 @@ and invoke the command
 
 this will recompile only the specific package. In case you encounter problems, please delete the folders build and devel within the directory
 
-   /rapp_platform/rapp-platform-catkin-ws/
+    /rapp_platform/rapp-platform-catkin-ws/
 
 and run
 
@@ -80,7 +80,7 @@ This command creates a new package named rapp_example_service and adds the its d
 
 folder and create a folder named cfg. Within it create a file named
 
-  /rapp_example_service_params.yaml
+    /rapp_example_service_params.yaml
 
 Open the file and type the following within:
 
@@ -88,7 +88,7 @@ Open the file and type the following within:
 
 Within this file, any parameter can be declared. What we declared was the name of the service. Now navigate back into the
 
-     /rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service
+    /rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service
 
 folder and create a folder named launch. Within it create a file named
 
