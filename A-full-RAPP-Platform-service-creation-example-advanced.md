@@ -353,7 +353,7 @@ and immediately press tab twice in order to auto complete the service requiremen
 Now we will create a ROS test that will perform a test to ensure our service is working correctly.
 The first thing to do is edit the ```CMakeLists.txt``` of the rapp_example_service package, to incorporate the testing dependencies. The file located at, ```/home/thanos/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/CMakeLists.txt``` must now contain the following content:
 
-cmake_minimum_required(VERSION 2.8.3)
+    cmake_minimum_required(VERSION 2.8.3)
     project(rapp_example_service)
     
     ## Find catkin macros and libraries
@@ -380,53 +380,7 @@ cmake_minimum_required(VERSION 2.8.3)
     
     ###########
     ## Build ##
-    ###########
-    
-    include_directories(
-      ${catkin_INCLUDE_DIRS}
-    )
-    
-    ###########
-    ## Build ##
-    ###########
-    if (CATKIN_ENABLE_TESTING)
-      add_rostest(tests/example_service_tests.launch)
-    endif()
-    
-
-As you can see we have added rostest in the dependencies and enabled testing. Similarly, the file located at
-```/home/thanos/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/package.xml```
-must be updated in order to contain the following:
-
-cmake_minimum_required(VERSION 2.8.3)
-    project(rapp_example_service)
-    
-    ## Find catkin macros and libraries
-    ## if COMPONENTS list like find_package(catkin REQUIRED COMPONENTS xyz)
-    ## is used, also find other catkin packages
-    find_package(catkin REQUIRED COMPONENTS
-      rapp_platform_ros_communications
-      rospy
-      std_msgs
-      rostest
-    )
-    
-    ###################################
-    ## catkin specific configuration ##
-    ###################################
-    catkin_package(
-      CATKIN_DEPENDS
-        rospy
-        std_msgs
-        rostest
-        rapp_platform_ros_communications
-      INCLUDE_DIRS
-    )
-    
-    ###########
-    ## Build ##
-    ###########
-    
+    ###########    
     include_directories(
       ${catkin_INCLUDE_DIRS}
     )
@@ -438,6 +392,38 @@ cmake_minimum_required(VERSION 2.8.3)
       #catkin_add_nosetests(tests/cognitive_exercise_system_services_functional_tests.py)
       add_rostest(tests/example_service_tests.launch)
     endif()
+    
+    
+
+As you can see we have added rostest in the dependencies and enabled testing. Similarly, the file located at
+```/home/thanos/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/package.xml```
+must be updated in order to contain the following:
+
+    <?xml version="1.0"?>
+    <package>
+      <name>rapp_example_service</name>
+      <version>0.0.0</version>
+      <description>The rapp_example_service package</description>
+    
+      <maintainer email="thanos@todo.todo">thanos</maintainer>
+    
+      <license>TODO</license>
+    
+      <buildtool_depend>catkin</buildtool_depend>
+      <build_depend>rapp_platform_ros_communications</build_depend>
+      <build_depend>rospy</build_depend>
+      <build_depend>std_msgs</build_depend>
+      <run_depend>rapp_platform_ros_communications</run_depend>
+      <run_depend>rospy</run_depend>
+      <run_depend>std_msgs</run_depend>
+      <run_depend>rostest</run_depend>
+      <build_depend>rostest</build_depend>
+    
+    
+      <export>
+    
+      </export>
+    </package>
     
 We have added the rostest run and build dependencies. Now we can proceed to creating the test source files. Navigate into the package folder and create the necessary files:
 
