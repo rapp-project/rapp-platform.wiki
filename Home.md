@@ -34,6 +34,7 @@ Welcome to the rapp-platform wiki! Here you can find the documentation of every 
  - [RAPP Testing Tools](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Testing-Tools)
  - [RAPP Text-to-speech using Espeak & Mbrola](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Text-to-speech-using-Espeak-&-Mbrola)
  - [RAPP Weather Reporter](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Weather-Reporter)
+ - [RAPP Utilities](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Utilities)
 
 ###Tutorials / Q&A:
 
