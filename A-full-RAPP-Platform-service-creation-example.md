@@ -13,10 +13,119 @@ By the end of the tutorial you should be able to call the service itself and obt
 
 
 ##  Section 1: Creating a ROS RAPP Platform example service
-In this section we will cover how to create a basic ROS RAPP Platform service.
+In this section we will cover how to create a basic ROS RAPP Platform service. Let us assume that the service we should to create takes as input two integer number, adds them together and returns the result.
+
+### Create a ROS Node
+In order to create a new ROS node, navigate within the rapp-platform directory and create a new package:
+
+    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/
+    catkin_create_pkg rapp_example_service std_msgs rospy rapp_platform_ros_communications
+
+This command creates a new package named rapp_example_service and adds the its dependencies upon the std_msgs, rospy and rapp_platform_ros_communications packages. You can now navigate within the newly created package, and create a directory named cfg:
+
+    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/
+    mkdir cfg
+    cd cfg
+    touch rapp_example_service_params.yaml
+    echo 'rapp_example_service_topic: /rapp/rapp_example_service/add_two_integers' >> rapp_example_service_params.yaml
+
+
+We declared was the name of the service within the .yaml file. Now we will navigate back into the rapp_example_service package and create the launch dir.
+
+    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service
+    mkdir launch
+    cd launch
+    touch rapp_example_service.launch
+
+The content of ```rapp_example_service.launch``` follows:
+
+    <launch>
+      <node name="rapp_example_service_node" pkg="rapp_example_service" type="rapp_example_service_main.py" output="screen" />
+      <rosparam file="$(find rapp_example_service)/cfg/rapp_example_service_params.yaml" 
+    command="load" />
+    </launch>
+ 
+This file declares the launcher of the service.
+
+Now, we will create the source code files according to the coding standards of the RAPP project.
+
+    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/src
+    touch rapp_example_service_main.py
+
+The content of ```rapp_example_service_main.py``` follows
+
+    #!/usr/bin/env python
+
+    import rospy
+    from rapp_example_service import ExampleService
+     
+    if __name__ == "__main__":
+        rospy.init_node('ExampleService')
+        ExampleServicesNode = ExampleService()
+        rospy.spin()
+  
+We have declared the main function of the ROS node and launched the ROS node with the rospy.spin() command.
+Now we will create the ```rapp_example_service.py``` below:
+
+
+    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/src
+    touch rapp_example_service.py
+
+The content of ```rapp_example_service.py``` follows:
+
+    #!/usr/bin/env python
+        
+    import rospy
+    from add_two_integers import AddTwoIntegers
+    from rapp_platform_ros_communications.srv import (
+        tutorialExampleServiceSrv,
+        tutorialExampleServiceSrvRequest,
+        tutorialExampleServiceSrvResponse
+    )
+    
+    class ExampleService:
+    
+        def __init__(self): 
+            self.serv_topic = rospy.get_param("rapp_example_service_topic")
+            if(not self.serv_topic):
+              rospy.logerror("rapp_example_service_topic")
+            self.serv=rospy.Service(self.serv_topic, tutorialExampleServiceSrv, self.tutorialExampleServiceDataHandler)
+    
+        def tutorialExampleServiceDataHandler(self,req):
+            res = tutorialExampleServiceSrvResponse()
+            it = AddTwoIntegers()
+            res=it.addTwoIntegersFunction(req)
+            return res   
+
+In this file, we initially declare python dependencies, one of them is the AddTwoIntegers class which we will define in a new file next. As you can see, we have imported an srv message files that needs to be created and declared in the rapp_platform_ros_communications package. We will cover this shortly. We also imported the name of the service from the .yaml file located in the cfg folder by the rospy.get_param() command. The return message of the service is handled by the DataHandler function we created, named tutorialExampleServiceDataHandler.
+
+The last file we need to create is the ```add_two_integers.py```.
+
+    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/src
+    touch add_two_integers.py
+
+The content of ```add_two_integers.py``` follows:
+
+    #!/usr/bin/env python
+    
+    import rospy
+    from rapp_platform_ros_communications.srv import (
+        tutorialExampleServiceSrv,
+        tutorialExampleServiceSrvRequest,
+        tutorialExampleServiceSrvResponse
+    )
+    
+    class AddTwoIntegers:
+    
+        def addTwoIntegersFunction(self,req):
+            res = tutorialExampleServiceSrvResponse()
+            res.additionResult=req.a+req.b
+            return res
+
+In this file, initially we define the imports again and following we define the AddTwoIntegers class and within it a simple function named addTwoIntegersFunction that accepts the service requirements as input and returns the service response. We initially construct the response named res, and we assign to the addition value the addition of the parameters a and b.
 
 ### Create the service srv file
-When creating a ROS service, the first thing to decide is what the service will accept as input, and what it will return as output. These must be declared in a special file, called the service's srv file. RAPP Platform conveniently places all ROS service srv files, as well as ROS service message files in the
+The srv file defines what the service will accept as input and what it will return as output. These must be declared in a special file, called the service's srv file. RAPP Platform conveniently places all ROS service srv files, as well as ROS service message files in the
 
     /rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_platform_ros_communications/
 
@@ -204,115 +313,8 @@ this will recompile only the specific package. In case you encounter problems, p
     rm -rf ./build ./devel
     catkin_make
 
-##  Section 2: Create a new ROS node and launch the ROS service
-In order to create a new ROS node, navigate within the rapp-platform directory and create a new package:
 
-    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/
-    catkin_create_pkg rapp_example_service std_msgs rospy rapp_platform_ros_communications
-
-This command creates a new package named rapp_example_service and adds the its dependencies upon the std_msgs, rospy and rapp_platform_ros_communications packages. You can now navigate within the newly created package, and create a directory named cfg:
-
-    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/
-    mkdir cfg
-    cd cfg
-    touch rapp_example_service_params.yaml
-    echo 'rapp_example_service_topic: /rapp/rapp_example_service/add_two_integers' >> rapp_example_service_params.yaml
-
-
-We declared was the name of the service within the .yaml file. Now we will navigate back into the rapp_example_service package and create the launch dir.
-
-    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service
-    mkdir launch
-    cd launch
-    touch rapp_example_service.launch
-
-The content of ```rapp_example_service.launch``` follows:
-
-    <launch>
-      <node name="rapp_example_service_node" pkg="rapp_example_service" type="rapp_example_service_main.py" output="screen" />
-      <rosparam file="$(find rapp_example_service)/cfg/rapp_example_service_params.yaml" 
-    command="load" />
-    </launch>
- 
-This file declares the launcher of the service.
-
-Now, we will create the source code files according to the coding standards of the RAPP project.
-
-    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/src
-    touch rapp_example_service_main.py
-
-The content of ```rapp_example_service_main.py``` follows
-
-    #!/usr/bin/env python
-
-    import rospy
-    from rapp_example_service import ExampleService
-     
-    if __name__ == "__main__":
-        rospy.init_node('ExampleService')
-        ExampleServicesNode = ExampleService()
-        rospy.spin()
-  
-We have declared the main function of the ROS node and launched the ROS node with the rospy.spin() command.
-Now we will create the ```rapp_example_service.py``` below:
-
-
-    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/src
-    touch rapp_example_service.py
-
-The content of ```rapp_example_service.py``` follows:
-
-    #!/usr/bin/env python
-        
-    import rospy
-    from add_two_integers import AddTwoIntegers
-    from rapp_platform_ros_communications.srv import (
-        tutorialExampleServiceSrv,
-        tutorialExampleServiceSrvRequest,
-        tutorialExampleServiceSrvResponse
-    )
-    
-    class ExampleService:
-    
-        def __init__(self): 
-            self.serv_topic = rospy.get_param("rapp_example_service_topic")
-            if(not self.serv_topic):
-              rospy.logerror("rapp_example_service_topic")
-            self.serv=rospy.Service(self.serv_topic, tutorialExampleServiceSrv, self.tutorialExampleServiceDataHandler)
-    
-        def tutorialExampleServiceDataHandler(self,req):
-            res = tutorialExampleServiceSrvResponse()
-            it = AddTwoIntegers()
-            res=it.addTwoIntegersFunction(req)
-            return res   
-
-In this file, we initially declare python dependencies, one of them is the AddTwoIntegers class which we will define in a new file next. As you can see, we have imported the srv message files that we declared in the rapp_platform_ros_communications package. We also imported the name of the service from the .yaml file located in the cfg folder by the rospy.get_param() command. The return message of the service is handled by the DataHandler function we created, named tutorialExampleServiceDataHandler.
-
-The last file we need to create is the ```add_two_integers.py```.
-
-    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/src
-    touch add_two_integers.py
-
-The content of ```add_two_integers.py``` follows:
-
-    #!/usr/bin/env python
-    
-    import rospy
-    from rapp_platform_ros_communications.srv import (
-        tutorialExampleServiceSrv,
-        tutorialExampleServiceSrvRequest,
-        tutorialExampleServiceSrvResponse
-    )
-    
-    class AddTwoIntegers:
-    
-        def addTwoIntegersFunction(self,req):
-            res = tutorialExampleServiceSrvResponse()
-            res.additionResult=req.a+req.b
-            return res
-
-In this file, initially we define the imports again and following we define the AddTwoIntegers class and within it a simple function named addTwoIntegersFunction that accepts the service requirements as input and returns the service response. We initially construct the response named res, and we assign to the addition value the addition of the parameters a and b.
-
+### Launch and test the service
 In order to test that our ROS service works:
 
     cd ~/rapp_platform/rapp-platform-catkin-ws/
