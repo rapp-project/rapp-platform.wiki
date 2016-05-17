@@ -8,7 +8,6 @@ The component diagram of the RAPP Speech detection system using the Google API i
 
 # ROS Services
 
-
 ## Speech to text service using Goolge API
 The Google Speech Recognition node provides a single ROS service.
 
@@ -32,8 +31,7 @@ string[][] alternatives
 #Possible error
 string error
 ``` 
-
-## Test Selector RPS
+## Speech detection Google RPS
 
 The QR detection RPS is of type 4 since it contains a HOP service frontend that contacts a ROS node wrapper, which in turn invokes an external service. The speech detection RPS can be invoked using the following URL.
 
@@ -46,23 +44,16 @@ The speech detection RPS returns as output an array of words determining the dom
 
 ```
 Input = {
-  “audio_file”: “THE_AUDIO_FILE”
-  “audio_file_type”: “nao_ogg, nao_wav_1_ch, nao_wav_4_ch”
-  “user”: “USERNAME”
+  “file”: “THE_AUDIO_FILE”
+  “audio_source”: “nao_ogg, nao_wav_1_ch, nao_wav_4_ch”
+  “language”: “el”
 }
 ```
 ```
 Output = {
   “words”: [ “WORD_1”, “WORD_2”, … , “WORD_N” ],
-  “confidence” : “PROBABILITY”,
-  “alternatives”: [
-    { 
-      “words”: [ “WORD_1”, “WORD_2”, … , “WORD_N” ]
-    },
-    {
-      …
-    }
-  ]
+  “alternatives”: [[ “WORD_1”, “WORD_2”, … , “WORD_N” ],  [....  ]],
+  "error": ""
 }
 ```
 ### Example
@@ -72,12 +63,13 @@ For this specific input, the result obtained was
 ```
 Output = {
   “words”: [ “I”, “want”, “to” , “use” , “Skype” ],
-  “confidence” : “0.9400593”,
   “alternatives”: [
-    { “words”: [ “I”, “want”, “to” , “use” , “the” , “Skype” ]},
-    { “words”: [ “I”, “want”, “to” , “use” , “Skype” ]},
-    { “words”: [ “I”, “want”, “to” , “use” , “the” , “Skype” , “app” ]}
-  ]
+    [ “I”, “want”, “to” , “use” , “the” , “Skype” ],
+    [ “I”, “want”, “to” , “use” , “Skype” ],
+    [ “I”, “want”, “to” , “use” , “the” , “Skype” , “app” ]
+  ],
+  "error": ""
 }
 ```
 
+The full documentation exists [here](https://github.com/rapp-project/rapp-platform/tree/master/rapp_web_services/services#speech-detection-google)
