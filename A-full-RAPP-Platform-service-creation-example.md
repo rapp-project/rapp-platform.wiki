@@ -307,7 +307,7 @@ Now we need to recompile the package. We will navigate to the root RAPP Platform
     cd ~/rapp_platform/rapp-platform-catkin-ws/
     catkin_make --pkg rapp_platform_ros_communications
 
-this will recompile only the specific package. In case you encounter problems, please delete the folders build and devel and compile the whole project, as shown below:
+this will recompile only the specific package. Sometimes it is preferable to recompile the whole project, in that case please delete the folders build and devel and compile the whole project, as shown below:
 
     cd ~/rapp_platform/rapp-platform-catkin-ws/
     rm -rf ./build ./devel
@@ -318,7 +318,6 @@ this will recompile only the specific package. In case you encounter problems, p
 In order to test that our ROS service works:
 
     cd ~/rapp_platform/rapp-platform-catkin-ws/
-    catkin_make command
     roslaunch rapp_example_service rapp_example_service.launch
 
 With our service launched, use a different terminal and type:
