@@ -352,7 +352,9 @@ and immediately press tab twice in order to auto complete the service requiremen
 ### Create a ROS test for the service
 Now we will create a ROS test that will perform a test to ensure our service is working correctly.
 The first thing to do is edit the ```CMakeLists.txt``` of the rapp_example_service package, to incorporate the testing dependencies. The file located at
-```/home/thanos/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/CMakeLists.txt```
+
+    /home/thanos/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/CMakeLists.txt
+
 must now contain the following content:
 
     cmake_minimum_required(VERSION 2.8.3)
@@ -396,7 +398,9 @@ must now contain the following content:
     endif()
     
 As you can see we have added rostest in the dependencies and enabled testing. Similarly, the file located at
-```/home/thanos/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/package.xml```
+
+    /home/thanos/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/package.xml
+
 must be updated in order to contain the following:
 
     <?xml version="1.0"?>
