@@ -8,12 +8,15 @@ http://wiki.ros.org/ROS/Tutorials
 
 By the end of the tutorial you should be able to call the service itself and obtain meaningful results. What you will learn:
 
-* How to create a ROS service in the RAPP Platform, how to launch it and how to call it and obtain its response
+
+* How to create a ROS service in the RAPP Platform and how to incorporate its launcher in the RAPP Platform launchers in order for the service to start along with the other services of the RAPP Platform
+* How to call another ROS service within your service
+* How to create a ROS test for your service
 * How to create a HOP service for the ROS service that you created. The HOP service will be exposed on the network and will allow you to call the service over an http web request.
 
 
 ##  Section 1: Creating a ROS RAPP Platform example service
-In this section we will cover how to create a basic ROS RAPP Platform service. Let us assume that the service we should to create takes as input two integer number, adds them together and returns the result.
+In this section we will cover how to create a basic ROS RAPP Platform service. Let us assume that the service we should to create takes as input two integer number, adds them together and returns the result. It also takes as input a string containing the username of a user and it returns a string containing the ontology alias of the user, by making a call to the appropriate ROS RAPP Platform service.
 
 ### Create a ROS Node
 In order to create a new ROS node, navigate within the rapp-platform directory and create a new package:
@@ -85,17 +88,22 @@ The content of ```rapp_example_service.py``` follows:
     
     class ExampleService:
     
-        def __init__(self): 
-            self.serv_topic = rospy.get_param("rapp_example_service_topic")
-            if(not self.serv_topic):
-              rospy.logerror("rapp_example_service_topic")
-            self.serv=rospy.Service(self.serv_topic, tutorialExampleServiceSrv, self.tutorialExampleServiceDataHandler)
-    
-        def tutorialExampleServiceDataHandler(self,req):
-            res = tutorialExampleServiceSrvResponse()
-            it = AddTwoIntegers()
-            res=it.addTwoIntegersFunction(req)
-            return res   
+    def __init__(self): 
+        self.serv_topic = rospy.get_param('rapp_knowrob_wrapper_create_ontology_alias')
+        if(not self.serv_topic):
+          rospy.logerror("rapp_knowrob_wrapper_create_ontology_alias param not found")
+        rospy.wait_for_service(self.serv_topic)
+      
+        self.serv_topic = rospy.get_param("rapp_example_service_topic")
+        if(not self.serv_topic):
+          rospy.logerror("rapp_example_service_topic")
+        self.serv=rospy.Service(self.serv_topic, tutorialExampleServiceSrv, self.tutorialExampleServiceDataHandler)
+
+    def tutorialExampleServiceDataHandler(self,req):
+        res = tutorialExampleServiceSrvResponse()
+        it = AddTwoIntegers()
+        res=it.addTwoIntegersFunction(req)
+        return res   
 
 In this file, we initially declare python dependencies, one of them is the AddTwoIntegers class which we will define in a new file next. As you can see, we have imported an srv message files that needs to be created and declared in the rapp_platform_ros_communications package. We will cover this shortly. We also imported the name of the service from the .yaml file located in the cfg folder by the rospy.get_param() command. The return message of the service is handled by the DataHandler function we created, named tutorialExampleServiceDataHandler.
 
@@ -112,7 +120,10 @@ The content of ```add_two_integers.py``` follows:
     from rapp_platform_ros_communications.srv import (
         tutorialExampleServiceSrv,
         tutorialExampleServiceSrvRequest,
-        tutorialExampleServiceSrvResponse
+        tutorialExampleServiceSrvResponse,
+        createOntologyAliasSrv,
+        createOntologyAliasSrvRequest,
+        createOntologyAliasSrvResponse
     )
     
     class AddTwoIntegers:
@@ -120,9 +131,19 @@ The content of ```add_two_integers.py``` follows:
         def addTwoIntegersFunction(self,req):
             res = tutorialExampleServiceSrvResponse()
             res.additionResult=req.a+req.b
+            res.userOntologyAlias=self.getUserOntologyAlias(req.username)
             return res
 
-In this file, initially we define the imports again and following we define the AddTwoIntegers class and within it a simple function named addTwoIntegersFunction that accepts the service requirements as input and returns the service response. We initially construct the response named res, and we assign to the addition value the addition of the parameters a and b.
+        def getUserOntologyAlias(self,username):
+            serv_topic = rospy.get_param('rapp_knowrob_wrapper_create_ontology_alias')      
+            knowrob_service = rospy.ServiceProxy(serv_topic, createOntologyAliasSrv)
+            createOntologyAliasReq = createOntologyAliasSrvRequest()
+            createOntologyAliasReq.username=username
+            createOntologyAliasResponse = knowrob_service(createOntologyAliasReq)
+            return createOntologyAliasResponse.ontology_alias
+
+In this file, initially we define the imports again and following we define the AddTwoIntegers class and within it a simple function named addTwoIntegersFunction that accepts the service requirements as input and returns the service response. We initially construct the response named res, and we assign to the addition value the addition of the parameters a and b. The function getUserOntologyAlias defined, is tasked with calling an existing RAPP Platform service, the ```rapp_knowrob_wrapper_create_ontology_alias```. This service will create an ontology alias for a user in case it does not already exist, or simply return the existing one if it already exists. The argument to call the service is the user's username. In this way, by calling this existing RAPP Platform service, we obtain the userOntologyAlias of a user given his username, and we assign it to the appropriate service response variable.
+
 
 ### Create the service srv file
 The srv file defines what the service will accept as input and what it will return as output. These must be declared in a special file, called the service's srv file. RAPP Platform conveniently places all ROS service srv files, as well as ROS service message files in the
@@ -141,7 +162,9 @@ The content of ```tutorialExampleServiceSrv.srv``` follows:
     Header header    
     int32 a
     int32 b
+    string username
     ---       
+    string userOntologyAlias
     int32 additionResult
 
 
@@ -314,7 +337,7 @@ this will recompile only the specific package. Sometimes it is preferable to rec
     catkin_make
 
 
-### Launch and test the service
+### Launch and manually test the service
 In order to test that our ROS service works:
 
     cd ~/rapp_platform/rapp-platform-catkin-ws/
@@ -324,8 +347,9 @@ With our service launched, use a different terminal and type:
 
     rosservice call /rapp/rapp_example_service/add_two_integers
 
-and immediately press tab twice in order to auto complete the service requirements. Please assign values on the parameters a and b and hit enter. Voila! You can see the result in the additionResult parameter.
+and immediately press tab twice in order to auto complete the service requirements. Please assign values on the parameters a and b and in the username put 'rapp' and hit enter. Voila! You can see the result in the additionResult parameter and you can see the username of the user rapp in the userOntologyAlias parameter. In case you use a different username which does not exist, the field will return blank, ''.
 
+### Create a ROS test for the service
 ##  Section 2: Create the HOP web service
 
 ##  Section 3: Update the RAPP Platform API
