@@ -314,7 +314,7 @@ this will recompile only the specific package. Sometimes it is preferable to rec
     catkin_make
 
 
-### Launch and test the service
+### Launch and manually test the service
 In order to test that our ROS service works:
 
     cd ~/rapp_platform/rapp-platform-catkin-ws/
