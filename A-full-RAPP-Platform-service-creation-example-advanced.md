@@ -350,6 +350,347 @@ With our service launched, use a different terminal and type:
 and immediately press tab twice in order to auto complete the service requirements. Please assign values on the parameters a and b and in the username put 'rapp' and hit enter. Voila! You can see the result in the additionResult parameter and you can see the username of the user rapp in the userOntologyAlias parameter. In case you use a different username which does not exist, the field will return blank, ''.
 
 ### Create a ROS test for the service
+Now we will create a ROS test that will perform a test to ensure our service is working correctly.
+The first thing to do is edit the ```CMakeLists.txt``` of the rapp_example_service package, to incorporate the testing dependencies. The file located at, 
+```/home/thanos/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/CMakeLists.txt```
+must now contain the following content"
+
+cmake_minimum_required(VERSION 2.8.3)
+project(rapp_example_service)
+
+## Find catkin macros and libraries
+## if COMPONENTS list like find_package(catkin REQUIRED COMPONENTS xyz)
+## is used, also find other catkin packages
+find_package(catkin REQUIRED COMPONENTS
+  rapp_platform_ros_communications
+  rospy
+  std_msgs
+  rostest
+)
+
+## System dependencies are found with CMake's conventions
+# find_package(Boost REQUIRED COMPONENTS system)
+
+
+## Uncomment this if the package has a setup.py. This macro ensures
+## modules and global scripts declared therein get installed
+## See http://ros.org/doc/api/catkin/html/user_guide/setup_dot_py.html
+# catkin_python_setup()
+
+################################################
+## Declare ROS messages, services and actions ##
+################################################
+
+## To declare and build messages, services or actions from within this
+## package, follow these steps:
+## * Let MSG_DEP_SET be the set of packages whose message types you use in
+##   your messages/services/actions (e.g. std_msgs, actionlib_msgs, ...).
+## * In the file package.xml:
+##   * add a build_depend tag for "message_generation"
+##   * add a build_depend and a run_depend tag for each package in MSG_DEP_SET
+##   * If MSG_DEP_SET isn't empty the following dependency has been pulled in
+##     but can be declared for certainty nonetheless:
+##     * add a run_depend tag for "message_runtime"
+## * In this file (CMakeLists.txt):
+##   * add "message_generation" and every package in MSG_DEP_SET to
+##     find_package(catkin REQUIRED COMPONENTS ...)
+##   * add "message_runtime" and every package in MSG_DEP_SET to
+##     catkin_package(CATKIN_DEPENDS ...)
+##   * uncomment the add_*_files sections below as needed
+##     and list every .msg/.srv/.action file to be processed
+##   * uncomment the generate_messages entry below
+##   * add every package in MSG_DEP_SET to generate_messages(DEPENDENCIES ...)
+
+## Generate messages in the 'msg' folder
+# add_message_files(
+#   FILES
+#   Message1.msg
+#   Message2.msg
+# )
+
+## Generate services in the 'srv' folder
+# add_service_files(
+#   FILES
+#   Service1.srv
+#   Service2.srv
+# )
+
+## Generate actions in the 'action' folder
+# add_action_files(
+#   FILES
+#   Action1.action
+#   Action2.action
+# )
+
+## Generate added messages and services with any dependencies listed here
+# generate_messages(
+#   DEPENDENCIES
+#   std_msgs
+# )
+
+################################################
+## Declare ROS dynamic reconfigure parameters ##
+################################################
+
+## To declare and build dynamic reconfigure parameters within this
+## package, follow these steps:
+## * In the file package.xml:
+##   * add a build_depend and a run_depend tag for "dynamic_reconfigure"
+## * In this file (CMakeLists.txt):
+##   * add "dynamic_reconfigure" to
+##     find_package(catkin REQUIRED COMPONENTS ...)
+##   * uncomment the "generate_dynamic_reconfigure_options" section below
+##     and list every .cfg file to be processed
+
+## Generate dynamic reconfigure parameters in the 'cfg' folder
+# generate_dynamic_reconfigure_options(
+#   cfg/DynReconf1.cfg
+#   cfg/DynReconf2.cfg
+# )
+
+###################################
+## catkin specific configuration ##
+###################################
+## The catkin_package macro generates cmake config files for your package
+## Declare things to be passed to dependent projects
+## INCLUDE_DIRS: uncomment this if you package contains header files
+## LIBRARIES: libraries you create in this project that dependent projects also need
+## CATKIN_DEPENDS: catkin_packages dependent projects also need
+## DEPENDS: system dependencies of this project that dependent projects also need
+catkin_package(
+  CATKIN_DEPENDS
+    rospy
+    std_msgs
+    rostest
+    rapp_platform_ros_communications
+  INCLUDE_DIRS
+)
+
+###########
+## Build ##
+###########
+
+## Specify additional locations of header files
+## Your package locations should be listed before other locations
+# include_directories(include)
+include_directories(
+  ${catkin_INCLUDE_DIRS}
+)
+
+## Declare a C++ library
+# add_library(rapp_example_service
+#   src/${PROJECT_NAME}/rapp_example_service.cpp
+# )
+
+## Add cmake target dependencies of the library
+## as an example, code may need to be generated before libraries
+## either from message generation or dynamic reconfigure
+# add_dependencies(rapp_example_service ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+
+## Declare a C++ executable
+# add_executable(rapp_example_service_node src/rapp_example_service_node.cpp)
+
+## Add cmake target dependencies of the executable
+## same as for the library above
+# add_dependencies(rapp_example_service_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+
+## Specify libraries to link a library or executable target against
+# target_link_libraries(rapp_example_service_node
+#   ${catkin_LIBRARIES}
+# )
+
+#############
+## Install ##
+#############
+
+# all install targets should use catkin DESTINATION variables
+# See http://ros.org/doc/api/catkin/html/adv_user_guide/variables.html
+
+## Mark executable scripts (Python etc.) for installation
+## in contrast to setup.py, you can choose the destination
+# install(PROGRAMS
+#   scripts/my_python_script
+#   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+# )
+
+## Mark executables and/or libraries for installation
+# install(TARGETS rapp_example_service rapp_example_service_node
+#   ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
+#   LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
+#   RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+# )
+
+## Mark cpp header files for installation
+# install(DIRECTORY include/${PROJECT_NAME}/
+#   DESTINATION ${CATKIN_PACKAGE_INCLUDE_DESTINATION}
+#   FILES_MATCHING PATTERN "*.h"
+#   PATTERN ".svn" EXCLUDE
+# )
+
+## Mark other files for installation (e.g. launch and bag files, etc.)
+# install(FILES
+#   # myfile1
+#   # myfile2
+#   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
+# )
+
+###########
+## Build ##
+###########
+if (CATKIN_ENABLE_TESTING)
+  #catkin_add_nosetests(tests/cognitive_exercise_system_services_functional_tests.py)
+  add_rostest(tests/example_service_tests.launch)
+endif()
+
+As you can see we have added rostest in the dependencies and enabled testing. Similarly, the file located at
+```/home/thanos/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/package.xml```
+must be updated in order to contain the following:
+
+<?xml version="1.0"?>
+<package>
+  <name>rapp_example_service</name>
+  <version>0.0.0</version>
+  <description>The rapp_example_service package</description>
+
+  <!-- One maintainer tag required, multiple allowed, one person per tag --> 
+  <!-- Example:  -->
+  <!-- <maintainer email="jane.doe@example.com">Jane Doe</maintainer> -->
+  <maintainer email="thanos@todo.todo">thanos</maintainer>
+
+
+  <!-- One license tag required, multiple allowed, one license per tag -->
+  <!-- Commonly used license strings: -->
+  <!--   BSD, MIT, Boost Software License, GPLv2, GPLv3, LGPLv2.1, LGPLv3 -->
+  <license>TODO</license>
+
+
+  <!-- Url tags are optional, but mutiple are allowed, one per tag -->
+  <!-- Optional attribute type can be: website, bugtracker, or repository -->
+  <!-- Example: -->
+  <!-- <url type="website">http://wiki.ros.org/rapp_example_service</url> -->
+
+
+  <!-- Author tags are optional, mutiple are allowed, one per tag -->
+  <!-- Authors do not have to be maintianers, but could be -->
+  <!-- Example: -->
+  <!-- <author email="jane.doe@example.com">Jane Doe</author> -->
+
+
+  <!-- The *_depend tags are used to specify dependencies -->
+  <!-- Dependencies can be catkin packages or system dependencies -->
+  <!-- Examples: -->
+  <!-- Use build_depend for packages you need at compile time: -->
+  <!--   <build_depend>message_generation</build_depend> -->
+  <!-- Use buildtool_depend for build tool packages: -->
+  <!--   <buildtool_depend>catkin</buildtool_depend> -->
+  <!-- Use run_depend for packages you need at runtime: -->
+  <!--   <run_depend>message_runtime</run_depend> -->
+  <!-- Use test_depend for packages you need only for testing: -->
+  <!--   <test_depend>gtest</test_depend> -->
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>rapp_platform_ros_communications</build_depend>
+  <build_depend>rospy</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <run_depend>rapp_platform_ros_communications</run_depend>
+  <run_depend>rospy</run_depend>
+  <run_depend>std_msgs</run_depend>
+  <run_depend>rostest</run_depend>
+  <build_depend>rostest</build_depend>
+
+
+  <!-- The export tag contains other, unspecified, tags -->
+  <export>
+    <!-- Other tools can request additional information be placed here -->
+
+  </export>
+</package>
+
+We have added the rostest run and build dependencies. Now we can proceed to creating the test source files. Navigate into the package folder and create the necessary files:
+
+    cd /rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service
+    mkdir tests
+    touch example_service_tests.launch
+    touch example_service_tests.py
+
+The content of the ```example_service_tests.launch``` file is:
+
+<launch> 
+      <include file="$(find rapp_mysql_wrapper)/launch/mysql_wrapper.launch" />
+      <include file="$(find rapp_knowrob_wrapper)/launch/knowrob_wrapper.launch" />
+      <include file="$(find rapp_example_service)/launch/rapp_example_service.launch" />
+      <test time-limit="100" test-name="rapp_example_service_tests" pkg="rapp_example_service" type="example_service_tests.py"/> 
+     </launch> 
+     
+The launch file declares the other ROS node dependencies and the source file of tests to run.
+The content of the ```example_service_tests.py``` file is:
+
+    #!/usr/bin/env python
+    
+    #Copyright 2015 RAPP
+    
+    #Licensed under the Apache License, Version 2.0 (the "License");
+    #you may not use this file except in compliance with the License.
+    #You may obtain a copy of the License at
+    
+        #http://www.apache.org/licenses/LICENSE-2.0
+    
+    #Unless required by applicable law or agreed to in writing, software
+    #distributed under the License is distributed on an "AS IS" BASIS,
+    #WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    #See the License for the specific language governing permissions and
+    #limitations under the License.
+    
+    
+    PKG='rapp_example_service'
+    
+    import sys
+    import unittest
+    import rospy
+    import roslib
+    
+    from rapp_platform_ros_communications.srv import (
+        tutorialExampleServiceSrv,
+        tutorialExampleServiceSrvRequest,
+        tutorialExampleServiceSrvResponse,
+      )
+    
+    
+    class ExampleServiceTests(unittest.TestCase):
+    
+        def test_example_service_basic(self):
+            ros_service = rospy.get_param(\
+                    "rapp_example_service_topic")
+            rospy.wait_for_service(ros_service)
+            
+            test_service = rospy.ServiceProxy(\
+                    ros_service, tutorialExampleServiceSrv)
+    
+            req = tutorialExampleServiceSrvRequest()
+            req.a=10
+            req.b=25       
+            req.username="rapp"
+            response = test_service(req)
+            self.assertEqual(response.userOntologyAlias, "Person_DpphmPqg") 
+            self.assertEqual(response.additionResult, 35)        
+            
+    ## The main function. Initializes the Cognitive Exercise System functional tests
+    if __name__ == '__main__':
+        import rosunit
+        rosunit.unitrun(PKG, 'ExampleServiceTests', ExampleServiceTests)
+
+We have created a python unit test, where the input is checked against the expected output in order to validate the results and consequently that the service is working correctly. The last thing to do now is to perform the test. Please first recompile the project:
+
+    cd /rapp_platform/rapp-platform-catkin-ws/
+    rm -rf ./build ./devel
+    catkin_make
+
+And now, in order to launch the test run the command:
+
+    cd /rapp_platform/rapp-platform-catkin-ws/
+    catkin_make run_tests_rapp_example_service
+
+The result should be that 1 test executed successfully.    
+
 ##  Section 2: Create the HOP web service
 
 ##  Section 3: Update the RAPP Platform API
