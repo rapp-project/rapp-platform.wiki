@@ -47,7 +47,11 @@ file and add the following line within the add_service_files() block,
 
 This line will declare the srv file we created and stage it to be compiled.
 
-Now we need to recompile the package. Please navigate to the root RAPP Platform directory, /rapp-platform and invoke the command
+Now we need to recompile the package. Please navigate to the root RAPP Platform directory,
+
+    /rapp-platform
+
+and invoke the command
 
     catkin_make --pkg rapp_platform_ros_communications
 
@@ -62,9 +66,10 @@ and run
 this will recompile the whole project.
 
 ##  Section 2: Create a new ROS node and launch the ROS service
-In order to create a new ROS node, navigate within the
+In order to create a new ROS node, navigate within the rapp-platform directory,
 
-    rapp-platform
+    /rapp-platform
+
 and execute the command
 
     catkin_create_pkg rapp_example_service std_msgs rospy rapp_platform_ros_communications
