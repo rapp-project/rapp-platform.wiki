@@ -1,4 +1,4 @@
-The setup scripts are located in ```rapp_scripts/setup```.
+The setup scripts are located in the [rapp-platform-scripts](https://github.com/rapp-project/rapp-platform-scripts) in the folder ```/setup/```.
 
 These scripts can be executed after a clean Ubuntu 14.04 installation, in order
 to install the appropriate packages and setup the environment.
@@ -23,6 +23,8 @@ Performs:
 - downloads builds and installs depending libraries for Sphinx4
 - installs MySQL
 - installs HOP
+- installs Caffe
+- installs the authentication system
 
 #### What you must do manually
 
@@ -45,6 +47,8 @@ If you want to add rapp-platform to an already existent system (Ubuntu 14.04) yo
 - ```9_create_rapp_mysql_db.sh```: Adds the RAPP MySQL empty database in mysql
 - ```10_create_rapp_mysql_user.sh```: Creates a user to enable access the to database from the RAPP Platform code
 - ```11_hop_setup.sh```: Installs HOP and Bigloo, the tools providing the RAPP Platform generic services.
+- ```12_caffe_setup.sh```: Installs Caffe along with the bvlc reference models.
+- ```13_authentication_setup.sh```: Installs the authentication management system.
 
 ##### NOTES:
 
