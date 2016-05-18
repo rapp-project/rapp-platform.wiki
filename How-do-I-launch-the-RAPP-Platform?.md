@@ -1,4 +1,5 @@
-This is quite easy! Just follow the instructions below which describe the ```deploy``` folder in ```rapp_scripts```:
+This is quite easy! Just follow the instructions below which describe how to launch the deploy scripts. These scripts
+are located in the [rapp-platform-scripts](https://github.com/rapp-project/rapp-platform-scripts) repository in the folder ```/deploy/```.
 
 There are two files aimed for deployment:
 
