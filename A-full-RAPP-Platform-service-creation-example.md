@@ -16,7 +16,7 @@ By the end of the tutorial you should be able to call the service itself and obt
 In this section we will cover how to create a basic ROS RAPP Platform service. Let us assume that the service we should to create takes as input two integer number, adds them together and returns the result.
 
 ### Create a ROS Node
-In order to create a new ROS node, navigate within the rapp-platform directory and create a new package:
+The first thing to do is to create a new ROS Node which will be responsible for the service we want to implement. In order to create a new ROS node, navigate within the rapp-platform directory and create a new package:
 
     cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/
     catkin_create_pkg rapp_example_service std_msgs rospy rapp_platform_ros_communications
