@@ -57,7 +57,7 @@ Welcome to the rapp-platform wiki! Here you can find the documentation of every 
 - [How to write the API for a HOP service?](https://github.com/rapp-project/rapp-platform/wiki/How-to-write-the-API-for-a-HOP-service%3F)
 - [How to call the HOP service I created?](https://github.com/rapp-project/rapp-platform/wiki/How-to-call-the-HOP-service-I-created%3F)
 - [How to implement an integration test?](https://github.com/rapp-project/rapp-platform/wiki/How-to-implement-an-integration-test%3F)
-- [Create and authenticate a new RAPP User](https://github.com/rapp-project/rapp-platform/wiki/Create-and-authenticate-a-new-RAPP-user)
+- [Create and authenticate a new RAPP User](https://github.com/rapp-project/rapp-platform/wiki/Create-a-new-RAPP-user)
 
 ####Full tutorials
 
