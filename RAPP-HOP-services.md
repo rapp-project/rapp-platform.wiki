@@ -3,7 +3,7 @@ RAPP Platform Web Services
 
 ## Synopsis
 
-**RAPP Platform Web Services** are developed using [HOP](https://github.com/manuel-serrano/hop).
+**RAPP Platform Web Services** are developed under the  [HOP Web Server](https://github.com/manuel-serrano/hop).
 These services are used in order to communicate with the RAPP Platform ecosystem and access RIC(RAPP Improvement Center) AI modules.
 
 | Platform Services                                               | Description   								  |
@@ -1065,4 +1065,3 @@ where *story* object is:
 - **publisher** (String): Article publisher.
 - **publishedDate** (String): Article publication date.
 - **url** (String): Article original url.
-
