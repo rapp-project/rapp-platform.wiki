@@ -15,7 +15,8 @@ These services are used in order to communicate with the RAPP Platform ecosystem
 | [Qr-Detection](#qr-detection)                                   |  Detect and recognize Qr-Codes on an image frame                        	  |
 | [Hazard-Detection-Door-Check](#hazard-detection-door-check)	  |  Detect open-doors (hazard) on an image frame				  |
 | [Hazard-Detection-Light-Check](#hazard-detection-light-check)	  |  Detect lights-on (hazard) on an image frame				  |
-| [Human-Detection](#humandetection)		                  |  Detect human existance on on an image frame 				  |
+| [Human-Detection](#human-detection)		                  |  Detect human existance on on an image frame 				  |
+| [Object-Recognition-Caffe](#object-recognition-caffe)		  |  Recognize objects on an image frame using caffe framework			  |
 |                                                                 |                                                                               |
 |   *Speech Recognition*                                          |                                                                               |
 |                                                                 |                                                                               |
@@ -53,9 +54,9 @@ These services are used in order to communicate with the RAPP Platform ecosystem
 |                                                                 |                                                                               |
 | *Authentication-Registration*                                   |                                                                               |
 |                                                                 |                                                                               |
-| login_user			                                  |  Login existing user							  |
-| register_user_from_platform	                                  |  Add new platform user using platform credentials				  |
-| register_user_from_store	                                  |  Add new platform user using rapp_store credentials				  |
+| [Login-User](#login-user)			                  |  Login existing user							  |
+| [Register-User-From-Platform](#register-user-from-platform)	  |  Add new platform user using RAPP-Platform credentials			  |
+| [Register-User-From-Store](#register-user-from-store)	          |  Add new platform user using RAPP-Store credentials				  |
 |                                                                 |                                                                               |
 |           *Other*                                               |                                                                               |
 |                                                                 |                                                                               |
@@ -124,7 +125,7 @@ Content-Disposition: form-data; name="file"; filename="Lenna.jpg"
 ##### Service request arguments
 
 ```js
-{file: '', fast: false}
+{ file: '', fast: false }
 ```
 
 - **file**: Path to the uploaded file (**image file**), stored by hop-server. This is the form-data name to attach the file to.
@@ -148,12 +149,12 @@ face: { up_left_point: {<point>}, down_right_point: {<point>} }
 ```
 
 - **up_left_point** (Object): The up-left point coordinates of the detected face.
-- **up_left_point** (Object): The down-right point coordinates of the detected face.
+- **down_right_point** (Object): The down-right point coordinates of the detected face.
 
 and **point** coordinates are presented in Cartesian Coordinate System as:
 
 ```js
-point: {x: <value_int>, y: <value_int>}
+point: { x: <value_int>, y: <value_int> }
 ```
 
 Response Sample:
@@ -180,7 +181,7 @@ Response Sample:
 ##### Service request arguments
 
 ```js
-{file: ''}
+{ file: '' }
 ```
 
 - **file**: Path to the uploaded file (**image file**), stored by hop-server. This is the form-data name to attach the file to.
@@ -196,7 +197,7 @@ application/json response.
 where **point_n** coordinates are presented in Cartesian Coordinate System as:
 
 ```js
-point: {x: <value_int>, y: <value_int>}
+point: { x: <value_int>, y: <value_int> }
 ```
 
 - **qr_centers** (Array): Vector of points (x,y) of found QR in the image frame.
@@ -224,7 +225,7 @@ Response Sample:
 ##### Service request arguments
 
 ```js
-{file: ''}
+{ file: '' }
 ```
 
 - **file**: Path to the uploaded file (**image file**), stored by hop-server. This is the form-data name to attach the file to.
@@ -235,7 +236,7 @@ Response Sample:
 application/json response.
 
 ```js
-{door_angle: 0, error: ""}
+{ door_angle: 0, error: "" }
 ```
 
 
@@ -254,7 +255,7 @@ application/json response.
 ##### Service request arguments
 
 ```js
-{file: ''}
+{ file: '' }
 ```
 
 - **file**: Path to the uploaded file (**image file**), stored by hop-server. This is the form-data name to attach the file to.
@@ -265,7 +266,7 @@ application/json response.
 application/json response.
 
 ```js
-{light_level: 0, error: ""}
+{ light_level: 0, error: "" }
 ```
 
 
@@ -284,7 +285,7 @@ application/json response.
 ##### Service request arguments
 
 ```js
-{file: ''}
+{ file: '' }
 ```
 
 - **file**: Path to the uploaded file (**image file**), stored by hop-server. This is the form-data name to attach the file to.
@@ -295,7 +296,7 @@ application/json response.
 application/json response.
 
 ```js
-{humans: [{<human_1>}, ..., {<human_n>}], error: ""}
+{ humans: [{<human_1>}, ..., {<human_n>}], error: "" }
 ```
 
 - **humans** (Array): Array of detected humans.
@@ -311,21 +312,21 @@ human: { up_left_point: {x: 0, y: 0}, down_right_point: {x: 0, y: 0} }
 Each point (x, y) is presented in Cartesian Coordinate System as:
 
 ```js
-point2D: {x: <val, y: <val>}
+point2D: { x: <val, y: <val> }
 ```
 
-#### Object-Recognition
+#### Object-Recognition-Caffe
 
 ##### Service-Url
 
 ```
-/hop/object_recognition
+/hop/object_recognition_caffe
 ```
 
 ##### Service request arguments
 
 ```js
-{file: ''}
+{ file: '' }
 ```
 
 - **file**: Path to the uploaded file (**image file**), stored by hop-server. This is the form-data name to attach the file to.
@@ -336,8 +337,8 @@ point2D: {x: <val, y: <val>}
 application/json response.
 
 ```js
-{object_class: '', error: ''}
-````
+{ object_class: '', error: '' }
+```
 
 - **object_class** (String): Recognized object class.
 - **error** (String): Error message, if one occures. (String)
@@ -358,7 +359,7 @@ application/json response.
 ##### Service request arguments
 
 ```js
-{file: '', audio_source: ''} 
+{ file: '', audio_source: '' }
 ```
 
 - **file**: Path to the uploaded file (**audio file**), stored by hop-server. This is the form-data name to attach the file to.
@@ -458,7 +459,7 @@ The following Platform services give access to the Platform integrated Ontology 
 ##### Service request arguments
 
 ```js
-{query: ''}
+{ query: '' }
 ```
 - **query** (String): The query to the ontology database.
 
@@ -496,7 +497,7 @@ application/json response.
 ##### Service request arguments
 
 ```js
-{query: ''}
+{ query: '' }
 ```
 
 - **query** (String): The query to the ontology database.
@@ -579,7 +580,7 @@ i.e
 { test_type: 'Arithmetic', test_subtype: 'BasicArithmetic', test_diff: '1', test_index: '1' }
 ```
 
-For more information on available exercises have a look [here](https://github.com/rapp-project/rapp-platform/tree/devel/rapp_cognitive_exercise)
+For more information on available exercises have a look [here](https://github.com/rapp-project/rapp-platform/tree/master/rapp_cognitive_exercise)
 
 ##### Service response
 
@@ -706,7 +707,7 @@ application/json response.
 ##### Service request arguments
 
 ```js
-{ email: '', passwd: '', server: '', port: '', email_status: '', from_date: 0, to_date: 0, num_emails: 0 } 
+{ email: '', passwd: '', server: '', port: '', email_status: '', from_date: 0, to_date: 0, num_emails: 0 }
 ```
 
 - **email** (String): The user's email username
@@ -729,10 +730,10 @@ application/json response.
 where emailEntry is an object of structure:
 
 ```js
-{sender: '', receivers: [], body: '', date: '', body: '', attachments: []}
+{ sender: '', receivers: [], body: '', date: '', body: '', attachments: [] }
 ```
 
-- **emails** (Array): An array of emailEntry objects. 
+- **emails** (Array): An array of emailEntry objects.
 - **error** (String): Error message, if one occures.
 
 
@@ -747,7 +748,7 @@ where emailEntry is an object of structure:
 ##### Service request arguments
 
 ```js
-{ email: '', passwd: '', server: '', port: '', recipients: [], body: '', subject: '', file: '' } 
+{ email: '', passwd: '', server: '', port: '', recipients: [], body: '', subject: '', file: '' }
 ```
 
 - **email** (String): The user's email username
@@ -799,9 +800,11 @@ application/json response.
 application/json response.
 
 ```javascript
-{ 
-  weather_current: {date: '', temperature: '', weather_description: '', humidity: '',
-                 		visibility: '', pressure: '', wind_speed: '', wind_temperature: '', wind_direction: ''},
+{
+  weather_current: {
+    date: '', temperature: '', weather_description: '', humidity: '', visibility: '',
+    pressure: '', wind_speed: '', wind_temperature: '', wind_direction: ''
+  },
   error: ''
 }
 ```
@@ -828,7 +831,7 @@ application/json response.
 ##### Service request arguments
 
 ```js
-{ city: '', weather_reporter: '', metric: 0 } 
+{ city: '', weather_reporter: '', metric: 0 }
 ```
 
 - **city** (String): The desirec city
@@ -849,7 +852,7 @@ application/json response.
 
 where forecast entries are forecastEntry objects:
 
-{high_temp: '', low_temp: '', description: '', date: ''}
+{ high_temp: '', low_temp: '', description: '', date: '' }
 
 
 
@@ -868,7 +871,7 @@ where forecast entries are forecastEntry objects:
 ##### Service request arguments
 
 ```js
-{ map_name: '', robot_type: '', algorithm: '', start: {}, goal: {} } 
+{ map_name: '', robot_type: '', algorithm: '', start: {}, goal: {} }
 ```
 
 - **map_name** (String): The map name to use.
@@ -878,7 +881,7 @@ where forecast entries are forecastEntry objects:
 - **goal**: Goal pose of the robot. (ROS-GeometryMsgs/PoseStamped)
 
 
-More information on argument values under the [rapp_path_planning package](https://github.com/rapp-project/rapp-platform/tree/devel/rapp_path_planning/rapp_path_planning)
+More information on argument values under the [rapp_path_planning package](https://github.com/rapp-project/rapp-platform/tree/master/rapp_path_planning/rapp_path_planning)
 
 ##### Service response
 
@@ -925,6 +928,108 @@ More information on argument values under the [rapp_path_planning package](https
 - **error** (String): Error message, if one occures.
 
 
+---------------------------------
+### Authentication - Registration
+---------------------------------
+
+
+#### Login-User
+
+##### Service-Url
+
+```
+/hop/login_user
+```
+
+##### Service request arguments
+
+```js
+{ username: '', password: '', device_token }
+```
+
+- **username** (String): Account username.
+- **password** (String): Account password.
+- **device_token** (String): The device (token) from which a user tries to login.
+
+
+##### Service response
+
+application/json response.
+
+```javascript
+{ token: '', error: '' }
+```
+
+- **token** (String): Token used for accessing RAPP-Platform resources.
+- **error** (String): Error message, if one occures.
+
+
+#### Register-User-From-Platform
+
+##### Service-Url
+
+```
+/hop/register_user_from_platform
+```
+
+##### Service request arguments
+
+```js
+{ creator_username: '', creator_password: '', new_user_username: '', new_user_password: '', language: '' }
+```
+
+- **creator_username** (String): Creator's (robot-admin) RAPP-Platform account username.
+- **creator_password** (String): Creator's (robot-admin) RAPP-Platform account password.
+- **new_user_username** (String): New user's account username.
+- **new_user_password** (String): New user's account password.
+- **language** (String): New user's language.
+
+
+##### Service response
+
+application/json response.
+
+```javascript
+{ suggested_username: '', error: '' }
+```
+
+- **suggested_username** (String): Suggested username if the provided one already exists.
+- **error** (String): Error message, if one occures.
+
+
+#### Register-User-From-Store
+
+##### Service-Url
+
+```
+/hop/register_user_from_store
+```
+
+##### Service request arguments
+
+```js
+{ username: '', password: '', device_token: '', language: '' }
+```
+
+- **username** (String): New user's username.
+- **password** (String): New user's password.
+- **device_token** (String): Creator device token from RAPP Store.
+- **language** (String): New user's account language.
+
+
+##### Service response
+
+application/json response.
+
+```javascript
+{ suggested_username: '', error: '' }
+```
+
+- **suggested_username** (String): Suggested username if the provided one already exists.
+- **error** (String): Error message, if one occures.
+
+
+
 
 ---------------------------------
 ### Other
@@ -942,7 +1047,7 @@ More information on argument values under the [rapp_path_planning package](https
 ##### Service request arguments
 
 ```js
-{text: '', language: ''}
+{ text: '', language: '' }
 ```
 
 - **text** (String): Input text to translate to audio data.
@@ -966,8 +1071,8 @@ application/json response.
 
 #### Available-Services
 
-```javascript
-available_services()
+```
+/hop/available_services
 ```
 
 ##### Service request arguments
@@ -976,7 +1081,7 @@ None.
 
 ##### Service response
 
-```javascript
+```js
 { services: [], error: '' }
 ```
 
@@ -995,7 +1100,7 @@ None.
 ##### Service request arguments
 
 ```js
-{ipaddr: '', engine: ''} 
+{ ipaddr: '', engine: '' }
 ```
 
 - **ipaddr**: The machine's ipaddr
@@ -1005,15 +1110,15 @@ None.
 
 application/json response.
 
-```javascript
+```js
 { city: '', country: '', country_code: '', latitude: 0.0, longtitude: 0.0, region: '', timezone: '', zip: '', error: '' }
 ```
 
 - **city**: (String): The city.
 - **country** (String): The country.
-- **contry_code** (String): The country code.
+- **country_code** (String): The country code.
 - **latitude**: (Float): The latitude.
-- **longtitude** (Float): The longtitude.                          
+- **longtitude** (Float): The longtitude.
 - **timezone** (String): The timezone.
 - **zip** (String): The zip postal code.
 - **error** (String): Error message, if one occures.
@@ -1030,7 +1135,7 @@ application/json response.
 ##### Service request arguments
 
 ```js
-{news_engine: '', keywords: [], exclude_titles: [], region: '', topic: '', num_news: 0} 
+{ news_engine: '', keywords: [], exclude_titles: [], region: '', topic: '', num_news: 0 }
 ```
 
 - **news_engine** (String): The news search engine to use.
@@ -1046,8 +1151,7 @@ application/json response.
 
 application/json response.
 
-```javascript
-```javascript
+```js
 { news_stories: [{<story_1>}, ...,  {<story_n>}], error: '' }
 ```
 
@@ -1065,3 +1169,18 @@ where *story* object is:
 - **publisher** (String): Article publisher.
 - **publishedDate** (String): Article publication date.
 - **url** (String): Article original url.
+
+
+## Tests
+
+Developed tests and testing tools are currently located under the [rapp_testing_tools](https://github.com/rapp-project/rapp-platform/tree/master/rapp_testing_tools) package:
+
+```shell
+$ <path_to_rapp_platform_repo>/rapp_testing_tools/
+```
+
+## Contributors
+
+- Konstaninos Panayiotou, [klpanagi@gmail.com]
+- Manos Tsardoulias, [etsardou@gmail.com]
+- Vincent Prunet, [vincent.prunet@inria.fr]
