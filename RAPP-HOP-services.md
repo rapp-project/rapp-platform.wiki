@@ -1170,17 +1170,3 @@ where *story* object is:
 - **publishedDate** (String): Article publication date.
 - **url** (String): Article original url.
 
-
-## Tests
-
-Developed tests and testing tools are currently located under the [rapp_testing_tools](https://github.com/rapp-project/rapp-platform/tree/master/rapp_testing_tools) package:
-
-```shell
-$ <path_to_rapp_platform_repo>/rapp_testing_tools/
-```
-
-## Contributors
-
-- Konstaninos Panayiotou, [klpanagi@gmail.com]
-- Manos Tsardoulias, [etsardou@gmail.com]
-- Vincent Prunet, [vincent.prunet@inria.fr]
