@@ -31,12 +31,12 @@ This is the onrequest callback function to feed to the engine and will be called
 
 > The **req** (request) and **res** (response) objects are passed so you can access the request properties and craft and return responses. Additionally a **ros** object is passed that allows connections to ROS thought the rosbridge-websocket transport layer.
 
-The `req` argument has the following properties:
+The `req` object has the following properties:
 - `header`: Request header.
 
 ```js
 console.log(req.header)
->> { 
+>> {
 >>   host: 'localhost:9001',
 >>   content-length: 679,
 >>   accept-encoding: 'gzip, deflate',
@@ -78,7 +78,42 @@ console.log(req.files)
 >>  }
 ```
 
-**Note**: Note that even if it is a single_file the property `req.files.single_file` is an Array.
+**Note**: Note that even if it is a **single-file**, the `single_file` property of `req.files` (`req.files.single_file`) is an Array.
+
+
+The `resp` object has the following properties (methods):
+
+- sendJson(obj): Send an application/json response
+
+```js
+function svcImpl(req, resp, ros){
+  ...
+
+  var response = {error: ''};
+  resp.sendJson(response);
+}
+```
+
+- `sendServerError()`: Respond with **HTTP 500 Internal Server Error**
+
+```js
+function svcImpl(req, resp, ros){
+  ...
+
+  resp.sendServerError();
+}
+```
+
+- `sendUnauthorized()`: Respond with **HTTP 401 Unauthorized Client Error**
+
+```js
+function svcImpl(req, resp, ros){
+  ...
+
+  resp.sendUnauthorized();
+}
+```
+
 
 
 ### Web Service configuration and registration.
@@ -100,15 +135,15 @@ Below is the face_detection entry:
 }
 ```
 
-Where:
+**Web Service configuration parameters**:
 
-- launch (Boolean): If true this Web Service will be launched.
-- anonymous (Boolean): If true, this service will be anonymous, which means that it will be assigned a random url path.
-- name (String): The service name.
-- urlname (String): The service urlname. Service name can be different from the urlname.
-- namespace (String): Namespace for the urlname to append as a prefix to the service url name. For example, a service with **urlname="faca_detection"** and **namespace="computervision"** will be translated to **/computervision/face_detection**
-- timeout (String): Request timeout value.
-- ros_connection (Boolean): If true, a ros object that allowes for calls to the ROS Services will be passed to the onrequest callback function.
+- `launch` (Boolean): If true this Web Service will be launched.
+- `anonymous` (Boolean): If true, this service will be anonymous, which means that it will be assigned a random url path.
+- `name` (String): The service name.
+- `urlname` (String): The service urlname. Service name can be different from the urlname.
+- `namespace` (String): Namespace for the urlname to append as a prefix to the service url name. For example, a service with **urlname="faca_detection"** and **namespace="computervision"** will be translated to **/computervision/face_detection**
+- `timeout` (String): Request timeout value.
+- `ros_connection` (Boolean): If true, a ros object that allowes for calls to the ROS Services will be passed to the onrequest callback function.
 
 
 ### Run a Web Service within an existing Web Worker
@@ -122,13 +157,19 @@ For example, the **weather_report** worker holds the **weather_report_current** 
 ```js
 "weather_report": {
   "launch": true,
-  "path": "workers/weather_report/worker.js",
+  "path": "workers/weather_report.js",
   "services": [
     "weather_report_forecast",
     "weather_report_current"
   ]
 }
 ```
+
+**Web Worker configuration parameters**:
+
+- `launch` (Boolean): Weather to launch the Web Worker or not.
+- `path` (String): Path to the Web Worker source file. Relative to the **rapp_web_services** directory
+- `services`: (Array): Services to launch under the Web Worker thread.
 
 
 ### Where to store Web Service implementation source file(s) and how to launch it.
@@ -311,14 +352,13 @@ Next you will need to create the Web Worker to launch the Web Service:
 
 ```shell
 $ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_web_services/workers
-$ mkdir face_detection && cd face_detection
-$ touch worker.js
+$ touch face_detection.js
 ```
 
-Open the **worker.js** file with your favorite editor:
+Open the **face_detection.js** file with your favorite editor:
 
 ```shell
-$ vim worker.js
+$ vim face_detection.js
 ```
 
 Import the workerUtils module:
@@ -356,7 +396,7 @@ Append the following entry in the workers.json file:
 ```js
 "face_detection": {
   "launch": true,
-  "path": "workers/face_detection/worker.js",
+  "path": "workers/face_detection.js",
   "services": [
     "face_detection"
   ]
