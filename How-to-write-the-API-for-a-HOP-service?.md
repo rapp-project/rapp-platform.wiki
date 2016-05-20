@@ -4,105 +4,484 @@ Currently, we support and maintain RAPP-API(s) for the following programming lan
 - JavaScript
 - C++
 
-Under the [rapp-api repository](https://github.com/rapp-project/rapp-api) you can find more information regarding implemented and tested Rapp-Platform Service calls.
+Under the [rapp-api repository](https://github.com/rapp-project/rapp-api) you can find more information regarding implemented and tested Rapp-Platform API calls.
 
 As the integration tests are written in Python and uses the [Python-Rapp-APi](https://github.com/rapp-project/rapp-api/tree/master/python) it is a good practice to start on the python-rapp-api.
 
-### Python Rapp-API Overview
+
+***
+
+
+### Python RAPP-Platform-API Overview - Usage
 
 The Python Rapp-API package can be found under the rapp-api/python/ directory, or [here](https://github.com/rapp-project/rapp-api/tree/master/python).
 
-The package includes the following components:
+`RappPlatformService` is the RAPP term for an established connection to the RAPP-Platform Services, over the www (World-Wide-Web).
+Each Platform Service has it's own unique Response and Request message.
 
-- RappCloud.py: For each developed HOP Web Service this class includes a method that is used to call the relevant HOP Web Service.
-- CloudInterface: Service controller that handles HOP Web Service calls. It is actually an implementation of an HTTP.Post service controller.
-- Configuration files: Configuration files which includes information on:
-    - Platform authentication credentials, [auth.cfg](https://github.com/rapp-project/rapp-api/blob/master/python/RappCloud/config/auth.cfg). The default user for authentication is the **rapp** user. Platform-side authentication is handled by the HOP Server!!
-    - Platform address information, [platform.cfg](https://github.com/rapp-project/rapp-api/blob/master/python/RappCloud/config/platform.cfg). Here both the Platform ipv4-address and HOP Server listening port are declared.
-    - Platform HOP Web Services information, [services.yaml](https://github.com/rapp-project/rapp-api/blob/master/python/RappCloud/config/services.yaml). Each developed HOP Web Service has its own entry into this file.
+The `RappPlatformService` class is used to establish connections to the RAPP-Platform Web-Services, while `CloudMsg` objects include:
+- `Request` object. RAPP-Platform Service specific Request message
+- `Response` object. RAPP-Platform Service specific Response message
 
-To extend the Python-Rapp-API with a new HOP Web Service call entry you have to:
+```py
+from RappCloud import RappPlatformService
 
-- Implement the specific RappCloud class member function.
-- Append the relevant HOP Web Service name into the **services.yaml** file.
-
-
-### Implement a RappCloud class member function as a HOP Web Service API call.
-
-Lets say we want to implement the face_detection API call. The face_detection HOP Web Service has one input parameter that is a file (image frame).
-
-We implement a member function, named face_detection with one input parameter, named **file_uri**. This parameter is the system path to an image file we want to perform face_detection on.
-
-```python
-class RappCloud:
-	...
-	...
-
-	def face_detection(self, fileUri):
-		pass
+svcClient = RappPlatformService(persistent=True, timeout=30000)
 ```
 
-As you can see the above code just declares the API method and does nothing.
+`RappPlatformService` object constructor allow to set:
 
-HTTP .post requests can have the following fields:
+- persistent: Force peristent connections (Defaults to `True`)
+- timeout: Client timeout value. This is the timeout value waiting for a response from the RAPP Platform. (Defaults to infinity)
 
- - payload: The payload declares simple {parameter, value} pairs (param1: value).
- - files: Used to transfer files over the Web, using multipart/form-data post requests.
+The `persistent` and `timeout` properties of a `RappPlatformService` object are public members and can be set using the **dot** (.) notation:
 
-So lets declare two variables into our code to describe the aforementioned fields.
-
-```python
-	def face_detection(self, fileUri):
-		payload = {}
-		files = {}
-		
+```py
+svcClient = RappPlatformService()
+svcClient.persistent = True
+svcClient.timeout = 30000
 ```
 
-The face_detection HOP Web Service has one input parameter, named file_uri. We have to declare the **file_uri** field and append data into that field. Though keep in mind that the **file_uri** field holds the name of the trasfered, to the Platform HOP Web Service, file. To ensure that HOP Service incoming requests will never have conflicts on file_names because if this happens files on Platform will overwrite each other, we append a random identity as the file's name postfix ( **image1.png --> image1-akji12.png** ).
-The RappCloud class holds an instance of the [Random String Generator](https://github.com/rapp-project/rapp-api/blob/master/python/RappCloud/RandStrGen/RandStrGen.py) class to perform these kind of operations.
-To append a unique postfix to the file's name call the **__appendRandStr** member:
+`CloudMsg` objects are feed to the `RappPlatformService` object to specific RAPP-Platform Services.
+`CloudMsg` classes can be imported from the CloudMsgs submodule of the RappCloud module:
 
-```python
-	def face_detection(self, fileUri):
-		fileName = self.__appendRandStr(fileUri)
-		payload = {}
-		files = {
-			'file_uri': (fileName, open(fileUri, 'rb'))
-		}
-		
+```py
+from RappCloud.CloudMsgs import FaceDetection
 ```
 
-Notice that we leave the payload to be an empty field!!!
+The above line of code is used as an example of importing the `FaceDetection` CloudMsg class.
 
-Finally we need call the CloudInterface service controller. RappCloud class holds an instance of the CloudInterface class.
+A complete description on available CloudMsg classes as long as their Request and Response message classes is available [here](RappCloud/CloudMsgs/README.md)
 
-```python
-	def face_detection(self, fileUri):
-		fileName = self.__appendRandStr(fileUri)
-		payload = {}
-		files = {
-			'file_uri': (fileName, open(fileUri, 'rb'))
-		}
-		
-		url = self.serviceUrl_['face_detection']
+CloudMsg objects hold a Request and a Response object:
 
-		returnData = CloudInterface.callService(url, payload, files, self.auth_)
-		return returnData
-		
+```py
+from RappCloud.CloudMsgs import FaceDetection
+faceDetectMsg = FaceDetection()
+
+reqObj = faceDetectMsg.req
+respObj = faceDetectMsg.resp
 ```
 
-Though one last step is required in order to make the above code execute correctly
-We need to add the Face-Detection HOP Web Service name into the [services.yaml](https://github.com/rapp-project/rapp-api/blob/master/python/RappCloud/config/services.yaml) file.
+Request and Response objects of a CloudMsg can be serialized to a dictionary:
 
-```yaml
+```py
+reqDict = faceDetectMsg.req.serialize()
+print reqDict
+>> {fast: False, imageFilePath: ''}
 
-services:
-  list:
-    - face_detection
+respDict = faceDetectMsg.resp.serialize()
+print respDict
+>> {faces: [], error: ''}
+```
 
+CloudMsg Request property values can be set through the `req` property of the CloudMsg object. or as keyword arguments to the constructor of a CloudMsg:
+
+```py
+from RappCloud.CloudMsgs import FaceDetection
+
+msg = FaceDetection(imageFilepath='/tmp/face-sample.png')
+print msg.req.serialize()
+>> {fast: False, imageFilepath: '/tmp/face-sample.png'}
+
+msg.req.fast = True
+print msg.req.serialize()
+>> {fast: True, imageFilepath: '/tmp/face-sample.png'}
+```
+
+`RappPlatfomrService` objects have a `.call()` method for calling RAPP-Platform Services:
+
+```py
+class RappPlatformService:
     ...
+
+    def call(self, msg=None):
+        ...
+        return self.resp
+        ...
 ```
 
-Make sure to check the Platform Authentication credentials ([auth.cfg](https://github.com/rapp-project/rapp-api/blob/master/python/RappCloud/config/auth.cfg)) and Platform Parameters ([platform.cfg](https://github.com/rapp-project/rapp-api/blob/master/python/RappCloud/config/platform.cfg)).
+The `.call()` method returns the Response object.
 
-By default, Platform Parameters point to the locally installed RAPP-Platform. Read the **platfrom.cfg** file on how to change these parameters, if for example you installed the RAPP-Platform on a remote machine.
+```py
+svcClient= RappPlatformService()
+msg = FaceDetection()
+msg.req.fast = True
+msg.req.imageFilepath = '/tmp/face-sample.png'
+
+response = svcClient.call(msg)
+print response.faces
+print response.error
+```
+
+CloudMsg objects are passed as argument to the `.call()` method of the `RappPlatformService` object:
+
+```py
+svcClient= RappPlatformService()
+msg = FaceDetection(imageFilepath='/tmp/face-sample.png')
+response = svcClient.call(msg)
+```
+
+`CloudMsg` objects can also be passed to the constructor of the `RappPlatformService` class:
+
+```py
+faceMsg = FaceDetection(imageFilepath='/tmp/face-sample.png')
+svcClient= RappPlatformService(msg=faceMsg, timeout=15000)
+response = svcClient.call()
+  ```
+
+**Note**: Calling several different RAPP-Platform Services is done by passing the service specific Cloud Message objects to the `.call()` of the `RappPlatformService` object.
+
+
+***
+
+
+### Cloud Message classes - CloudMsg
+
+`CloudMsg` classes include:
+- Request object.
+- Response object.
+
+All CloudMsg classes inherit from the `CloudMsg` class:
+
+  ```py
+from Cloud import CloudMsg
+
+class MockMsg(CloudMsg):
+    def __init__(self, **kwargs):
+        pass
+```
+
+Each `CloudMsg` inherited class has a `Request` and `Response` class. `Request` classes
+inherit from `CloudRequest` class and `Response` inherits from `CloudResponse`:
+
+```py
+from Cloud import (
+    CloudMsg,
+    CloudRequest,
+    CloudResponse)
+
+class MockMsg(CloudMsg):
+
+    class Request(CloudRequest):
+        def __init__(self, **kwargs):
+            pass
+
+    class Response(CloudResponse):
+        def __init__(self, **kwargs):
+            pass
+
+        def __init__(self, **kwargs):
+            pass
+```
+
+Each `Request` class of a `CloudMsg` must implement the following methods:
+
+- `make_payload()`: Create and return a `Payload` object. This is the data payload to send to the RAPP Platform Service, except files. The `File` object is used as a container of sending files to the RAPP Platform Services.
+- `make_files()` Create and return Array of `File` objects
+
+```py
+from RappCloud.Objects import (
+    Payload,
+    File)
+
+from Cloud import (
+    CloudMsg,
+    CloudRequest,
+    CloudResponse)
+
+class MockMsg(CloudMsg):
+    class Request(CloudRequest):
+        def __init__(self, **kwargs):
+            pass
+                                            
+        def make_payload(self):
+            # Empty Payload. No data will be send
+            return Payload()
+              
+        def make_files(self):
+            # Return an empty array. In case of sending files this method should return an array of `File` objects.
+            return []
+
+
+    class Response(CloudResponse):
+        def __init__(self, **kwargs):
+            pass
+
+        def __init__(self, **kwargs):
+            pass
+```
+
+
+**Creating `Payload` objects**
+
+Simply pass the key-value pairs to the `Payload` constructor
+
+```py
+from RappCloud.Objects import Payload
+
+payload = Payload(prop_1: "test", prop_2: 10)
+print payload.prop_1
+>> "test"
+print payload.prop_2
+>> 10
+```
+
+
+**Creating `File` objects**
+
+A `File` is described by a `filepath` and a `postfield`.
+
+The `postfield` is the field name, of the http form, to append the file (multipart/form-data). This is the field name that the RAPP Platform Web Service parse for received files.
+
+You can set those values by passing to the `File` constructor, or using the **dot notation**.
+
+```python
+from RappCloud.Objects import File
+
+f1 = File(filepath="PATH", postfield="POST_FIELD_NAME")
+
+f2 = File()
+f2.path = "PATH"
+f2.postfield = "POST_FIELD_NAME"
+```
+
+
+***
+
+
+### Example - Implementing the FaceDetection Cloud Message
+
+Lets say we want to implement the `FaceDetection` Cloud Message.
+
+The face detection RAPP Platform Web Service has a Request and Response object
+
+**Web-Service Request**
+
+- `fast` (Boolean): If true, detection will take less time but it will be less accurate
+- `file` (File): Image file.
+
+
+**Web-Service Response**
+
+- `faces` (Array): An array of the detected faces coordinates (point2D), on the image frame.
+- `error` (String): Error message.
+
+
+Start by creating the python source file for the FaceDeteciton Cloud Message implementation. Head to the [RappCloud/CloudMsgs](https://github.com/rapp-project/rapp-api/tree/master/python/RappCloud/CloudMsgs) directory of the RappCloud module and create a file named **FaceDetection.py**
+
+
+Cloud Messages classes inherit from the `CloudMsg` class and `Request` and `Response` classes inherit from `CloudRequest` and `CloudResponse` classes respectively. So first import those classes and write the structure of the `FaceDetection` Cloud Message:
+
+```python
+from Cloud import (
+    CloudMsg,
+    CloudRequest,
+    CloudResponse)
+
+class FaceDetection(CloudMsg):
+
+    class Request(CloudRequest):
+        def __init__(self, **kwargs):
+            pass
+
+
+    class Response(CloudResponse):
+        def __init__(self, **kwargs):
+            pass
+
+
+    def __init__(self, **kwargs):
+        pass
+```
+
+Add the appropriate properties to the Request and Response classes. Property names can differ from the Web-Service request and response property names. Mapping from implemented property names to actual request payload will be studied later on:
+
+
+```python
+class Request(CloudRequest):
+
+    def __init__(self, **kwargs):
+        ## File path to the image file
+        self.imageFilepath = ''
+        ## If true, detection will take less time but it will be less accurate
+        self.fast = False
+        ## Apply keyword arguments to the Request object.
+        super(FaceDetection.Request, self).__init__(**kwargs)
+
+
+class Response(CloudResponse):
+
+    def __init__(self, **kwargs):
+        ## Error message
+        self.error = ''
+        ## Detected faces. Array of face objects.
+        self.faces = []
+        ## Apply keyword arguments to the Request object.
+        super(FaceDetection.Response, self).__init__(**kwargs)
+```
+
+**Notice calling `CloudResponse` and `CloudRequest` construcors.**
+
+Remember that a `Request` class must implement two member methods, `make_payload()` and `make_files`. For the payload it's the `fast` property and imageFilepath is a file.
+
+```python
+from RappCloud.Objects import (
+    Payload,
+    File)
+
+
+class Request(CloudRequest):
+
+    def __init__(self, **kwargs):
+        ## File path to the image file
+        self.imageFilepath = ''
+        ## If true, detection will take less time but it will be less accurate
+        self.fast = False
+        ## Apply keyword arguments to the Request object.
+        super(FaceDetection.Request, self).__init__(**kwargs)
+
+    def make_payload(self):
+        return Payload(fast=self.fast)
+
+    def make_files(self):
+        return [File(filepath=self.path, postfield="file")]
+```
+
+Next, you have to instantiate a `Request` and `Response` objects for the `FaceDetection` class to hold:
+
+```python
+class FaceDetection(CloudMsg):
+    ...
+
+    def __init__(self, **kwargs):
+        # Create and hold the Request object for this CloudMsg
+        self.req = FaceDetection.Request()
+        # Create and hold the Response object for this CloudMsg
+        self.resp = FaceDetection.Response()
+```
+
+Each RAPP Platform Web Service has a unique service name resolving to a url name/path. The service name for the Face Detection RAPP Platform Web Service is:
+
+```shell
+face_detection
+```
+
+`CloudMsg` constructor takes as input the service name:
+
+```python
+class FaceDetection(CloudMsg):
+    ...
+
+    def __init__(self, **kwargs):
+        # Create and hold the Request object for this CloudMsg
+        self.req = FaceDetection.Request()
+        # Create and hold the Response object for this CloudMsg
+        self.resp = FaceDetection.Response()
+        super(FaceDetection, self).__init__(svcname='face_detection', **kwargs)
+```
+
+
+**Note**: Dont forget to document the code using **doxygen**
+
+Below is the complete FaceDetection.py file
+
+  ```python
+from RappCloud.Objects import (
+    File,
+    Payload)
+
+from Cloud import (
+    CloudMsg,
+    CloudRequest,
+    CloudResponse)
+
+
+  class FaceDetection(CloudMsg):
+      """ Face Detection CloudMsg object"""
+
+      class Request(CloudRequest):
+          """ Face Detection Cloud Request object. FaceDetection.Request """
+          def __init__(self, **kwargs):
+              """!
+              Constructor
+              @param **kwargs - Keyword arguments. Apply values to the request attributes.
+              - @ref imageFilepath
+              - @ref fast
+              """
+
+              ## File path to the image to load. This is the image to perform
+              # face-detection on.
+              self.imageFilepath = ''
+              ## If true, detection will take less time but it will be less
+              # accurate
+              self.fast = False
+              # Apply passed keyword arguments to the Request object.
+              super(FaceDetection.Request, self).__init__(**kwargs)
+
+
+        def make_payload(self):
+            """ Create and return the Payload of the Request. """
+            return Payload(fast=self.fast)
+
+        def make_files(self):
+            """ Create and return Array of File objects of the Request. """
+            return [File(self.imageFilepath, postfield='file')]
+
+        class Response(CloudResponse):
+            """ Face Detection Cloud Response object. FaceDetection.Response """
+            def __init__(self, **kwargs):
+                """!
+                Constructor
+
+                @param **kwargs - Keyword arguments. Apply values to the request attributes.
+                - @ref error
+                - @ref faces
+                """
+                ## Error message
+                self.error = ''
+                ## Detected faces. Array of face objects. TODO create face object.
+                self.faces = []
+                ## Apply passed keyword arguments to the Request object.
+                super(FaceDetection.Response, self).__init__(**kwargs)
+
+
+        def __init__(self, **kwargs):
+            """!
+            Constructor
+
+            @param **kwargs - Keyword arguments. Apply values to the request attributes.
+                - @ref Request.fast
+                - @ref Request.imageFilepath
+            """
+
+            # Create and hold the Request object for this CloudMsg
+            self.req = FaceDetection.Request()
+            # Create and hold the Response object for this CloudMsg
+            self.resp = FaceDetection.Response()
+            super(FaceDetection, self).__init__(svcname='face_detection', **kwargs)
+```
+
+Finally append the following line of code in the RappCloud/CloudMsgs/__init__.py file:
+
+```python
+from FaceDetection import FaceDetection
+```
+
+Import the `FaceDetecion` Cloud Message class in your own application implementation code and call it:
+
+```python
+from RappCloud.CloudMsgs import FaceDetection
+from RappCloud import RappPlatformService
+...
+
+svcClient = RappPlatformService(persistent=True, timeout=30000)
+msg = FaceDetection(imageFilepath="PATH", fast=True)
+
+response svcClient.call(msg)
+
+if response.error:
+    print "An error has occured: %s" %response.error
+else:
+    print response.faces
+```
