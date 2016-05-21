@@ -18,109 +18,128 @@ In this section we will cover how to create a basic ROS RAPP Platform service. L
 ### Create a ROS Node
 The first thing to do is to create a new ROS Node which will be responsible for the service we want to implement. In order to create a new ROS node, navigate within the rapp-platform directory and create a new package:
 
-    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/
-    catkin_create_pkg rapp_example_service std_msgs rospy rapp_platform_ros_communications
+```shell
+$ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/
+$ catkin_create_pkg rapp_example_service std_msgs rospy rapp_platform_ros_communications
+```
 
 This command creates a new package named rapp_example_service and adds the its dependencies upon the std_msgs, rospy and rapp_platform_ros_communications packages. You can now navigate within the newly created package, and create a directory named cfg:
 
-    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/
-    mkdir cfg
-    cd cfg
-    touch rapp_example_service_params.yaml
-    echo 'rapp_example_service_topic: /rapp/rapp_example_service/add_two_integers' >> rapp_example_service_params.yaml
+```shell
+$ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/
+$ mkdir cfg
+$ cd cfg
+$ touch rapp_example_service_params.yaml
+$ echo 'rapp_example_service_topic: /rapp/rapp_example_service/add_two_integers' >> rapp_example_service_params.yaml
+```
 
 
 We declared was the name of the service within the .yaml file. Now we will navigate back into the rapp_example_service package and create the launch dir.
 
-    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service
-    mkdir launch
-    cd launch
-    touch rapp_example_service.launch
+```shell
+$ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service
+$ mkdir launch
+$ cd launch
+$ touch rapp_example_service.launch
+```
 
 The content of ```rapp_example_service.launch``` follows:
 
-    <launch>
-      <node name="rapp_example_service_node" pkg="rapp_example_service" type="rapp_example_service_main.py" output="screen" />
-      <rosparam file="$(find rapp_example_service)/cfg/rapp_example_service_params.yaml" 
-    command="load" />
-    </launch>
+```xml
+<launch>
+  <node name="rapp_example_service_node" pkg="rapp_example_service" type="rapp_example_service_main.py" output="screen" />
+  <rosparam file="$(find rapp_example_service)/cfg/rapp_example_service_params.yaml" command="load" />
+</launch>
+```
  
 This file declares the launcher of the service.
 
 Now, we will create the source code files according to the coding standards of the RAPP project.
 
-    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/src
-    touch rapp_example_service_main.py
+```shell
+$ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/src
+$ touch rapp_example_service_main.py
+```
 
 The content of ```rapp_example_service_main.py``` follows
 
-    #!/usr/bin/env python
+```python
+#!/usr/bin/env python
 
-    import rospy
-    from rapp_example_service import ExampleService
+import rospy
+from rapp_example_service import ExampleService
      
-    if __name__ == "__main__":
-        rospy.init_node('ExampleService')
-        ExampleServicesNode = ExampleService()
-        rospy.spin()
+if __name__ == "__main__":
+    rospy.init_node('ExampleService')
+    ExampleServicesNode = ExampleService()
+    rospy.spin()
+```
   
 We have declared the main function of the ROS node and launched the ROS node with the rospy.spin() command.
 Now we will create the ```rapp_example_service.py``` below:
 
 
-    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/src
-    touch rapp_example_service.py
+```shell
+$ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/src
+$ touch rapp_example_service.py
+```
 
 The content of ```rapp_example_service.py``` follows:
 
-    #!/usr/bin/env python
+```python
+#!/usr/bin/env python
         
-    import rospy
-    from add_two_integers import AddTwoIntegers
-    from rapp_platform_ros_communications.srv import (
-        tutorialExampleServiceSrv,
-        tutorialExampleServiceSrvRequest,
-        tutorialExampleServiceSrvResponse
-    )
+import rospy
+from add_two_integers import AddTwoIntegers
+from rapp_platform_ros_communications.srv import (
+    tutorialExampleServiceSrv,
+    tutorialExampleServiceSrvRequest,
+    tutorialExampleServiceSrvResponse)
     
-    class ExampleService:
+
+class ExampleService:
     
-        def __init__(self): 
-            self.serv_topic = rospy.get_param("rapp_example_service_topic")
-            if(not self.serv_topic):
-              rospy.logerror("rapp_example_service_topic")
-            self.serv=rospy.Service(self.serv_topic, tutorialExampleServiceSrv, self.tutorialExampleServiceDataHandler)
+    def __init__(self): 
+        self.serv_topic = rospy.get_param("rapp_example_service_topic")
+        if(not self.serv_topic):
+            rospy.logerror("rapp_example_service_topic")
+        self.serv=rospy.Service(self.serv_topic, tutorialExampleServiceSrv, self.tutorialExampleServiceDataHandler)
     
-        def tutorialExampleServiceDataHandler(self,req):
-            res = tutorialExampleServiceSrvResponse()
-            it = AddTwoIntegers()
-            res=it.addTwoIntegersFunction(req)
-            return res   
+    def tutorialExampleServiceDataHandler(self,req):
+        res = tutorialExampleServiceSrvResponse()
+        it = AddTwoIntegers()
+        res=it.addTwoIntegersFunction(req)
+        return res   
+```
 
 In this file, we initially declare python dependencies, one of them is the AddTwoIntegers class which we will define in a new file next. As you can see, we have imported an srv message files that needs to be created and declared in the rapp_platform_ros_communications package. We will cover this shortly. We also imported the name of the service from the .yaml file located in the cfg folder by the rospy.get_param() command. The return message of the service is handled by the DataHandler function we created, named tutorialExampleServiceDataHandler.
 
 The last file we need to create is the ```add_two_integers.py```.
 
-    cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/src
-    touch add_two_integers.py
+```shell
+$ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/src
+$ touch add_two_integers.py
+```
 
 The content of ```add_two_integers.py``` follows:
 
-    #!/usr/bin/env python
+```python
+#!/usr/bin/env python
     
-    import rospy
-    from rapp_platform_ros_communications.srv import (
-        tutorialExampleServiceSrv,
-        tutorialExampleServiceSrvRequest,
-        tutorialExampleServiceSrvResponse
-    )
+import rospy
+
+from rapp_platform_ros_communications.srv import (
+    tutorialExampleServiceSrv,
+    tutorialExampleServiceSrvRequest,
+    tutorialExampleServiceSrvResponse)
     
-    class AddTwoIntegers:
+class AddTwoIntegers:
     
-        def addTwoIntegersFunction(self,req):
-            res = tutorialExampleServiceSrvResponse()
-            res.additionResult=req.a+req.b
-            return res
+    def addTwoIntegersFunction(self,req):
+        res = tutorialExampleServiceSrvResponse()
+        res.additionResult=req.a+req.b
+        return res
+```
 
 In this file, initially we define the imports again and following we define the AddTwoIntegers class and within it a simple function named addTwoIntegersFunction that accepts the service requirements as input and returns the service response. We initially construct the response named res, and we assign to the addition value the addition of the parameters a and b.
 
@@ -131,198 +150,211 @@ The srv file defines what the service will accept as input and what it will retu
 
 package. Let us assume that the service we should to create takes as input two integer number, adds them together and returns the result. First we need to create the .srv file declaring the inputs and outputs of the service as shown:
 
-    cd /rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_platform_ros_communications/srv
-    mkdir ExampleServices
-    cd ExampleServices
-    touch tutorialExampleServiceSrv.srv
+```shell
+$ cd /rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_platform_ros_communications/srv
+$ mkdir ExampleServices
+$ cd ExampleServices
+$ touch tutorialExampleServiceSrv.srv
+```
 
 The content of ```tutorialExampleServiceSrv.srv``` follows:
     
-    Header header    
-    int32 a
-    int32 b
-    ---       
-    int32 additionResult
+```
+Header header    
+int32 a
+int32 b
+---       
+int32 additionResult
+```
 
 
 Toe declare the .srv file in the package, open the ```/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_platform_ros_communications/rapp_platform_ros_communications/CMakeLists.txt``` file and add the following line within the ```add_service_files()``` block,
 
-    ExampleServices/tutorialExampleServiceSrv.srv
+```
+ExampleServices/tutorialExampleServiceSrv.srv
+```
 
 The whole file now should look like this:
 
-    cmake_minimum_required(VERSION 2.8.3)
-    project(rapp_platform_ros_communications)
-    set(ROS_BUILD_TYPE Release)
+```cmake
+cmake_minimum_required(VERSION 2.8.3)
+project(rapp_platform_ros_communications)
+set(ROS_BUILD_TYPE Release)
     
-    find_package(catkin REQUIRED COMPONENTS
+find_package(catkin REQUIRED COMPONENTS
+  message_generation
+  message_runtime
+  std_msgs
+  geometry_msgs
+  nav_msgs
+)
+    
+################################################
+## Declare ROS messages, services and actions ##
+################################################
+    
+## Generate messages in the 'msg' folder
+add_message_files(
+  FILES
+  StringArrayMsg.msg
+  CognitiveExercisePerformanceRecordsMsg.msg
+  MailMsg.msg
+  NewsStoryMsg.msg
+  WeatherForecastMsg.msg
+  ArrayCognitiveExercisePerformanceRecordsMsg.msg
+  CognitiveExercisesMsg.msg
+  )
+    
+## Generate services in the 'srv' folder
+add_service_files(
+  FILES
+      
+  /ExampleServices/tutorialExampleServiceSrv.srv
+        
+  /CognitiveExercise/testSelectorSrv.srv
+  /CognitiveExercise/recordUserCognitiveTestPerformanceSrv.srv
+  /CognitiveExercise/cognitiveTestCreatorSrv.srv
+  /CognitiveExercise/userScoresForAllCategoriesSrv.srv
+  /CognitiveExercise/userScoreHistoryForAllCategoriesSrv.srv
+  /CognitiveExercise/returnTestsOfTypeSubtypeDifficultySrv.srv
+      
+  /HumanDetection/HumanDetectionRosSrv.srv
+      
+  /CaffeWrapper/imageClassificationSrv.srv
+  /CaffeWrapper/ontologyClassBridgeSrv.srv
+  /CaffeWrapper/registerImageToOntologySrv.srv
+      
+  /DbWrapper/checkIfUserExistsSrv.srv
+  /DbWrapper/getUserOntologyAliasSrv.srv
+  /DbWrapper/getUserLanguageSrv.srv
+  /DbWrapper/registerUserOntologyAliasSrv.srv
+  /DbWrapper/getUserPasswordSrv.srv
+  /DbWrapper/getUsernameAssociatedWithApplicationTokenSrv.srv
+  /DbWrapper/createNewPlatformUserSrv.srv
+  /DbWrapper/createNewApplicationTokenSrv.srv
+  /DbWrapper/checkActiveApplicationTokenSrv.srv
+  /DbWrapper/checkActiveRobotSessionSrv.srv
+  /DbWrapper/addStoreTokenToDeviceSrv.srv
+  /DbWrapper/validateUserRoleSrv.srv
+  /DbWrapper/validateExistingPlatformDeviceTokenSrv.srv
+  /DbWrapper/removePlatformUserSrv.srv
+  /DbWrapper/createNewCloudAgentServiceSrv.srv
+  /DbWrapper/createNewCloudAgentSrv.srv
+  /DbWrapper/getCloudAgentServiceTypeAndHostPortSrv.srv
+      
+  /OntologyWrapper/createInstanceSrv.srv
+  /OntologyWrapper/ontologySubSuperClassesOfSrv.srv
+  /OntologyWrapper/ontologyIsSubSuperClassOfSrv.srv
+  /OntologyWrapper/ontologyLoadDumpSrv.srv
+  /OntologyWrapper/ontologyInstancesOfSrv.srv
+  /OntologyWrapper/assertRetractAttributeSrv.srv
+  /OntologyWrapper/returnUserInstancesOfClassSrv.srv
+  /OntologyWrapper/createOntologyAliasSrv.srv
+  /OntologyWrapper/userPerformanceCognitveTestsSrv.srv
+  /OntologyWrapper/createCognitiveExerciseTestSrv.srv
+  /OntologyWrapper/cognitiveTestsOfTypeSrv.srv
+  /OntologyWrapper/recordUserPerformanceCognitiveTestsSrv.srv
+  /OntologyWrapper/clearUserPerformanceCognitveTestsSrv.srv
+  /OntologyWrapper/registerImageObjectToOntologySrv.srv
+  /OntologyWrapper/retractUserOntologyAliasSrv.srv
+      
+  /FaceDetection/FaceDetectionRosSrv.srv
+      
+  /NewsExplorer/NewsExplorerSrv.srv
+  /Geolocator/GeolocatorSrv.srv
+      
+  /WeatherReporter/WeatherReporterCurrentSrv.srv
+  /WeatherReporter/WeatherReporterForecastSrv.srv
+      
+  /QrDetection/QrDetectionRosSrv.srv
+      
+  /Email/SendEmailSrv.srv
+  /Email/ReceiveEmailSrv.srv
+      
+  /SpeechDetectionGoogleWrapper/SpeechToTextSrv.srv
+      
+  /SpeechDetectionSphinx4Wrapper/SpeechRecognitionSphinx4Srv.srv
+  /SpeechDetectionSphinx4Wrapper/SpeechRecognitionSphinx4ConfigureSrv.srv
+  /SpeechDetectionSphinx4Wrapper/SpeechRecognitionSphinx4TotalSrv.srv
+      
+  /AudioProcessing/AudioProcessingDetectSilenceSrv.srv
+  /AudioProcessing/AudioProcessingTransformAudioSrv.srv
+      
+  /TextToSpeechEspeak/TextToSpeechSrv.srv
+      
+  /HazardDetection/LightCheckRosSrv.srv
+  /HazardDetection/DoorCheckRosSrv.srv
+      
+  /PathPlanning/PathPlanningRosSrv.srv
+  /Costmap2d/Costmap2dRosSrv.srv
+  /PathPlanning/MapServer/MapServerGetMapRosSrv.srv
+  /PathPlanning/MapServer/MapServerUploadMapRosSrv.srv
+      
+  /ApplicationAuthentication/UserTokenAuthenticationSrv.srv
+  /ApplicationAuthentication/UserLoginSrv.srv
+  /ApplicationAuthentication/AddNewUserFromStoreSrv.srv
+  /ApplicationAuthentication/AddNewUserFromPlatformSrv.srv
+  )
+    
+## Generate added messages and services with any dependencies listed here
+generate_messages(
+  DEPENDENCIES
+  std_msgs  # Or other packages containing msgs
+  geometry_msgs
+  nav_msgs
+  )
+    
+###################################
+## catkin specific configuration ##
+###################################
+## The catkin_package macro generates cmake config files for your package
+## Declare things to be passed to dependent projects
+## INCLUDE_DIRS: uncomment this if you package contains header files
+## LIBRARIES: libraries you create in this project that dependent projects also need
+## CATKIN_DEPENDS: catkin_packages dependent projects also need
+## DEPENDS: system dependencies of this project that dependent projects also need
+catkin_package(
+  #  INCLUDE_DIRS include
+  #  LIBRARIES rapp_platform_ros_communications
+  #  CATKIN_DEPENDS other_catkin_pkg
+    CATKIN_DEPENDS
       message_generation
       message_runtime
       std_msgs
       geometry_msgs
-      nav_msgs
-    )
-    
-    ################################################
-    ## Declare ROS messages, services and actions ##
-    ################################################
-    
-    ## Generate messages in the 'msg' folder
-    add_message_files(
-      FILES
-      StringArrayMsg.msg
-      CognitiveExercisePerformanceRecordsMsg.msg
-      MailMsg.msg
-      NewsStoryMsg.msg
-      WeatherForecastMsg.msg
-      ArrayCognitiveExercisePerformanceRecordsMsg.msg
-      CognitiveExercisesMsg.msg
-    )
-    
-    ## Generate services in the 'srv' folder
-    add_service_files(
-      FILES
-    
-      /ExampleServices/tutorialExampleServiceSrv.srv
-      
-      /CognitiveExercise/testSelectorSrv.srv
-      /CognitiveExercise/recordUserCognitiveTestPerformanceSrv.srv
-      /CognitiveExercise/cognitiveTestCreatorSrv.srv
-      /CognitiveExercise/userScoresForAllCategoriesSrv.srv
-      /CognitiveExercise/userScoreHistoryForAllCategoriesSrv.srv
-      /CognitiveExercise/returnTestsOfTypeSubtypeDifficultySrv.srv
-    
-      /HumanDetection/HumanDetectionRosSrv.srv
-    
-      /CaffeWrapper/imageClassificationSrv.srv
-      /CaffeWrapper/ontologyClassBridgeSrv.srv
-      /CaffeWrapper/registerImageToOntologySrv.srv
-    
-      /DbWrapper/checkIfUserExistsSrv.srv
-      /DbWrapper/getUserOntologyAliasSrv.srv
-      /DbWrapper/getUserLanguageSrv.srv
-      /DbWrapper/registerUserOntologyAliasSrv.srv
-      /DbWrapper/getUserPasswordSrv.srv
-      /DbWrapper/getUsernameAssociatedWithApplicationTokenSrv.srv
-      /DbWrapper/createNewPlatformUserSrv.srv
-      /DbWrapper/createNewApplicationTokenSrv.srv
-      /DbWrapper/checkActiveApplicationTokenSrv.srv
-      /DbWrapper/checkActiveRobotSessionSrv.srv
-      /DbWrapper/addStoreTokenToDeviceSrv.srv
-      /DbWrapper/validateUserRoleSrv.srv
-      /DbWrapper/validateExistingPlatformDeviceTokenSrv.srv
-      /DbWrapper/removePlatformUserSrv.srv
-      /DbWrapper/createNewCloudAgentServiceSrv.srv
-      /DbWrapper/createNewCloudAgentSrv.srv
-      /DbWrapper/getCloudAgentServiceTypeAndHostPortSrv.srv
-    
-      /OntologyWrapper/createInstanceSrv.srv
-      /OntologyWrapper/ontologySubSuperClassesOfSrv.srv
-      /OntologyWrapper/ontologyIsSubSuperClassOfSrv.srv
-      /OntologyWrapper/ontologyLoadDumpSrv.srv
-      /OntologyWrapper/ontologyInstancesOfSrv.srv
-      /OntologyWrapper/assertRetractAttributeSrv.srv
-      /OntologyWrapper/returnUserInstancesOfClassSrv.srv
-      /OntologyWrapper/createOntologyAliasSrv.srv
-      /OntologyWrapper/userPerformanceCognitveTestsSrv.srv
-      /OntologyWrapper/createCognitiveExerciseTestSrv.srv
-      /OntologyWrapper/cognitiveTestsOfTypeSrv.srv
-      /OntologyWrapper/recordUserPerformanceCognitiveTestsSrv.srv
-      /OntologyWrapper/clearUserPerformanceCognitveTestsSrv.srv
-      /OntologyWrapper/registerImageObjectToOntologySrv.srv
-      /OntologyWrapper/retractUserOntologyAliasSrv.srv
-    
-      /FaceDetection/FaceDetectionRosSrv.srv
-    
-      /NewsExplorer/NewsExplorerSrv.srv
-      /Geolocator/GeolocatorSrv.srv
-    
-      /WeatherReporter/WeatherReporterCurrentSrv.srv
-      /WeatherReporter/WeatherReporterForecastSrv.srv
-    
-      /QrDetection/QrDetectionRosSrv.srv
-    
-      /Email/SendEmailSrv.srv
-      /Email/ReceiveEmailSrv.srv
-    
-      /SpeechDetectionGoogleWrapper/SpeechToTextSrv.srv
-    
-      /SpeechDetectionSphinx4Wrapper/SpeechRecognitionSphinx4Srv.srv
-      /SpeechDetectionSphinx4Wrapper/SpeechRecognitionSphinx4ConfigureSrv.srv
-      /SpeechDetectionSphinx4Wrapper/SpeechRecognitionSphinx4TotalSrv.srv
-    
-      /AudioProcessing/AudioProcessingDenoiseSrv.srv
-      /AudioProcessing/AudioProcessingSetNoiseProfileSrv.srv
-      /AudioProcessing/AudioProcessingDetectSilenceSrv.srv
-      /AudioProcessing/AudioProcessingTransformAudioSrv.srv
-    
-      /TextToSpeechEspeak/TextToSpeechSrv.srv
-    
-      /HazardDetection/LightCheckRosSrv.srv
-      /HazardDetection/DoorCheckRosSrv.srv
-    
-      /PathPlanning/PathPlanningRosSrv.srv
-      /Costmap2d/Costmap2dRosSrv.srv
-      /PathPlanning/MapServer/MapServerGetMapRosSrv.srv
-      /PathPlanning/MapServer/MapServerUploadMapRosSrv.srv
-    
-      /ApplicationAuthentication/UserTokenAuthenticationSrv.srv
-      /ApplicationAuthentication/UserLoginSrv.srv
-      /ApplicationAuthentication/AddNewUserFromStoreSrv.srv
-      /ApplicationAuthentication/AddNewUserFromPlatformSrv.srv
-    )
-    
-    ## Generate added messages and services with any dependencies listed here
-    generate_messages(
-      DEPENDENCIES
-      std_msgs  # Or other packages containing msgs
-      geometry_msgs
-      nav_msgs
-    )
-    
-    ###################################
-    ## catkin specific configuration ##
-    ###################################
-    ## The catkin_package macro generates cmake config files for your package
-    ## Declare things to be passed to dependent projects
-    ## INCLUDE_DIRS: uncomment this if you package contains header files
-    ## LIBRARIES: libraries you create in this project that dependent projects also need
-    ## CATKIN_DEPENDS: catkin_packages dependent projects also need
-    ## DEPENDS: system dependencies of this project that dependent projects also need
-    catkin_package(
-    #  INCLUDE_DIRS include
-    #  LIBRARIES rapp_platform_ros_communications
-    #  CATKIN_DEPENDS other_catkin_pkg
-      CATKIN_DEPENDS
-        message_generation
-        message_runtime
-        std_msgs
-        geometry_msgs
-    )
+  )
+```
 
 This line will declare the srv file we created and stage it to be compiled.
 
 Now we need to recompile the package. We will navigate to the root RAPP Platform catkin workspace directory and compile the code as shown below:
 
-    cd ~/rapp_platform/rapp-platform-catkin-ws/
-    catkin_make --pkg rapp_platform_ros_communications
+```shell
+$ cd ~/rapp_platform/rapp-platform-catkin-ws/
+$ catkin_make --pkg rapp_platform_ros_communications
+```
 
 this will recompile only the specific package. Sometimes it is preferable to recompile the whole project, in that case please delete the folders build and devel and compile the whole project, as shown below:
 
-    cd ~/rapp_platform/rapp-platform-catkin-ws/
-    rm -rf ./build ./devel
-    catkin_make
-
+```shell
+$ cd ~/rapp_platform/rapp-platform-catkin-ws/
+$ rm -rf ./build ./devel
+$ catkin_make
+```
 
 ### Launch and manually test the service
 In order to test that our ROS service works:
 
-    cd ~/rapp_platform/rapp-platform-catkin-ws/
-    roslaunch rapp_example_service rapp_example_service.launch
+```shell
+$ cd ~/rapp_platform/rapp-platform-catkin-ws/
+$ roslaunch rapp_example_service rapp_example_service.launch
+```
 
 With our service launched, use a different terminal and type:
 
-    rosservice call /rapp/rapp_example_service/add_two_integers
+```shell
+$ rosservice call /rapp/rapp_example_service/add_two_integers
+```
 
 and immediately press tab twice in order to auto complete the service requirements. Please assign values on the parameters a and b and hit enter. Voila! You can see the result in the additionResult parameter.
 
