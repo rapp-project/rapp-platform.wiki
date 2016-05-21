@@ -29,10 +29,24 @@ from RappCloud import RappPlatformService
 svcClient = RappPlatformService(persistent=True, timeout=30000)
 ```
 
+By Default it connects to the localhost, assuming that the RAPP Platform has been setup on the local machine.
+The constructor of the `RappPlatformService` class allow to specify the RAPP Platform parameters to connect to.
+
+```python
+from RappCloud import RappPlatformService
+
+svcClient = RappPlatformService(address='RAPP_PLATFORM_IPv4_ADDRESS',
+    port='RAPP_PLATFORM_PORT_NUMBER',
+    protocol='http')
+```
+
 `RappPlatformService` object constructor allow to set:
 
-- persistent: Force peristent connections (Defaults to `True`)
-- timeout: Client timeout value. This is the timeout value waiting for a response from the RAPP Platform. (Defaults to infinity)
+- persistent (Boolean): Force peristent connections. **Defaults to True**
+- timeout (Integer): Client timeout value. This is the timeout value waiting for a response from the RAPP Platform. **Defaults to infinity**
+- address (String): The RAPP Platform IPv4 address to connect to. **Defaults to 'localhost'**
+- port (String): The RAPP Platform listening port. **Defaults to "9001"**
+- protocol (String): The configured application protocol for the RAPP Platform. Valid values are "**https**" and "**http**". **Defaults to "http"**
 
 The `persistent` and `timeout` properties of a `RappPlatformService` object are public members and can be set using the **dot** (.) notation:
 
