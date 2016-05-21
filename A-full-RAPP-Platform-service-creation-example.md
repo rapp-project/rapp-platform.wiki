@@ -18,14 +18,14 @@ In this section we will cover how to create a basic ROS RAPP Platform service. L
 ### Create a ROS Node
 The first thing to do is to create a new ROS Node which will be responsible for the service we want to implement. In order to create a new ROS node, navigate within the rapp-platform directory and create a new package:
 
-```shell
+```bash
 $ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/
 $ catkin_create_pkg rapp_example_service std_msgs rospy rapp_platform_ros_communications
 ```
 
 This command creates a new package named rapp_example_service and adds the its dependencies upon the std_msgs, rospy and rapp_platform_ros_communications packages. You can now navigate within the newly created package, and create a directory named cfg:
 
-```shell
+```bash
 $ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/
 $ mkdir cfg
 $ cd cfg
@@ -36,7 +36,7 @@ $ echo 'rapp_example_service_topic: /rapp/rapp_example_service/add_two_integers'
 
 We declared was the name of the service within the .yaml file. Now we will navigate back into the rapp_example_service package and create the launch dir.
 
-```shell
+```bash
 $ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service
 $ mkdir launch
 $ cd launch
@@ -56,7 +56,7 @@ This file declares the launcher of the service.
 
 Now, we will create the source code files according to the coding standards of the RAPP project.
 
-```shell
+```bash
 $ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/src
 $ touch rapp_example_service_main.py
 ```
@@ -79,7 +79,7 @@ We have declared the main function of the ROS node and launched the ROS node wit
 Now we will create the ```rapp_example_service.py``` below:
 
 
-```shell
+```bash
 $ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/src
 $ touch rapp_example_service.py
 ```
@@ -116,7 +116,7 @@ In this file, we initially declare python dependencies, one of them is the AddTw
 
 The last file we need to create is the ```add_two_integers.py```.
 
-```shell
+```bash
 $ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_example_service/src
 $ touch add_two_integers.py
 ```
@@ -150,7 +150,7 @@ The srv file defines what the service will accept as input and what it will retu
 
 package. Let us assume that the service we should to create takes as input two integer number, adds them together and returns the result. First we need to create the .srv file declaring the inputs and outputs of the service as shown:
 
-```shell
+```bash
 $ cd /rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_platform_ros_communications/srv
 $ mkdir ExampleServices
 $ cd ExampleServices
@@ -329,14 +329,14 @@ This line will declare the srv file we created and stage it to be compiled.
 
 Now we need to recompile the package. We will navigate to the root RAPP Platform catkin workspace directory and compile the code as shown below:
 
-```shell
+```bash
 $ cd ~/rapp_platform/rapp-platform-catkin-ws/
 $ catkin_make --pkg rapp_platform_ros_communications
 ```
 
 this will recompile only the specific package. Sometimes it is preferable to recompile the whole project, in that case please delete the folders build and devel and compile the whole project, as shown below:
 
-```shell
+```bash
 $ cd ~/rapp_platform/rapp-platform-catkin-ws/
 $ rm -rf ./build ./devel
 $ catkin_make
@@ -345,19 +345,157 @@ $ catkin_make
 ### Launch and manually test the service
 In order to test that our ROS service works:
 
-```shell
+```bash
 $ cd ~/rapp_platform/rapp-platform-catkin-ws/
 $ roslaunch rapp_example_service rapp_example_service.launch
 ```
 
 With our service launched, use a different terminal and type:
 
-```shell
+```bash
 $ rosservice call /rapp/rapp_example_service/add_two_integers
 ```
 
 and immediately press tab twice in order to auto complete the service requirements. Please assign values on the parameters a and b and hit enter. Voila! You can see the result in the additionResult parameter.
 
 ##  Section 2: Create the HOP web service
+
+Read on [How-to-create-a-HOP-service-for-a-ROS-service](https://github.com/rapp-project/rapp-platform/wiki/How-to-create-a-HOP-service-for-a-ROS-service%3F), if you have not done so already.
+
+Head to the ```rapp_web_services``` directory of the ```rapp-platform``` and create the source file for the Web Service implementation:
+
+```bash
+$ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_web_services/services
+$ mkdir example_web_service
+$ cd rapp_example_web_service
+$ touch svc.js
+```
+
+Open the **svc.js** file with your favorite editor and implement the **client-response** and **ros-msg** objects.
+The Web-Service response message inlcude the ```sum_result``` and ```error``` properties.
+The ROS Service request message has two integer properties, `a` and `b`
+
+```js
+var clientRes = function(sum_result, error) {
+    return { sum_result: 0, error: '' }
+}
+
+var rosReqMsg = function(a, b, fast) {
+    return { a: 0, b: 0 }
+}
+```
+
+The rapp_example_service ROS Service url path is ```/rapp/rapp_example_service/add_two_integers```
+
+```js
+var rosSrvUrlPath = "/rapp/rapp_example_service/add_two_integers"
+```
+
+Next you need to implement the WebService **onrequest** callback function. This is the function that will be called as long as a request for the rapp_example_web_service arrives.
+
+```js
+function svcImpl(req, resp, ros) {
+  // Get values of 'a' and 'b' from request body.
+  var numA = req.body.a;
+  var numB = req.body.b;
+
+  // Create the rosMsg
+  var rosMsg = new rosReqMsg(numA, numB);
+
+  /***
+   * ROS-Service response callback.
+   */
+  function callback(rosResponse){
+    // Get the sum result value from ROS Service response message.
+    var response = clientRes( rosResponse.additionResult );
+    // Return the sum result, of numbers 'a' and 'b', to the client.
+    resp.sendJson(response);
+  }
+
+  /***
+   * ROS-Service onerror callback.
+   */
+  function onerror(e){
+    // Respond a "Server Error". HTTP Error 501 - Internal Server Error
+    resp.sendServerError();
+  }
+
+  /***
+   * Call ROS-Service.
+   */
+  ros.callService(rosSrvUrlPath, rosMsg,
+    {success: callback, fail: onerror});
+}
+```
+
+Export the service onrequest callback function (svcImpl):
+
+```js
+module.exports = svcImpl;
+```
+
+Add the ```rapp_example_web_service``` entry in [services.json](https://github.com/rapp-project/rapp-platform/blob/master/rapp_web_services/config/services/services.json) file:
+
+```json
+"rapp_example_web_service": {
+  "launch": true,
+  "anonymous": false,
+  "name": "rapp_example_web_service",
+  "url_name": "rapp_example_web_service",
+  "namespace": "",
+  "ros_connection": true,
+  "timeout": 45000
+}
+```
+
+The Web Service will listen at ```http://localhost:9001/hop/rapp_example_web_service``` as defined by the `url_name` value.
+We have also set this Web Service to timeout after 45 seconds (`timeout`). This is critical when WebService-to-ROS communcation bridge breaks!
+
+For simplicity, we will configure this WebService to be launched under an already existed Web Worker thread (**main-1**).
+
+The [workers.json](https://github.com/rapp-project/rapp-platform/blob/master/rapp_web_services/config/services/workers.json) file contains Web Workers entries. Add the `rapp_example_web_service` service under the `main-1` worker:
+
+```json
+"main-1": {
+  "launch": true,
+  "path": "workers/main1.js",
+  "services": [
+    ...
+    "rapp_example_web_service"
+  ]
+}
+```
+
+The newly implemented `rapp_example_web_service` Web Service is ready to be launched. Launch the RAPP Platform Web Server:
+
+```bash
+$ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_web_services
+$ pm2 start server.yaml
+```
+
+If you dont want to launch the Web Server using pm2 process manager, just execute the `run.sh` script in the same directory:
+
+```bash
+./run.sh
+```
+
+You will notice the following output from the logs:
+
+```bash
+info: []  Registered worker service {http://localhost:9001/hop/rapp_example_web_service} under worker thread {main-1}
+info: []  
+{ worker: 'main-1',
+  path: '/hop/rapp_example_web_service',
+  url: 'http://localhost:9001/hop/rapp_example_web_service',
+  frame: [Function] }
+```
+
+All set! The RAPP Platform accepts requests for the `rapp_example_web_service` at `http://rapp-platform-local:9001/hop/rapp_example_web_service`
+
+You can test it using `curl` from commandline:
+
+```bash
+curl --data "a=100&b=20" http://localhost:9001/hop/rapp_example_web_service
+```
 
 ##  Section 3: Update the RAPP Platform API
