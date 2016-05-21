@@ -194,7 +194,7 @@ module.exports = svcImpl;
 The following example illustrates the implementation of a WebService that connects to the Face-Detection RAPP-Platform backend Service
 
 **ROS Service Message**:
-```shell
+```bash
 # Contains info about time and reference
 Header header
 # The image's filename to perform face detection
@@ -223,7 +223,7 @@ and the Face-Detection ROS Service url path is: `/rapp/rapp_face_detection/detec
 
 First, create the face_detection `svc.js` file:
 
-```shell
+```bash
 $ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_web_services/services
 $ mkdir face_detection && cd face_detection
 $ touch svc.js
@@ -231,7 +231,7 @@ $ touch svc.js
 
 Open the svc.js file with your favorite editor:
 
-```shell
+```bash
 $ vim svc.js
 ```
 
@@ -350,14 +350,14 @@ module.exports = svcImpl
 
 Next you will need to create the Web Worker to launch the Web Service:
 
-```shell
+```bash
 $ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_web_services/workers
 $ touch face_detection.js
 ```
 
 Open the **face_detection.js** file with your favorite editor:
 
-```shell
+```bash
 $ vim face_detection.js
 ```
 
@@ -387,7 +387,7 @@ We need to tell the *run-engine* to launch the, newly implemented, Web Worker.
 
 The `workers.json` file containes Web Workers entries. It is located under:
 
-```shell
+```bash
 ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_web_services/config/services
 ```
 
@@ -420,14 +420,14 @@ Finally append the following *web-service* entry in the services.json file (unde
 
 Now the RAPP Platform is ready to receive requests for the newly created face_detection service.
 
-```shell
+```bash
 $ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_web_services
 $ pm2 start server.yaml
 ```
 
 You will notice the following output from the logs:
 
-```shell
+```bash
 info: [Service Handler]  Registered worker service {http://rapp-platform-local:9001/hop/face_detection} under worker thread {face_detection}
 info: [Service Handler]  
 { worker: 'face_detection',
