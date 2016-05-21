@@ -1,5 +1,3 @@
-Documentation about the RAPP Caffe Wrapper: [Wiki Page](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Caffe-Wrapper)
-
 #Methodology
 The RAPP Caffe Wrapper node contains the services responsible for object identification via the Caffe deep learning framework and the assistive services for translating caffe classes to ontolgoy classes and registering the object images to the ontology.
 
