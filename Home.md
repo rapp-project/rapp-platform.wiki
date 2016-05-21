@@ -8,9 +8,9 @@ Welcome to the rapp-platform wiki! Here you can find the documentation of every 
  - [RAPP Architecture & component diagram](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture)
  - [RAPP Multithreading issues](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Multithreading-issues)
 
-###HOP services
+###RAPP Web services
  - [General Information](https://github.com/rapp-project/rapp-platform/wiki/HOP-Services---General-Information)
- - [RAPP HOP services](https://github.com/rapp-project/rapp-platform/wiki/RAPP-HOP-services)
+ - [RAPP HOP Web services description](https://github.com/rapp-project/rapp-platform/wiki/RAPP-HOP-Web-services)
 
 ###RAPP Nodes
  - [RAPP Application Authentication](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Application-Authentication)
