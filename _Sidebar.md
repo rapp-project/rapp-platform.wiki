@@ -14,6 +14,7 @@
  - [RAPP Application Authentication](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Application-Authentication)
  - [RAPP Audio Processing](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Audio-Processing)
  - [RAPP Cognitive Exercise](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Cognitive-Exercise)
+ - [RAPP Caffe Wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Caffe-Wrapper)
  - [RAPP Email](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Email)
  - [RAPP Face Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Face-Detection)
  - [RAPP Geolocator](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Geolocator)
