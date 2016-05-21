@@ -61,7 +61,7 @@ Next we need to implement the validation function, `validate()`.
       return ["Unexpected result : " + str(response.serialize()), self.elapsed_time]
 ```
 
-Notice that the validate() function has a parameter named response. This is the response object returned from the Platform Service call.
+Notice that the `validate()` function has a parameter named response. This is the response object returned from the Platform Service call.
 It is critical to return validation results as presented above!!
 
 ```python
@@ -71,7 +71,7 @@ return [True, self.elapsed_time]
 If the response was succesfully validated,
 
 ```python
-return ["Unexpected result : " + str(return_data), self.elapsed_time]
+return ["Unexpected result : " + str(response.serialize()), self.elapsed_time]
 ```
 
 if the validation failed.
@@ -98,7 +98,7 @@ def execute(self):
 ```
 
 
-You will notice that the above implementation of the execute() method calls the qr_detection Service!!
+You will notice that the above implementation of the `execute()` method calls the qr_detection Service!!
 
 ```python
 msg = QrDetection(imageFilepath='PATH')
