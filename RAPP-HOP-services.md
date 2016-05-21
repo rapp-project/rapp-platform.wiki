@@ -81,7 +81,7 @@ Otherwise, use *application/x-www-form-urlencoded*.
 All data, except files, have to be  be send under a field named **json**.
 In case of using *application/x-www-form-urlencoded* type this will look like:
 
-```
+```http
 POST /hop/ontology_subclasses_of HTTP/1.1
 Connection: keep-alive
 ...
@@ -92,7 +92,7 @@ json=%7B%22query%22%3A+%22Oven%22%7D
 
 and in case of multipart/form-data:
 
-```
+```http
 POST /hop/face_detection HTTP/1.1
 Connection: keep-alive
 ...
@@ -459,9 +459,10 @@ The following Platform services give access to the Platform integrated Ontology 
 ##### Service request arguments
 
 ```js
-{ query: '' }
+{ ontology_class: '', recursive: false }
 ```
-- **query** (String): The query to the ontology database.
+- **ontology_class** (String): The ontology class.
+- **recursive** (Boolean): Recursive search.
 
 
 ##### Service response
@@ -497,10 +498,11 @@ application/json response.
 ##### Service request arguments
 
 ```js
-{ query: '' }
+{ ontology_class: '', recursive: false }
 ```
 
-- **query** (String): The query to the ontology database.
+- **ontology_class** (String): The ontology class.
+- **recursive** (Boolean): Recursive search.
 
 
 ##### Service response
@@ -531,7 +533,7 @@ application/json response.
 
 - **parent_class** (String): The parent class name.
 - **child_class** (String) The child class name.
-- **recursive** (Boolean): Defines if a recursive procedure will be used (true/false).
+- **recursive** (Boolean): Recursive search.
 
 
 ##### Service response
@@ -730,7 +732,7 @@ application/json response.
 where emailEntry is an object of structure:
 
 ```js
-{ sender: '', receivers: [], body: '', date: '', body: '', attachments: [] }
+{ sender: '', receivers: [], body: '', date: '', attachments: [] }
 ```
 
 - **emails** (Array): An array of emailEntry objects.
