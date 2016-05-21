@@ -449,6 +449,21 @@ Add the ```rapp_example_web_service``` entry in [services.json](https://github.c
 ```
 
 The Web Service will listen at ```http://localhost:9001/hop/rapp_example_web_service``` as defined by the `url_name` value.
+
+You can set the url path for the Web Service to be `rapp_example_web_service/add_two_integers` by setting the url_name and namespace respectively:
+
+```json
+"rapp_example_web_service": {
+  "launch": true,
+  "anonymous": false,
+  "name": "rapp_example_web_service",
+  "url_name": "add_two_integers",
+  "namespace": "rapp_example_web_service",
+  "ros_connection": true,
+  "timeout": 45000
+}
+```
+
 We have also set this Web Service to timeout after 45 seconds (`timeout`). This is critical when WebService-to-ROS communcation bridge breaks!
 
 For simplicity, we will configure this WebService to be launched under an already existed Web Worker thread (**main-1**).
