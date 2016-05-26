@@ -51,7 +51,7 @@ The content of ```rapp_example_service.launch``` follows:
   <rosparam file="$(find rapp_example_service)/cfg/rapp_example_service_params.yaml" command="load" />
 </launch>
 ```
- 
+
 This file declares the launcher of the service.
 
 Now, we will create the source code files according to the coding standards of the RAPP project.
@@ -68,13 +68,13 @@ The content of ```rapp_example_service_main.py``` follows
 
 import rospy
 from rapp_example_service import ExampleService
-     
+
 if __name__ == "__main__":
     rospy.init_node('ExampleService')
     ExampleServicesNode = ExampleService()
     rospy.spin()
 ```
-  
+
 We have declared the main function of the ROS node and launched the ROS node with the rospy.spin() command.
 Now we will create the ```rapp_example_service.py``` below:
 
@@ -88,28 +88,28 @@ The content of ```rapp_example_service.py``` follows:
 
 ```python
 #!/usr/bin/env python
-        
+
 import rospy
 from add_two_integers import AddTwoIntegers
 from rapp_platform_ros_communications.srv import (
     tutorialExampleServiceSrv,
     tutorialExampleServiceSrvRequest,
     tutorialExampleServiceSrvResponse)
-    
+
 
 class ExampleService:
-    
-    def __init__(self): 
+
+    def __init__(self):
         self.serv_topic = rospy.get_param("rapp_example_service_topic")
         if(not self.serv_topic):
             rospy.logerror("rapp_example_service_topic")
         self.serv=rospy.Service(self.serv_topic, tutorialExampleServiceSrv, self.tutorialExampleServiceDataHandler)
-    
+
     def tutorialExampleServiceDataHandler(self,req):
         res = tutorialExampleServiceSrvResponse()
         it = AddTwoIntegers()
         res=it.addTwoIntegersFunction(req)
-        return res   
+        return res
 ```
 
 In this file, we initially declare python dependencies, one of them is the AddTwoIntegers class which we will define in a new file next. As you can see, we have imported an srv message files that needs to be created and declared in the rapp_platform_ros_communications package. We will cover this shortly. We also imported the name of the service from the .yaml file located in the cfg folder by the rospy.get_param() command. The return message of the service is handled by the DataHandler function we created, named tutorialExampleServiceDataHandler.
@@ -125,16 +125,16 @@ The content of ```add_two_integers.py``` follows:
 
 ```python
 #!/usr/bin/env python
-    
+
 import rospy
 
 from rapp_platform_ros_communications.srv import (
     tutorialExampleServiceSrv,
     tutorialExampleServiceSrvRequest,
     tutorialExampleServiceSrvResponse)
-    
+
 class AddTwoIntegers:
-    
+
     def addTwoIntegersFunction(self,req):
         res = tutorialExampleServiceSrvResponse()
         res.additionResult=req.a+req.b
@@ -158,12 +158,12 @@ $ touch tutorialExampleServiceSrv.srv
 ```
 
 The content of ```tutorialExampleServiceSrv.srv``` follows:
-    
-```
-Header header    
+
+```yaml
+Header header
 int32 a
 int32 b
----       
+---
 int32 additionResult
 ```
 
@@ -180,7 +180,7 @@ The whole file now should look like this:
 cmake_minimum_required(VERSION 2.8.3)
 project(rapp_platform_ros_communications)
 set(ROS_BUILD_TYPE Release)
-    
+
 find_package(catkin REQUIRED COMPONENTS
   message_generation
   message_runtime
@@ -188,11 +188,11 @@ find_package(catkin REQUIRED COMPONENTS
   geometry_msgs
   nav_msgs
 )
-    
+
 ################################################
 ## Declare ROS messages, services and actions ##
 ################################################
-    
+
 ## Generate messages in the 'msg' folder
 add_message_files(
   FILES
@@ -204,26 +204,26 @@ add_message_files(
   ArrayCognitiveExercisePerformanceRecordsMsg.msg
   CognitiveExercisesMsg.msg
   )
-    
+
 ## Generate services in the 'srv' folder
 add_service_files(
   FILES
-      
+
   /ExampleServices/tutorialExampleServiceSrv.srv
-        
+
   /CognitiveExercise/testSelectorSrv.srv
   /CognitiveExercise/recordUserCognitiveTestPerformanceSrv.srv
   /CognitiveExercise/cognitiveTestCreatorSrv.srv
   /CognitiveExercise/userScoresForAllCategoriesSrv.srv
   /CognitiveExercise/userScoreHistoryForAllCategoriesSrv.srv
   /CognitiveExercise/returnTestsOfTypeSubtypeDifficultySrv.srv
-      
+
   /HumanDetection/HumanDetectionRosSrv.srv
-      
+
   /CaffeWrapper/imageClassificationSrv.srv
   /CaffeWrapper/ontologyClassBridgeSrv.srv
   /CaffeWrapper/registerImageToOntologySrv.srv
-      
+
   /DbWrapper/checkIfUserExistsSrv.srv
   /DbWrapper/getUserOntologyAliasSrv.srv
   /DbWrapper/getUserLanguageSrv.srv
@@ -241,7 +241,7 @@ add_service_files(
   /DbWrapper/createNewCloudAgentServiceSrv.srv
   /DbWrapper/createNewCloudAgentSrv.srv
   /DbWrapper/getCloudAgentServiceTypeAndHostPortSrv.srv
-      
+
   /OntologyWrapper/createInstanceSrv.srv
   /OntologyWrapper/ontologySubSuperClassesOfSrv.srv
   /OntologyWrapper/ontologyIsSubSuperClassOfSrv.srv
@@ -257,45 +257,46 @@ add_service_files(
   /OntologyWrapper/clearUserPerformanceCognitveTestsSrv.srv
   /OntologyWrapper/registerImageObjectToOntologySrv.srv
   /OntologyWrapper/retractUserOntologyAliasSrv.srv
-      
+
   /FaceDetection/FaceDetectionRosSrv.srv
-      
+
   /NewsExplorer/NewsExplorerSrv.srv
   /Geolocator/GeolocatorSrv.srv
-      
+
   /WeatherReporter/WeatherReporterCurrentSrv.srv
   /WeatherReporter/WeatherReporterForecastSrv.srv
-      
+
   /QrDetection/QrDetectionRosSrv.srv
-      
+
   /Email/SendEmailSrv.srv
   /Email/ReceiveEmailSrv.srv
-      
+
   /SpeechDetectionGoogleWrapper/SpeechToTextSrv.srv
-      
+
   /SpeechDetectionSphinx4Wrapper/SpeechRecognitionSphinx4Srv.srv
   /SpeechDetectionSphinx4Wrapper/SpeechRecognitionSphinx4ConfigureSrv.srv
   /SpeechDetectionSphinx4Wrapper/SpeechRecognitionSphinx4TotalSrv.srv
-      
+
   /AudioProcessing/AudioProcessingDetectSilenceSrv.srv
   /AudioProcessing/AudioProcessingTransformAudioSrv.srv
-      
+
   /TextToSpeechEspeak/TextToSpeechSrv.srv
-      
+
   /HazardDetection/LightCheckRosSrv.srv
   /HazardDetection/DoorCheckRosSrv.srv
-      
+
   /PathPlanning/PathPlanningRosSrv.srv
   /Costmap2d/Costmap2dRosSrv.srv
   /PathPlanning/MapServer/MapServerGetMapRosSrv.srv
   /PathPlanning/MapServer/MapServerUploadMapRosSrv.srv
-      
+
   /ApplicationAuthentication/UserTokenAuthenticationSrv.srv
   /ApplicationAuthentication/UserLoginSrv.srv
   /ApplicationAuthentication/AddNewUserFromStoreSrv.srv
   /ApplicationAuthentication/AddNewUserFromPlatformSrv.srv
   )
-    
+
+
 ## Generate added messages and services with any dependencies listed here
 generate_messages(
   DEPENDENCIES
@@ -303,7 +304,7 @@ generate_messages(
   geometry_msgs
   nav_msgs
   )
-    
+
 ###################################
 ## catkin specific configuration ##
 ###################################
@@ -495,7 +496,7 @@ $ pm2 start server.yaml
 If you dont want to launch the Web Server using pm2 process manager, just execute the `run.sh` script in the same directory:
 
 ```bash
-./run.sh
+$ ./run.sh
 ```
 
 You will notice the following output from the logs:
@@ -514,13 +515,13 @@ All set! The RAPP Platform accepts requests for the `rapp_example_web_service` a
 You can test it using `curl` from commandline:
 
 ```bash
-curl --data "a=100&b=20" http://localhost:9001/hop/add_two_ints
+$ curl --data "a=100&b=20" http://localhost:9001/hop/add_two_ints
 ```
 
 Notice that the RAPP Platform will return `Authentication Failure` (HTTP 401 Unauthorized Error). This is because the RAPP Platform uses token-based application authentication mechanisms to authenticate incoming client requests. You will have to pass a valid token to the **request headers**. By default, the RAPP Platform database includes a user `rapp` and the token is **rapp_token**. Pass that token value to the `Accept-Token` field of the request header:
 
 ```bash
-curl -H "Accept-Token: rapp_token" --data "a=100&b=20" http://localhost:9001/hop/add_two_ints
+$ curl -H "Accept-Token: rapp_token" --data "a=100&b=20" http://localhost:9001/hop/add_two_ints
 ```
 
 The output should now be:
