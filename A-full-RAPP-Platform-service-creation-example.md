@@ -452,9 +452,9 @@ Add the ```rapp_example_web_service``` entry in [services.json](https://github.c
 }
 ```
 
-The Web Service will listen at ```http://localhost:9001/hop/rapp_example_web_service``` as defined by the `url_name` value.
+The Web Service will listen at ```http://localhost:9001/hop/add_two_ints``` as defined by the `url_name` value.
 
-You can set the url path for the Web Service to be `rapp_example_web_service/add_two_integers` by setting the url_name and namespace respectively:
+You can set the url path for the Web Service to be `rapp_example_web_service/add_two_ints` by setting the url_name and namespace respectively:
 
 ```json
 "rapp_example_web_service": {
