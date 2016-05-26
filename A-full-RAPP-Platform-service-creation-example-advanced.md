@@ -188,6 +188,7 @@ string username
 ---
 string userOntologyAlias
 int32 additionResult
+string error
 ```
 
 
