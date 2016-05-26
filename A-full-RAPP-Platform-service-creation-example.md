@@ -377,11 +377,15 @@ The ROS Service request message has two integer properties, `a` and `b`
 
 ```js
 var clientRes = function(sum_result, error) {
-    return { sum_result: 0, error: '' }
+  sum_result = sum_result || 0;
+  error = error || '';
+  return { sum_result: sum_result, error: error }
 }
 
 var rosReqMsg = function(a, b) {
-    return { a: 0, b: 0 }
+  a = a || 0;
+  b = b || 0;
+  return { a: a, b: b }
 }
 ```
 
