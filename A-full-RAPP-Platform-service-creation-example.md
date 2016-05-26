@@ -380,7 +380,7 @@ var clientRes = function(sum_result, error) {
     return { sum_result: 0, error: '' }
 }
 
-var rosReqMsg = function(a, b, fast) {
+var rosReqMsg = function(a, b) {
     return { a: 0, b: 0 }
 }
 ```
