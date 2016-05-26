@@ -400,7 +400,7 @@ class FaceDetection(CloudMsg):
 
 Below is the complete FaceDetection.py file
 
-  ```python
+```python
 from RappCloud.Objects import (
     File,
     Payload)
@@ -476,18 +476,18 @@ from Cloud import (
             super(FaceDetection, self).__init__(svcname='face_detection', **kwargs)
 ```
 
-Finally append the following line of code in the RappCloud/CloudMsgs/__init__.py file:
+Finally append the following line of code in the `RappCloud/CloudMsgs/__init__.py` file:
 
 ```python
 from FaceDetection import FaceDetection
 ```
 
-Import the `FaceDetecion` Cloud Message class in your own application implementation code and call it:
+Now everything is in place to call the newly created Face detection RAPP Platform Service, using the python implementation of the
+rapp-platform-api. An example is presented below:
 
 ```python
 from RappCloud.CloudMsgs import FaceDetection
 from RappCloud import RappPlatformService
-...
 
 svcClient = RappPlatformService(persistent=True, timeout=30000)
 msg = FaceDetection(imageFilepath="PATH", fast=True)
@@ -499,3 +499,6 @@ if response.error:
 else:
     print response.faces
 ```
+
+**Note**: Make sure to launch both the back-end and the, listening for requests, HOP Web Server, of the RAPP Platform, before executing the above example.
+[Here](https://github.com/rapp-project/rapp-platform/wiki/How-do-I-launch-the-RAPP-Platform%3F) you can find instructions on how to launch the RAPP Platform.
