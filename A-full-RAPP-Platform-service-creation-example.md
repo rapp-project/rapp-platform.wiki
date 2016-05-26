@@ -457,7 +457,7 @@ You can set the url path for the Web Service to be `rapp_example_web_service/add
   "launch": true,
   "anonymous": false,
   "name": "rapp_example_web_service",
-  "url_name": "add_two_integers",
+  "url_name": "add_two_ints",
   "namespace": "rapp_example_web_service",
   "ros_connection": true,
   "timeout": 45000
