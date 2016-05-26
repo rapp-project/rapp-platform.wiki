@@ -441,7 +441,7 @@ Add the ```rapp_example_web_service``` entry in [services.json](https://github.c
   "launch": true,
   "anonymous": false,
   "name": "rapp_example_web_service",
-  "url_name": "rapp_example_web_service",
+  "url_name": "add_two_ints",
   "namespace": "",
   "ros_connection": true,
   "timeout": 45000
@@ -497,20 +497,128 @@ If you dont want to launch the Web Server using pm2 process manager, just execut
 You will notice the following output from the logs:
 
 ```bash
-info: []  Registered worker service {http://localhost:9001/hop/rapp_example_web_service} under worker thread {main-1}
+info: []  Registered worker service {http://localhost:9001/hop/add_two_ints} under worker thread {main-1}
 info: []  
 { worker: 'main-1',
-  path: '/hop/rapp_example_web_service',
-  url: 'http://localhost:9001/hop/rapp_example_web_service',
+  path: '/hop/add_two_ints',
+  url: 'http://localhost:9001/hop/add_two_ints',
   frame: [Function] }
 ```
 
-All set! The RAPP Platform accepts requests for the `rapp_example_web_service` at `http://rapp-platform-local:9001/hop/rapp_example_web_service`
+All set! The RAPP Platform accepts requests for the `rapp_example_web_service` at `http://rapp-platform-local:9001/hop/add_two_ints`
 
 You can test it using `curl` from commandline:
 
 ```bash
-curl --data "a=100&b=20" http://localhost:9001/hop/rapp_example_web_service
+curl --data "a=100&b=20" http://localhost:9001/hop/add_two_ints
 ```
 
 ##  Section 3: Update the RAPP Platform API
+
+First, read on [How to write the API for a HOP service](https://github.com/rapp-project/rapp-platform/wiki/How-to-write-the-API-for-a-HOP-service%3F), if you have not done so already.
+
+Head to the [RappCloud/CloudMsgs](https://github.com/rapp-project/rapp-api/tree/master/python/RappCloud/CloudMsgs) directory of the RappCloud module and create a file named **AddTwoInts.py**
+
+```bash
+$ cd ~/rapp_platform/rapp_platform_catkin_ws/src/rapp-api/python/RappCloud/CloudMsgs
+$ touch AddTwoInts.py
+```
+
+The contents of the **AddTwoInts.py** source file should be:
+
+```python
+from RappCloud.Objects import (
+    File,
+    Payload)
+
+from Cloud import (
+    CloudMsg,
+    CloudRequest,
+    CloudResponse)
+
+
+  class AddTwoInts(CloudMsg):
+      """ Add Two Integers Exqample CloudMsg object"""
+
+      class Request(CloudRequest):
+          """ Add Two Integers Cloud Request object. AddTwoInts.Request """
+          def __init__(self, **kwargs):
+              """!
+              Constructor
+              @param **kwargs - Keyword arguments. Apply values to the request attributes.
+                - @ref a
+                - @ref b
+              """
+
+              ## Number #1
+              self.a = 0
+              ## Number #2
+              self.b = 0
+              # Apply passed keyword arguments to the Request object.
+              super(AddTwoInts.Request, self).__init__(**kwargs)
+
+
+        def make_payload(self):
+            """ Create and return the Payload of the Request. """
+            return Payload(a=self.a, b=self.b)
+
+        def make_files(self):
+            """ Create and return Array of File objects of the Request. """
+            return []
+
+        class Response(CloudResponse):
+            """ Add Two Integers Cloud Response object. AddTwoInts.Response """
+            def __init__(self, **kwargs):
+                """!
+                Constructor
+
+                @param **kwargs - Keyword arguments. Apply values to the request attributes.
+                - @ref error
+                - @ref sum_result
+                """
+                ## Error message
+                self.error = ''
+                ## The sum result of numbers a and b
+                self.sum_result = 0
+                ## Apply passed keyword arguments to the Request object.
+                super(AddTwoInts.Response, self).__init__(**kwargs)
+
+
+        def __init__(self, **kwargs):
+            """!
+            Constructor
+
+            @param **kwargs - Keyword arguments. Apply values to the request attributes.
+                - @ref Request.a
+                - @ref Request.b
+            """
+
+            # Create and hold the Request object for this CloudMsg
+            self.req = AddTwoInts.Request()
+            # Create and hold the Response object for this CloudMsg
+            self.resp = AddTwoInts.Response()
+            super(AddTwoInts, self).__init__(svcname='add_two_ints', **kwargs)
+
+```
+
+Finally append the following line of code in the `RappCloud/CloudMsgs/__init__.py` file:
+
+```python
+from AddTwoInts import AddTwoInts
+```
+
+Now everything is in place to call the newly created RAPP Platform Service, using the python implementation of the
+rapp-platform-api. An example is presented below:
+
+```python
+from RappCloud.CloudMsgs import AddTwoInts
+from RappCloud import RappPlatformService
+
+svcClient = RappPlatformService(persistent=True, timeout=1000)
+msg = AddTwoInts(a=5, b=4)
+
+response svcClient.call(msg)
+
+print response.sum_result
+>> 9
+```
