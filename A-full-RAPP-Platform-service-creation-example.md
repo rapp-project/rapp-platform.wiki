@@ -517,6 +517,18 @@ You can test it using `curl` from commandline:
 curl --data "a=100&b=20" http://localhost:9001/hop/add_two_ints
 ```
 
+Notice that the RAPP Platform will return `Authentication Failure` (HTTP 401 Unauthorized Error). This is because the RAPP Platform uses token-based application authentication mechanisms to authenticate incoming client requests. You will have to pass a valid token to the **request headers**. By default, the RAPP Platform database includes a user `rapp` and the token is **rapp_token**. Pass that token value to the `Accept-Token` field of the request header:
+
+```bash
+curl -H "Accept-Token: rapp_token" --data "a=100&b=20" http://localhost:9001/hop/add_two_ints
+```
+
+The output should now be:
+
+```bash
+{sum_result: 120, error: ''}
+```
+
 ##  Section 3: Update the RAPP Platform API
 
 First, read on [How to write the API for a HOP service](https://github.com/rapp-project/rapp-platform/wiki/How-to-write-the-API-for-a-HOP-service%3F), if you have not done so already.
