@@ -80,6 +80,12 @@ console.log(req.files)
 
 **Note**: Note that even if it is a **single-file**, the `single_file` property of `req.files` (`req.files.single_file`) is an Array.
 
+- `username`: This is the **username** of the client that requested access to the RAPP Platform resources (Services). It is automatically applied to the `req` object, after appliance of the [RAPP Authentication](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Application-Authentication) on request arrival. Note that before execution of the onrequest callback function, we apply authentication to the request. If the authentication is not successful, an **HTTP 401 Unauthorized** error is returned to the client.
+
+```js
+console.log(req.username)
+>>  "RAPP_USER"
+```
 
 The `resp` object has the following properties (methods):
 
