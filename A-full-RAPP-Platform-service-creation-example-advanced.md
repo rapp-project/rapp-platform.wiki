@@ -504,4 +504,279 @@ The result should be that 1 test executed successfully.
 
 ##  Section 2: Create the HOP web service
 
+Read on [How-to-create-a-HOP-service-for-a-ROS-service](https://github.com/rapp-project/rapp-platform/wiki/How-to-create-a-HOP-service-for-a-ROS-service%3F), if you have not done so already.
+
+Also, this web service implementation requires to have previously read on the [simple-example](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example#section-2-create-the-hop-web-service). The steps are the same, with a difference in the Web Service onrequest callback implementation.
+
+Follow the steps described [here](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example#section-2-create-the-hop-web-service) to create the respective directories and source files.
+
+The Web-Service response message includes the ```sum_result``` and ```error``` properties.
+The ROS Service request message has two integer properties, `a` and `b` and the `username` value.
+
+```js
+var clientRes = function(sum_result, user_ontology_alias, error) {
+  sum_result = sum_result || 0;
+  error = error || '';
+  user_ontology_alias = user_ontology_alias || ''
+  return { sum_result: sum_result, user_ontology_alias: user_ontology_alias, error: error }
+}
+
+var rosReqMsg = function(a, b, username) {
+  a = a || 0;
+  b = b || 0;
+  username = username || '';
+  return { a: a, b: b, username: username }
+}
+```
+
+The rapp_example_service ROS Service url path is ```/rapp/rapp_example_service/add_two_integers```
+
+```js
+var rosSrvUrlPath = "/rapp/rapp_example_service/add_two_integers"
+```
+
+Next you need to implement the WebService **onrequest** callback function. This is the function that will be called as long as a request for the rapp_example_web_service arrives.
+
+A question comes. How will we obtain the `username` value to be passed to the ROS Service? The easy way is for the clients to pass the `username` value on the request body, but this means that the RAPP Application Authentication mechanisms break. As explained [here](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Application-Authentication) and [here](https://github.com/rapp-project/rapp-platform/wiki/How-to-create-a-HOP-service-for-a-ROS-service%3F#rapp-web-services-framework), the **username** of the client can be found in `username` property of the `req` object, `req.username`, after authentication of the incoming client request.
+
+Below is the implementation of the respective Web Service onrequest callback.
+
+```js
+function svcImpl(req, resp, ros) {
+  // Get values of 'a' and 'b' from request body.
+  var numA = req.body.a;
+  var numB = req.body.b;
+  var username = req.username;
+
+  // Create the rosMsg
+  var rosMsg = new rosReqMsg(numA, numB, username);
+
+  /***
+   * ROS-Service response callback.
+   */
+  function callback(rosResponse){
+    // Get the sum result value from ROS Service response message.
+    var response = clientRes( rosResponse.additionResult, rosResponse.userOntologyAlias );
+    // Return the sum result, of numbers 'a' and 'b', and the `user_ontology_alias` to the client.
+    resp.sendJson(response);
+  }
+
+  /***
+   * ROS-Service onerror callback.
+   */
+  function onerror(e){
+    // Respond a "Server Error". HTTP Error 501 - Internal Server Error
+    resp.sendServerError();
+  }
+
+  /***
+   * Call ROS-Service.
+   */
+  ros.callService(rosSrvUrlPath, rosMsg,
+    {success: callback, fail: onerror});
+}
+```
+
+Export the service onrequest callback function (svcImpl):
+
+```js
+module.exports = svcImpl;
+```
+
+Add the ```rapp_example_web_service``` entry in [services.json](https://github.com/rapp-project/rapp-platform/blob/master/rapp_web_services/config/services/services.json) file:
+
+```json
+"rapp_example_web_service": {
+  "launch": true,
+  "anonymous": false,
+  "name": "rapp_example_web_service",
+  "url_name": "add_two_ints",
+  "namespace": "",
+  "ros_connection": true,
+  "timeout": 45000
+}
+```
+
+The Web Service will listen at ```http://localhost:9001/hop/rapp_example_web_service``` as defined by the `url_name` value.
+
+You can set the url path for the Web Service to be `rapp_example_web_service/add_two_integers` by setting the url_name and namespace respectively:
+
+```json
+"rapp_example_web_service": {
+  "launch": true,
+  "anonymous": false,
+  "name": "rapp_example_web_service",
+  "url_name": "add_two_ints",
+  "namespace": "rapp_example_web_service",
+  "ros_connection": true,
+  "timeout": 45000
+}
+```
+
+We have also set this Web Service to timeout after 45 seconds (`timeout`). This is critical when WebService-to-ROS communcation bridge breaks!
+
+For simplicity, we will configure this WebService to be launched under an already existed Web Worker thread (**main-1**).
+
+The [workers.json](https://github.com/rapp-project/rapp-platform/blob/master/rapp_web_services/config/services/workers.json) file contains Web Workers entries. Add the `rapp_example_web_service` service under the `main-1` worker:
+
+```json
+"main-1": {
+  "launch": true,
+  "path": "workers/main1.js",
+  "services": [
+    ...
+    "rapp_example_web_service"
+  ]
+}
+```
+
+The newly implemented `rapp_example_web_service` Web Service is ready to be launched. Launch the RAPP Platform Web Server:
+
+```bash
+$ cd ~/rapp_platform/rapp-platform-catkin-ws/src/rapp-platform/rapp_web_services
+$ pm2 start server.yaml
+```
+
+If you dont want to launch the Web Server using pm2 process manager, just execute the `run.sh` script in the same directory:
+
+```bash
+./run.sh
+```
+
+You will notice the following output from the logs:
+
+```bash
+info: []  Registered worker service {http://localhost:9001/hop/add_two_ints} under worker thread {main-1}
+info: []  
+{ worker: 'main-1',
+  path: '/hop/add_two_ints',
+  url: 'http://localhost:9001/hop/add_two_ints',
+  frame: [Function] }
+```
+
+All set! The RAPP Platform accepts requests for the `rapp_example_web_service` at `http://rapp-platform-local:9001/hop/add_two_ints`
+
+You can test it using `curl` from commandline:
+
+```bash
+curl --data "a=100&b=20" http://localhost:9001/hop/add_two_ints
+```
+
+Notice that the RAPP Platform will return `Authentication Failure` (HTTP 401 Unauthorized Error). This is because the RAPP Platform uses token-based application authentication mechanisms to authenticate incoming client requests. You will have to pass a valid token to the **request headers**. By default, the RAPP Platform database includes a user `rapp` and the token is **rapp_token**. Pass that token value to the `Accept-Token` field of the request header:
+
+```bash
+curl -H "Accept-Token: rapp_token" --data "a=100&b=20" http://localhost:9001/hop/add_two_ints
+```
+
+The output should now be similar to:
+
+```bash
+{sum_result: 120, user_ontology_alias: "THE_USER_ONTOLOGY_ALIAS", error: ""}
+```
+
 ##  Section 3: Update the RAPP Platform API
+
+First, read on [How to write the API for a HOP service](https://github.com/rapp-project/rapp-platform/wiki/How-to-write-the-API-for-a-HOP-service%3F), if you have not done so already.
+
+The AddTwoInts Cloud Message class is identical to the **simple-example** presented [here](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example#section-3-update-the-rapp-platform-api), with the addition of `user_ontology_alias` property to the `AddTwoInts.Response` class:
+
+```python
+from RappCloud.Objects import (
+    File,
+    Payload)
+
+from Cloud import (
+    CloudMsg,
+    CloudRequest,
+    CloudResponse)
+
+
+  class AddTwoInts(CloudMsg):
+      """ Add Two Integers Exqample CloudMsg object"""
+
+      class Request(CloudRequest):
+          """ Add Two Integers Cloud Request object. AddTwoInts.Request """
+          def __init__(self, **kwargs):
+              """!
+              Constructor
+              @param **kwargs - Keyword arguments. Apply values to the request attributes.
+                - @ref a
+                - @ref b
+              """
+
+              ## Number #1
+              self.a = 0
+              ## Number #2
+              self.b = 0
+              # Apply passed keyword arguments to the Request object.
+              super(AddTwoInts.Request, self).__init__(**kwargs)
+
+
+        def make_payload(self):
+            """ Create and return the Payload of the Request. """
+            return Payload(a=self.a, b=self.b)
+
+        def make_files(self):
+            """ Create and return Array of File objects of the Request. """
+            return []
+
+        class Response(CloudResponse):
+            """ Add Two Integers Cloud Response object. AddTwoInts.Response """
+            def __init__(self, **kwargs):
+                """!
+                Constructor
+
+                @param **kwargs - Keyword arguments. Apply values to the request attributes.
+                - @ref error
+                - @ref sum_result
+                """
+                ## Error message
+                self.error = ''
+                ## The sum result of numbers a and b
+                self.sum_result = 0
+                ## User's ontology alias
+                self.user_ontology_alias
+                ## Apply passed keyword arguments to the Request object.
+                super(AddTwoInts.Response, self).__init__(**kwargs)
+
+
+        def __init__(self, **kwargs):
+            """!
+            Constructor
+
+            @param **kwargs - Keyword arguments. Apply values to the request attributes.
+                - @ref Request.a
+                - @ref Request.b
+            """
+
+            # Create and hold the Request object for this CloudMsg
+            self.req = AddTwoInts.Request()
+            # Create and hold the Response object for this CloudMsg
+            self.resp = AddTwoInts.Response()
+            super(AddTwoInts, self).__init__(svcname='add_two_ints', **kwargs)
+
+```
+
+Similar to the simple-example, append the following line of code in the `RappCloud/CloudMsgs/__init__.py` file:
+
+```python
+from AddTwoInts import AddTwoInts
+```
+
+Now everything is in place to call the newly created RAPP Platform Service, using the python implementation of the
+rapp-platform-api. An example is presented below:
+
+```python
+from RappCloud.CloudMsgs import AddTwoInts
+from RappCloud import RappPlatformService
+
+svcClient = RappPlatformService(persistent=True, timeout=1000)
+msg = AddTwoInts(a=5, b=4)
+
+response svcClient.call(msg)
+
+print response.sum_result
+>> 9
+print response.user_ontology_alias
+>> "THE_USER_ONTOLOGY_ALIAS"
+```
