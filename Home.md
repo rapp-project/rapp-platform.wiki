@@ -25,6 +25,7 @@ Welcome to the rapp-platform wiki! Here you can find the documentation of every 
  - [RAPP Knowrob wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Knowrob-wrapper)
  - [RAPP MySQL wrapper](https://github.com/rapp-project/rapp-platform/wiki/RAPP-MySQL-wrapper)
  - [RAPP News Explorer](https://github.com/rapp-project/rapp-platform/wiki/RAPP-News-Explorer)
+ - [RAPP Object Recognition](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Object-Recognition)
  - [RAPP Path planner](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Path-planner)
  - [RAPP Platform (metapackage)](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Platform-(metapackage))
  - [RAPP Platform Launchers](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Platform-Launchers)
