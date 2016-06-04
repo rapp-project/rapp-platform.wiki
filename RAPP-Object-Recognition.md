@@ -18,6 +18,8 @@ Load one or more models to operational memory.  This operation should be done at
 
 When set of models is loaded to operational memory, user can provide query image to detect objects on. If any object of known type is recognized, its center point in query image, model name and recognition score (certainty) is returned. User can setup search results to contain only limited number of strongest object hypotheses. If more objects are found, weakest are dropped. 
 
+[[images/object_recognition/ex_match_0.jpg]]
+
 # ROS Services
 
 ## Learn object
