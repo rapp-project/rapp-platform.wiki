@@ -1,7 +1,14 @@
 <img src="https://farm6.staticflickr.com/5199/7369580478_aef5890b05_o_d.png" alt="Rapp_path_planner incon" align="right"  width="350" />
-
-**Components**
+**List of contents**
 ----------
+1. [Components](https://github.com/rapp-project/rapp-platform/wiki/#components)
+2. [Package launch] (https://github.com/rapp-project/rapp-platform/wiki/#package-launch)
+3. [Prepare new map manually] (https://github.com/rapp-project/rapp-platform/wiki/#prepare-new-map-manually)
+4. [ROS services](https://github.com/rapp-project/rapp-platform/wiki/#ros-services)
+5. [WEB services](https://github.com/rapp-project/rapp-platform/wiki/#web-services)
+
+
+##Components
 
 #### 1. *rapp_path_planning*
 
@@ -26,11 +33,51 @@ rospy.set_param(nodename+/setMap, map_path)
 ```
 A ROS service exists to store new maps in each user's workspace, called ```upload_map```. Then each application can invoke the ```planPath2D``` service, providing the map's name (among others) as input argument.
 
-**ROS Services**
-------------
+##Package launch
 
-#### *Path planning*
+#### *Standard launch*
 
+Launches the **path planning** node and can be launched using
+```bash
+roslaunch rapp_path_planning path_planning.launch
+```
+
+## Prepare new map manually
+New map files have to be compatible with the [map_server](http://wiki.ros.org/map_server) package. Detailed description of files and their parameters can be found [here](http://wiki.ros.org/map_server/#Map_format).
+Exemplary map files can be found [here](https://github.com/rapp-project/rapp-platform/tree/devel/rapp_path_planning/rapp_map_server/maps).
+
+1. Prepare PNG file:<br />
+    a) Dimension desired area,<br />
+    b) Scale measurements by a desired factor. Chosen factor represents the map resolution! <br />
+    c) Draw obstacles and walls with black color carefully. Size of obstacles and walls is very important and every pixel makes difference!<br />
+    d) Rest of the map should be left white.<br />
+    e) Export your image to the .png file. Name of the file is important, so choose wisely!<br />
+2. Write configuration file:<br />
+    a) Create empty file: `<map_name>.yaml`<br />
+    b) Open the file and set following configuration parameters:<br />
+
+``` 
+# Name of .png file.
+image: <png_file_name> # example -> image: test_map.png
+
+# The map's resolution [meters / pixel]
+resolution: <resolution> # example -> resolution: 0.1
+
+# The map's origin. 2D pose of the map origin. [x, y, yaw] 
+origin: <map_origin> # example -> origin: [0.0, 0.0, 0.0]
+
+# Whether the occupied / unoccupied pixels must be negated
+negate: <negate> # example -> negate: 0
+
+# Pixels with occupancy probability greater than this threshold are considered completely occupied.
+occupied_thresh: <value> # example -> occupied_thresh: 0.65
+
+# Pixels with occupancy probability less than this threshold are considered completely free.
+free_thresh: <value> # example -> free_thresh: 0.196
+```
+##ROS Services
+
+#### 2D path planning
 
 Service URL: ```/rapp/rapp_path_planning/planPath2D```
 
@@ -64,6 +111,8 @@ string error_message
 geometry_msgs/PoseStamped[] path
 ``` 
 
+### map file upload
+
 Service URL: ```/rapp/rapp_path_planning/upload_map```
 
 Service type:
@@ -91,26 +140,15 @@ byte status
 ``` 
 More information on the Occupancy Grid Map representation can be found [here](http://docs.ros.org/jade/api/nav_msgs/html/msg/OccupancyGrid.html)
 
-**Launchers**
--------------
 
-#### *Standard launcher*
+##Web services
 
+### Path planning 2D
 
-Launches the **path planning** node and can be launched using
-```bash
-roslaunch rapp_path_planning path_planning.launch
-```
-
-
-#Web services
-
-## Path planning 2D
-
-### URL
+#### URL
 ```localhost:9001/hop/path_planning_path_2d ```
 
-### Input / Output
+#### Input / Output
 
 ```
 Input = {
@@ -129,12 +167,12 @@ Output = {
 }
 ```
 
-## Upload map
+### Upload map
 
-### URL
+#### URL
 ```localhost:9001/hop/path_planning_upload_map ```
 
-### Input / Output
+#### Input / Output
 
 ```
 Input = {
@@ -152,6 +190,6 @@ Output = {
 The full documentation exists [here](https://github.com/rapp-project/rapp-platform/tree/master/rapp_web_services/services#path-planning-plan-path-2d) and [here](https://github.com/rapp-project/rapp-platform/tree/master/rapp_web_services/services#path-planning-upload-map).
 
 
-#### Author
+##### Author
 
 [Wojciech Dudek](https://github.com/dudekw)
