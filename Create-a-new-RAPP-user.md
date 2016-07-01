@@ -19,6 +19,7 @@ $ ./create_rapp_user.sh
 Minimal required fields for mysql user creation:
 * username
 * password
+* language (can be ommited)
 ```
 
 This will create the new user, log him in and return the session token. This should be saved in the proper robot folder as specified by the [RAPP-API documentation](https://github.com/rapp-project/rapp-api/tree/python/python#authenticationtokens)
