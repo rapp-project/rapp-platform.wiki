@@ -1,6 +1,6 @@
-The overall design of the RAPP Architecture is depicted in the following figure.
+The overall design of the RAPP Architecture is depicted in the following figure (click for larger resolution).
 
-[[images/rapp_platform_architecture.png]]
+[<img src="https://raw.githubusercontent.com/wiki/rapp-project/rapp-platform/images/rapp_platform_architecture.png">](https://raw.githubusercontent.com/wiki/rapp-project/rapp-platform/images/rapp_platform_architecture.png)
 
 As evident, the RAPP ecosystem consists of two major components: the RAPP Platform (upper half) and the respective Robot Platform (bottom half). These systems are not only functionally, but also physically separated, as the RAPP Platform resides in the cloud and the Robot Platform obviously represents each robot supported by the RAPP system, constituting our architecture two layered. 
 
