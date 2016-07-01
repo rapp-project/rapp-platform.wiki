@@ -28,7 +28,6 @@
  - [RAPP Platform Launchers](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Platform-Launchers)
  - [RAPP Platform ROS Communications](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Platform-ROS-Communications)
  - [RAPP QR Detection](https://github.com/rapp-project/rapp-platform/wiki/RAPP-QR-Detection)
- - [RAPP Scripts](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Scripts)
  - [RAPP Speech Detection (Google API)](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Speech-Detection-using-Google-API)
  - [RAPP Speech Detection (Sphinx4)](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Speech-Detection-using-Sphinx4)
  - [RAPP Testing Tools](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Testing-Tools)
@@ -58,3 +57,11 @@
 - [Create and authenticate a new RAPP User](https://github.com/rapp-project/rapp-platform/wiki/Create-a-new-RAPP-user)
 - [A full RAPP Platform service creation example](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example)
 
+####Full tutorials
+
+- [A full RAPP Platform service creation example: Simple addition (easy)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example)
+- [A full RAPP Platform service creation example: Simple addition & RAPP Platform service invocation & testing (advanced)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example-advanced)
+- [Remote application for NAO in Python: Move by speech (easy)](https://github.com/rapp-project/rapp-platform/wiki/Create-a-remote-robotic-application-for-NAO-in-Python-(novice))
+- [In-robot application for NAO in Python: Move by speech (easy)](https://github.com/rapp-project/rapp-platform/wiki/Create-an-in-robot-application-for-NAO-in-Python-(novice))
+- [Remote application for NAO in Python: Detect and track QR tags (normal)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Detect-and-track-QR-tags-(normal))
+- [Remote application for NAO in Python: Use ROS & TLD tracker to approach arbitrary objects (hard)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Use-ROS-&-TLD-tracker-to-approach-arbitrary-objects-(hard))
