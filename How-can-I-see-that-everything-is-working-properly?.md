@@ -23,7 +23,7 @@ rosrun rapp_testing_tools rapp_run_test.py
 
 Again all tests should be passing.
 
-### Check the RAPP Platform health webpage.
+### Check the RAPP Platform health webpage. NOT YET SUPPORTED
 
 Invoke this service from your favourite web browser:
 
