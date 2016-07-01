@@ -6,4 +6,4 @@ The IP address of this instance is ```155.207.19.229``` and you can invoke any H
 
 > 155.207.19.229:9001/hop/HOP_SRV_NAME
 
-You can find the HOP service names [here](https://github.com/rapp-project/rapp-platform/wiki/RAPP-HOP-services).
+You can find the HOP service names [here](https://github.com/rapp-project/rapp-platform/wiki/RAPP-HOP-Web-services).
