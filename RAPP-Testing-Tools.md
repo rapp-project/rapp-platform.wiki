@@ -3,24 +3,20 @@ Testing tools used for RAPP Platform integration tests.
 The RAPP Testing Tools have been developed in consideration of providing to **RAPP developers**, a system integration suite.
 While developing independent RIC modules, Web Services, Platform Agents, Robot Agents, the rapp_testing_tools package provides a way to test the functionality, system-wide.
 
-All tests use the RappCloud python module,[python-rapp-api](https://github.com/rapp-project/rapp-api/tree/master/python) to communicate with RAPP Platform AI modules.
+All tests use the Python implementation of the RAPP Platform API,[rapp-platform-api/python](https://github.com/rapp-project/rapp-api/tree/master/python), to request for .
 
 A test, written under the RAPP testing tools framework, is composed of, at-least, the following ingredients:
 
-- The source code that describes the test (Python).
+- The source code of the test class.
 - (**Optional**) Data files used as a part of the test, if any are used. Data files can be, for example, image data files that will be transmitted to the RAPP Platform  in order to perform image processing algorithms on those.
 
-The implementation of a test defines two stages;
+The implementation of a test is splitted into the following:
 
-- The test execution. 
+- The RAPP Platform Service call(s).
 - The validation of the response.
 
-> The developer, of the integration tests, is responsible to declare this set of valid results.
+Test classes inherit from Python unit testing framework, [unittest](https://docs.python.org/2.7/library/unittest.html)
 
-
-[[images/rapp-testing-tools-dia.png]]
-
-Using the RAPP testing framework, several tests have been developed.
 At least one test, for each module located under the RAPP Improvement Center, has been developed.
 Integration test are used to check on the integration functionality, of the independent components which constitute the RAPP system. Those are developed in a way to also test the functionality of the interface layers between a client-side process and the RAPP Services.
 
@@ -29,61 +25,43 @@ Integration test are used to check on the integration functionality, of the inde
 
 
 The rapp_run_test.py script is used in order to execute developed tests.
+This script accepts the following arguments passed by the cli:
 
-##### Execution time arguments:
-- [ **-i** ] : Give as input, the test name, to execute.
+- [ **-i** ] : Test filepath, to execute. If empty, all tests under the **default_tests** directory will be executed.
 
-```shell
-$ ./rapp_run_test_.py -i face_detection_test_1.py
+```bash
+$ ./rapp_run_test_.py -i default_tests/face_detection_tests.py
 ```
 
-- [ **-n** ] : Give number of execution of test(s).
+- [ **-n** ] :  Number of times of test(s) execution.
 
-```shell
-$ ./rapp_run_test.py -i face_detection_test_1.py -n 10
+```bash
+$ ./rapp_run_test.py -i default_tests/face_detection_tests.py -n 10
 ```
 
-- [ **-t** ] : Run the test in threaded mode which means that multible invocations can be done, simultaneous. Each test execution is handled by a standalone thread.
+- [ **-t** ] : Run the test in threaded mode. Multible invocations can be done, simultaneous. Each test execution is handled by a single thread.
 
-```shell
-$ ./rapp_run_test.py -i face_detection_test_1.py -n 10 -t
+```bash
+$ ./rapp_run_test.py -i default_tests/face_detection_tests.py -n 10 -t
 ```
-
-
--  [ **-c** ] :  Test classes can be used to execute a spesific family of tests. Using test classes all tests, under this class, will be executed. In most cases a test class is named after the relevant RAPP Platform ROS-Package; [ **face-detection, qr-detection, speech-detection, speech-detection-sphinx4, speech-detection-google, ontology, cognitive, tts** ]
-
-```shell
-$ ./rapp_run_test.py -i -c face-detection
-```
- 
 
 **Note:**
-If no test_name is provided as argument, all tests located under tests paths
-are executed!!
-
-There are two ways of executing developed tests:
-- Execute directly.
-- Execute under the ROS framework.
+If no test_name is provided as argument, all tests are executed!!
 
 
-### Using the python executable, directly
 
-The below example executes the qr_detection_test_1, five times in sequential
-mode.
+## Developing integration tests
 
-```shell
-$ ./rapp_run_test.py -i qr_detection_test_1.py -n 5
+A template_test.py is located under the [default_tests](https://github.com/rapp-project/rapp-platform/tree/master/rapp_testing_tools/scripts/default_tests) directory of the rapp_testing_tools package.
+
+```bash
+$ <path_to_rapp_testing_tools_package>/scripts/default_tests/
 ```
 
-### Using ROS framework
-
-The below example executes all tests, once.
-
-```shell
-$ rosrun rapp_testing_tools rapp_run_test.py
-```
+Also, several tests have already been developed, located under the default_tests
+directory. Those can be used as a reference/examples for developing new tests.
 
 
-## Developing RAPP integration tests using the RAPP-Testing-Tools
+A Section in the [Wiki](https://github.com/rapp-project/rapp-platform/wiki/How-to-implement-an-integration-test%3F) exists that guides through developing integration tests for the RAPP Platform.
 
-For **more-in-depth** information (how to write and execute your own integration tests, using the rapp_testin_tools framework), please have a look at the technical documentation of the **rapp_testing_tools** package, [here](https://github.com/rapp-project/rapp-platform/tree/master/rapp_testing_tools).
+
