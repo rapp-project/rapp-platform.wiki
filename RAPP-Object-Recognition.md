@@ -23,7 +23,7 @@ When set of models is loaded to operational memory, user can provide query image
 # ROS Services
 
 ## Learn object
-Service URL: ```/rapp/rapp_object_recognition/learn_object```
+Service URL: ```/rapp/rapp_object_detection/learn_object```
 
 Service type:
 ```bash
@@ -39,7 +39,7 @@ int32 result
 ``` 
 
 ## Clear models
-Service URL: ```/rapp/rapp_object_recognition/clear_models```
+Service URL: ```/rapp/rapp_object_detection/clear_models```
 
 Service type:
 ```bash
@@ -51,7 +51,7 @@ int32 result
 ``` 
 
 ## Load models
-Service URL: ```/rapp/rapp_object_recognition/load_models```
+Service URL: ```/rapp/rapp_object_detection/load_models```
 
 Service type:
 ```bash
@@ -65,7 +65,7 @@ int32 result
 ``` 
 
 ## Find objects
-Service URL: ```/rapp/rapp_object_recognition/find_objects```
+Service URL: ```/rapp/rapp_object_detection/find_objects```
 
 Service type:
 ```bash
