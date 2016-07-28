@@ -7,3 +7,34 @@ The IP address of this instance is ```155.207.19.229``` and you can invoke any H
 > 155.207.19.229:9001/hop/HOP_SRV_NAME
 
 You can find the HOP service names [here](https://github.com/rapp-project/rapp-platform/wiki/RAPP-HOP-Web-services).
+
+Below are examples of calling deployed services, using `curl` cli:
+
+#### ontology_subclasses_of
+
+```bash
+curl -X POST -d 'json={"ontology_class":"Oven", "recursive": true}' -H "Accept-Token:rapp_token" 155.207.19.229:9001/hop/ontology_subclasses_of
+```
+
+will respond with
+
+```http
+{"results":["http://knowrob.org/kb/knowrob.owl#Oven","http://knowrob.org/kb/knowrob.owl#MicrowaveOven","http://knowrob.org/kb/knowrob.owl#RegularOven","http://knowrob.org/kb/knowrob.owl#ToasterOven"],"error":""}
+```
+
+
+#### face_detection
+
+
+```bash
+curl -v -X POST -F "json={"fast"=true}" -F "file=@lenna.jpg" -H "Accept-Token:rapp_token" 155.207.19.229:9001/hop/face_detection
+```
+
+will respond with
+
+
+```http
+{"faces":[{"up_left_point":{"x":95.0,"y":89.0},"down_right_point":{"x":171.0,"y":165.0}}],"error":""}
+```
+
+You might have to read [these](https://github.com/rapp-project/rapp-platform/tree/master/rapp_web_services/services#service-specifications---request-arguments-and-response-objects) specifications on how to do valid POST requests to the Web Services
