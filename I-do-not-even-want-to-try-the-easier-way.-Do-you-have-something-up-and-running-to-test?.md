@@ -8,7 +8,7 @@ The IP address of this instance is ```155.207.19.229``` and you can invoke any H
 
 You can find the HOP service names [here](https://github.com/rapp-project/rapp-platform/wiki/RAPP-HOP-Web-services). Also since we use authentication you must set a [RAPP Platform application token](https://github.com/rapp-project/rapp-api/tree/master/python#authenticationtokens) if you want to utilize the RAPP Platform API.
 
-Below are examples of calling deployed services, using `curl` cli:
+Below are examples of calling deployed services, using `curl` cli (note that the token is passed as header parameter in the call - in the API case this is done automatically):
 
 #### ontology_subclasses_of
 
