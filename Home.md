@@ -25,7 +25,7 @@ In order to test the created applications in your robot, specialized software mu
   - If you want to create C++ RApps: [**NAO robot Core Agent**](https://github.com/rapp-project/rapp-robot-nao/wiki).
   - If you want to create Python RApps you don't have to install a Core Agent, since [NAOqi](http://doc.aldebaran.com/2-1/naoqi/) uptakes this task.
 
-###3.1. How to... create stand-alone RApps
+###3.1. How to: Create stand-alone RApps
 
 After you have installed the Core Agent in your robot, you can start creating RApps (Robotic Applications). For creating stand-alone robotic applications you only need the RAPP Robot API (C++ or Python).
 
@@ -41,7 +41,7 @@ Two full tutorials on how to create Python RApps for the NAO case follow:
 
 **INPUT NEEDED!**
 
-###3.2. How to... creating RApps that use RAPP Platform functionalities
+###3.2. How to: Create RApps that use RAPP Platform functionalities
 
 For manipulating robots that invoke some of the RAPP Platform functionalities, you must use two APIs: the RAPP Robot API and the RAPP Platform API. The RAPP Platform API is offered in Python, C++ and JS. The documentation for each of the three languages follows:
 - [Python RAPP Platform API - General information](https://github.com/rapp-project/rapp-api/tree/master/python)
@@ -56,7 +56,9 @@ Some RApp full tutorials for the Python language follow:
 - [Remote application for NAO in Python: Use ROS & TLD tracker to approach arbitrary objects (hard)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Use-ROS-&-TLD-tracker-to-approach-arbitrary-objects-(hard))
 - [In-robot application for NAO in Python: Create a cognitive game (hard)](https://github.com/rapp-project/rapp-platform/wiki/In-robot-application-for-NAO-in-Python:-Create-a-cognitive-game-(hard))
 
-###3.3. How to... upload and distribute your RApps.
+###3.3. How to: Upload and distribute your RApps
+
+In order to upload and distribute your RApps you must utilize the [RAPP Store](https://rapp.cloud/). You can read the RAPP Store documentation [**here**](https://rapp.cloud/about/overview).
 
 ##4. RAPP Platform enrichment
 
