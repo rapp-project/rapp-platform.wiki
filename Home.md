@@ -107,7 +107,3 @@ Furthermore, you must be aware of the RAPP Platform multithreading policy, since
 - [Remote application for NAO in Python: Use ROS & TLD tracker to approach arbitrary objects (hard)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Use-ROS-&-TLD-tracker-to-approach-arbitrary-objects-(hard))
 - [In-robot application for NAO in Python: Create a cognitive game (hard)](https://github.com/rapp-project/rapp-platform/wiki/In-robot-application-for-NAO-in-Python:-Create-a-cognitive-game-(hard))
 
-###Troubleshooting
-
-- [RAPP Improvement Center (RIC)](https://github.com/rapp-project/rapp-platform/wiki/Troubleshooting-RAPP-Improvement-Center)
-- [RAPP Platform Web Server](https://github.com/rapp-project/rapp-platform/wiki/Troubleshooting-RAPP-Platform-Web-Server)
