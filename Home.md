@@ -130,6 +130,16 @@ Finally, two full-scale tutorials on how to enrich the RAPP Platfom can be found
 
 ##5. Supporting new robots in the RAPP Ecosystem
 
+In order to support new robots in the RAPP Ecosystem you must create a Core Agent. The main functionalities a Core Agent must do are:
+- Communication with the Store for downloading information and RApps
+- Starting / Terminating RApps
+- Offering the implementation of the Robot API
+
+It is highly suggested to take a closer look at the following publications that explain in depth the various architectural aspects of the RAPP Ecosystem, and specifically the Core Agents:
+- [Reconfigurable control architecture for exploratory robots](http://ieeexplore.ieee.org/document/7219724/)
+- [Distributed, reconfigurable architecture for robot companions exemplified by a voice-mail application](http://ieeexplore.ieee.org/document/7284031/)
+- [Towards an integrated robotics architecture for social inclusion – The RAPP paradigm](http://www.sciencedirect.com/science/article/pii/S1389041716300535)
+- [RAPP: A Robotic-Oriented Ecosystem for Delivering Smart User Empowering Applications for Older People](http://link.springer.com/article/10.1007/s12369-016-0361-z)
 
 
 
