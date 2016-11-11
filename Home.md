@@ -22,12 +22,39 @@ For all the above cases you must have a robot supported by RAPP, either in its p
 
 In order to test the created applications in your robot, specialized software must be installed first, called the Core Agent of each robot (for more information check the [**RAPP Architecture**](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture)). You can find information on how to install this software, by following the below links:
 - For **NAO robot**:
-  - If you want to create C++ RApps: [**NAO robot Core Agent**](https://github.com/rapp-project/rapp-robot-nao/wiki)
-  - If you want to create Python RApps you don't have to install a Core Agent, since NAOQi uptakes this task.
+  - If you want to create C++ RApps: [**NAO robot Core Agent**](https://github.com/rapp-project/rapp-robot-nao/wiki).
+  - If you want to create Python RApps you don't have to install a Core Agent, since [NAOqi](http://doc.aldebaran.com/2-1/naoqi/) uptakes this task.
 
 ###3.1. How to... create stand-alone RApps
 
+After you have installed the Core Agent in your robot, you can start creating RApps (Robotic Applications). For creating stand-alone robotic applications you only need the RAPP Robot API (C++ or Python).
+
+####3.1.1. RAPP Robot API - Python
+
+Concerning the Python RAPP Robot API, RAPP provides a robot-agnostic API which can be found in the following link: [**Python RAPP Robot API**](https://github.com/rapp-project/rapp-robots-api/tree/master/python).
+
+Two full tutorials on how to create Python RApps for the NAO case follow:
+- [Remote application for NAO in Python: Move by speech (easy)](https://github.com/rapp-project/rapp-platform/wiki/Create-a-remote-robotic-application-for-NAO-in-Python-(novice))
+- [In-robot application for NAO in Python: Move by speech (easy)](https://github.com/rapp-project/rapp-platform/wiki/Create-an-in-robot-application-for-NAO-in-Python-(novice))
+
+####3.1.2. RAPP Robot API - C++
+
+**INPUT NEEDED!**
+
 ###3.2. How to... creating RApps that use RAPP Platform functionalities
+
+For manipulating robots that invoke some of the RAPP Platform functionalities, you must use two APIs: the RAPP Robot API and the RAPP Platform API. The RAPP Platform API is offered in Python, C++ and JS. The documentation for each of the three languages follows:
+- [Python RAPP Platform API - General information](https://github.com/rapp-project/rapp-api/tree/master/python)
+- [Python RAPP Platform API - API calls](https://github.com/rapp-project/rapp-api/tree/master/python/RappCloud)
+- [C++ RAPP Platform API - General information](https://github.com/rapp-project/rapp-api/tree/master/cpp)
+- [C++ RAPP Platform API - API calls]() **INPUT NEEDED**
+- [JS RAPP Platform API - General information](https://github.com/rapp-project/rapp-api/tree/master/js)
+- [JS RAPP Platform API - API calls]() **INPUT NEEDED**
+
+Some RApp full tutorials for the Python language follow:
+- [Remote application for NAO in Python: Detect and track QR tags (normal)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Detect-and-track-QR-tags-(normal))
+- [Remote application for NAO in Python: Use ROS & TLD tracker to approach arbitrary objects (hard)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Use-ROS-&-TLD-tracker-to-approach-arbitrary-objects-(hard))
+- [In-robot application for NAO in Python: Create a cognitive game (hard)](https://github.com/rapp-project/rapp-platform/wiki/In-robot-application-for-NAO-in-Python:-Create-a-cognitive-game-(hard))
 
 ###3.3. How to... upload and distribute your RApps.
 
@@ -101,9 +128,6 @@ Furthermore, you must be aware of the RAPP Platform multithreading policy, since
 - [A full RAPP Platform service creation example: Simple addition & RAPP Platform service invocation & testing (advanced)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example-advanced)
 
 #####Robotic applications
-- [Remote application for NAO in Python: Move by speech (easy)](https://github.com/rapp-project/rapp-platform/wiki/Create-a-remote-robotic-application-for-NAO-in-Python-(novice))
-- [In-robot application for NAO in Python: Move by speech (easy)](https://github.com/rapp-project/rapp-platform/wiki/Create-an-in-robot-application-for-NAO-in-Python-(novice))
-- [Remote application for NAO in Python: Detect and track QR tags (normal)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Detect-and-track-QR-tags-(normal))
-- [Remote application for NAO in Python: Use ROS & TLD tracker to approach arbitrary objects (hard)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Use-ROS-&-TLD-tracker-to-approach-arbitrary-objects-(hard))
-- [In-robot application for NAO in Python: Create a cognitive game (hard)](https://github.com/rapp-project/rapp-platform/wiki/In-robot-application-for-NAO-in-Python:-Create-a-cognitive-game-(hard))
+
+
 
