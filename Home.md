@@ -2,6 +2,15 @@
 
 RAPP provides a robot agnostic approach by introducing a middleware stack with added functionalities suitable for different kinds of robots. In this way, developers will be able to utilize a common API ([RAPP Robot API](https://github.com/rapp-project/rapp-robots-api)) in order to access the robot’s sensors and actuators. A number of high level services and functionalities for implementing RApps are also offered by the [RAPP Platform](https://github.com/rapp-project/rapp-platform) and are accessible through the [RAPP Platform API](https://github.com/rapp-project/rapp-api). The [RAPP Platform](https://github.com/rapp-project/rapp-platform) offers a cloud-based solution that lifts the underlying robotic hardware computational and storage limitations and enables advanced machine learning operations, distributed data collection and processing, as well as knowledge sharing among robots. The developed RApps are hosted in the proposed [RAPP Store](https://rapp.cloud/), which is ultimately expected to have an important effect in the robotic application market. The adoption of a common API will provide developers with the versatility needed to address people with different needs, capabilities and expectations, while simultaneously respecting their privacy and autonomy. 
 
+##Get involved!
+
+There are three levels of technical involvement in RAPP:
+- Create robotic applications for a robot already supported by RAPP Ecosystem by using the RAPP Platform API and the RAPP Robot API
+- Enrich the RAPP Platform by introducing new off-the-shelve robotic-oriented functionalities
+- Support a new robot in the RAPP Ecosystem
+
+Below, the necessary documentation, tutorials and examples for each of the involvement levels are presented.
+
 ##Documentation:
 
 ###Theory
