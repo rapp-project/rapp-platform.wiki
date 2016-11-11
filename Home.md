@@ -43,6 +43,9 @@ Two full tutorials on how to create Python RApps for the NAO case follow:
 
 ###3.2. How to: Create RApps that use RAPP Platform functionalities
 
+
+- [What is the RAPP Platform? Why is it useful?](https://github.com/rapp-project/rapp-platform/wiki/What-is-the-RAPP-Platform%3F-Why-is-it-useful%3F)
+
 For manipulating robots that invoke some of the RAPP Platform functionalities, you must use two APIs: the RAPP Robot API and the RAPP Platform API. The RAPP Platform API is offered in Python, C++ and JS. The documentation for each of the three languages follows:
 - [Python RAPP Platform API - General information](https://github.com/rapp-project/rapp-api/tree/master/python)
 - [Python RAPP Platform API - API calls](https://github.com/rapp-project/rapp-api/tree/master/python/RappCloud)
@@ -51,28 +54,7 @@ For manipulating robots that invoke some of the RAPP Platform functionalities, y
 - [JS RAPP Platform API - General information](https://github.com/rapp-project/rapp-api/tree/master/js)
 - [JS RAPP Platform API - API calls]() **INPUT NEEDED**
 
-Some RApp full tutorials for the Python language follow:
-- [Remote application for NAO in Python: Detect and track QR tags (normal)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Detect-and-track-QR-tags-(normal))
-- [Remote application for NAO in Python: Use ROS & TLD tracker to approach arbitrary objects (hard)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Use-ROS-&-TLD-tracker-to-approach-arbitrary-objects-(hard))
-- [In-robot application for NAO in Python: Create a cognitive game (hard)](https://github.com/rapp-project/rapp-platform/wiki/In-robot-application-for-NAO-in-Python:-Create-a-cognitive-game-(hard))
-
-###3.3. How to: Upload and distribute your RApps
-
-In order to upload and distribute your RApps you must utilize the [RAPP Store](https://rapp.cloud/). You can read the RAPP Store documentation [**here**](https://rapp.cloud/about/overview).
-
-##4. RAPP Platform enrichment
-
-In order to enrich the RAPP Platform with new functionalities, you must gain knowledge on the overall RAPP Architecture. In order to do this visit the following link: [**RAPP Architecture & component diagram**](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture). 
-
-Furthermore, you must be aware of the RAPP Platform multithreading policy, since RAPP Platform is meant to be deployed in the cloud. You can find more information here: [**RAPP Multithreading issues**](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Multithreading-issues).
-
-##5. Supporting new robots in the RAPP Ecosystem
-
-###RAPP Web services
- - [General Information](https://github.com/rapp-project/rapp-platform/wiki/HOP-Services---General-Information)
- - [RAPP HOP Web services description](https://github.com/rapp-project/rapp-platform/wiki/RAPP-HOP-Web-services)
-
-###RAPP Nodes
+RAPP Platform functionalities can be utilized by robots via standard web services. The service layer has been developed using HOP consisting of a web server implementation, an http/https server, and the web services developed in Hop.js framework. Web services are executed within forked server-side web workers, each of which can include more than one web services allowing concurrent execution. Currently, the RAPP Platform hosts 27 web services, allowing robot platforms to gain access to the RIC functionalities described previously. The RAPP Platform nodes are fully described below:
  - [RAPP Application Authentication](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Application-Authentication)
  - [RAPP Audio Processing](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Audio-Processing)
  - [RAPP Cognitive Exercise](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Cognitive-Exercise)
@@ -96,17 +78,9 @@ Furthermore, you must be aware of the RAPP Platform multithreading policy, since
  - [RAPP Text-to-speech using Espeak & Mbrola](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Text-to-speech-using-Espeak-&-Mbrola)
  - [RAPP Utilities](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Utilities)
  - [RAPP Weather Reporter](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Weather-Reporter)
+ - [RAPP Object Recognition](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Object-Recognition) - Under development
+ - RAPP Face Recognition - Under development
 
-####RAPP Nodes under development
- - [RAPP Object Recognition](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Object-Recognition)
- - RAPP Face Recognition
-
-###Tutorials / Q&A:
-
-####General - Before the installation
-- [What is the RAPP Platform? Why is it useful?](https://github.com/rapp-project/rapp-platform/wiki/What-is-the-RAPP-Platform%3F-Why-is-it-useful%3F)
-
-####After the installation
 - [How can I set-up the RAPP Platform in my PC?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-set-up-the-RAPP-Platform-in-my-PC%3F)
 - [How do I launch the RAPP Platform?](https://github.com/rapp-project/rapp-platform/wiki/How-do-I-launch-the-RAPP-Platform%3F)
 - [How can I see that everything is working properly?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-see-that-everything-is-working-properly%3F)
@@ -114,7 +88,25 @@ Furthermore, you must be aware of the RAPP Platform multithreading policy, since
 - [I do not want to install RAPP Platform. Is there an easier way to use it?](https://github.com/rapp-project/rapp-platform/wiki/I-do-not-want-to-install-RAPP-Platform.-Is-there-an-easier-way-to-use-it%3F)
 - [I do not even want to try the easier way. Do you have something up and running to test?](https://github.com/rapp-project/rapp-platform/wiki/I-do-not-even-want-to-try-the-easier-way.-Do-you-have-something-up-and-running-to-test%3F)
 
-####Ways to improve rapp-platform
+Some RApp full tutorials for the Python language follow:
+- [Remote application for NAO in Python: Detect and track QR tags (normal)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Detect-and-track-QR-tags-(normal))
+- [Remote application for NAO in Python: Use ROS & TLD tracker to approach arbitrary objects (hard)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Use-ROS-&-TLD-tracker-to-approach-arbitrary-objects-(hard))
+- [In-robot application for NAO in Python: Create a cognitive game (hard)](https://github.com/rapp-project/rapp-platform/wiki/In-robot-application-for-NAO-in-Python:-Create-a-cognitive-game-(hard))
+
+###3.3. How to: Upload and distribute your RApps
+
+In order to upload and distribute your RApps you must utilize the [RAPP Store](https://rapp.cloud/). You can read the RAPP Store documentation [**here**](https://rapp.cloud/about/overview).
+
+##4. RAPP Platform enrichment
+
+In order to enrich the RAPP Platform with new functionalities, you must gain knowledge on the overall RAPP Architecture. In order to do this visit the following link: [**RAPP Architecture & component diagram**](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture). 
+
+Furthermore, you must be aware of the RAPP Platform multithreading policy, since RAPP Platform is meant to be deployed in the cloud. You can find more information here: [**RAPP Multithreading issues**](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Multithreading-issues).
+
+###RAPP Web services
+ - [General Information](https://github.com/rapp-project/rapp-platform/wiki/HOP-Services---General-Information)
+ - [RAPP HOP Web services description](https://github.com/rapp-project/rapp-platform/wiki/RAPP-HOP-Web-services)
+
 - [How can I contribute?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-contribute%3F)
 - [How to create a new RAPP Platform ROS node?](https://github.com/rapp-project/rapp-platform/wiki/How-to-create-a-new-RAPP-Platform-ROS-node%3F)
 - [How to create a HOP service for a ROS service?](https://github.com/rapp-project/rapp-platform/wiki/How-to-create-a-HOP-service-for-a-ROS-service%3F)
@@ -123,13 +115,11 @@ Furthermore, you must be aware of the RAPP Platform multithreading policy, since
 - [How to implement an integration test?](https://github.com/rapp-project/rapp-platform/wiki/How-to-implement-an-integration-test%3F)
 - [Create and authenticate a new RAPP User](https://github.com/rapp-project/rapp-platform/wiki/Create-a-new-RAPP-user)
 
-####Full tutorials
-
-#####RAPP Platform
 - [A full RAPP Platform service creation example: Simple addition (easy)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example)
 - [A full RAPP Platform service creation example: Simple addition & RAPP Platform service invocation & testing (advanced)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example-advanced)
 
-#####Robotic applications
+##5. Supporting new robots in the RAPP Ecosystem
+
 
 
 
