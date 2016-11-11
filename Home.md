@@ -1,8 +1,8 @@
-##RAPP Ecosystem
+##1. RAPP Ecosystem
 
 RAPP provides a robot agnostic approach by introducing a middleware stack with added functionalities suitable for different kinds of robots. In this way, developers will be able to utilize a common API ([RAPP Robot API](https://github.com/rapp-project/rapp-robots-api)) in order to access the robot’s sensors and actuators. A number of high level services and functionalities for implementing RApps are also offered by the [RAPP Platform](https://github.com/rapp-project/rapp-platform) and are accessible through the [RAPP Platform API](https://github.com/rapp-project/rapp-api). The [RAPP Platform](https://github.com/rapp-project/rapp-platform) offers a cloud-based solution that lifts the underlying robotic hardware computational and storage limitations and enables advanced machine learning operations, distributed data collection and processing, as well as knowledge sharing among robots. The developed RApps are hosted in the proposed [RAPP Store](https://rapp.cloud/), which is ultimately expected to have an important effect in the robotic application market. The adoption of a common API will provide developers with the versatility needed to address people with different needs, capabilities and expectations, while simultaneously respecting their privacy and autonomy. 
 
-##Get involved!
+##2. Get involved!
 
 There are three levels of technical involvement in RAPP:
 - Create robotic applications for a robot already supported by RAPP Ecosystem by using the RAPP Platform API and the RAPP Robot API
@@ -11,7 +11,7 @@ There are three levels of technical involvement in RAPP:
 
 Below, the necessary documentation, tutorials and examples for each of the involvement levels are presented.
 
-##Robotic Applications (RApps) development
+##3. Robotic Applications (RApps) development
 
 There are three concepts involved with the creation of robotic applications:
 - Create a stand-alone application to manipulate the robot
@@ -25,19 +25,19 @@ In order to test the created applications in your robot, specialized software mu
   - If you want to create C++ RApps: [**NAO robot Core Agent**](https://github.com/rapp-project/rapp-robot-nao/wiki)
   - If you want to create Python RApps you don't have to install a Core Agent, since NAOQi uptakes this task.
 
-###How to... create stand-alone RApps
+###3.1. How to... create stand-alone RApps
 
-###How to... creating RApps that use RAPP Platform functionalities
+###3.2. How to... creating RApps that use RAPP Platform functionalities
 
-###How to... upload and distribute your RApps.
+###3.3. How to... upload and distribute your RApps.
 
-##RAPP Platform enrichment
+##4. RAPP Platform enrichment
 
 In order to enrich the RAPP Platform with new functionalities, you must gain knowledge on the overall RAPP Architecture. In order to do this visit the following link: [**RAPP Architecture & component diagram**](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture). 
 
 Furthermore, you must be aware of the RAPP Platform multithreading policy, since RAPP Platform is meant to be deployed in the cloud. You can find more information here: [**RAPP Multithreading issues**](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Multithreading-issues).
 
-##Supporting new robots in the RAPP Ecosystem
+##5. Supporting new robots in the RAPP Ecosystem
 
 ###RAPP Web services
  - [General Information](https://github.com/rapp-project/rapp-platform/wiki/HOP-Services---General-Information)
