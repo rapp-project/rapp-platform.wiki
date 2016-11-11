@@ -11,11 +11,15 @@ There are three levels of technical involvement in RAPP:
 
 Below, the necessary documentation, tutorials and examples for each of the involvement levels are presented.
 
-##Documentation:
+##Robotic Applications development
 
-###Theory
- - [RAPP Architecture & component diagram](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture)
- - [RAPP Multithreading issues](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Multithreading-issues)
+##RAPP Platform enrichment
+
+In order to enrich the RAPP Platform with new functionalities, you must gain knowledge on the overall RAPP Architecture. In order to do this visit the following link: [**RAPP Architecture & component diagram**](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture). 
+
+Furthermore, you must be aware of the RAPP Platform multithreading policy, since RAPP Platform is meant to be deployed in the cloud. You can find more information here: [**RAPP Multithreading issues**](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Multithreading-issues).
+
+##Supporting new robots in the RAPP Ecosystem
 
 ###RAPP Web services
  - [General Information](https://github.com/rapp-project/rapp-platform/wiki/HOP-Services---General-Information)
