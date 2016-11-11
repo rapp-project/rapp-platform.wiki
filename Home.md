@@ -11,7 +11,25 @@ There are three levels of technical involvement in RAPP:
 
 Below, the necessary documentation, tutorials and examples for each of the involvement levels are presented.
 
-##Robotic Applications development
+##Robotic Applications (RApps) development
+
+There are three concepts involved with the creation of robotic applications:
+- Create a stand-alone application to manipulate the robot
+- Create an application that uses RAPP Platform web services
+- Upload and distribute your application
+
+For all the above cases you must have a robot supported by RAPP, either in its physical form or in simulation. Right now, the only **consumer** robot supported is [NAO](https://www.ald.softbankrobotics.com/en/cool-robots/nao), by SoftBank robotics.
+
+In order to test the created applications in your robot, specialized software must be installed first, called the Core Agent of each robot (for more information check the [**RAPP Architecture**](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Architecture)). You can find information on how to install this software, by following the below links:
+- For **NAO robot**:
+  - If you want to create C++ RApps: [**NAO robot Core Agent**](https://github.com/rapp-project/rapp-robot-nao/wiki)
+  - If you want to create Python RApps you don't have to install a Core Agent, since NAOQi uptakes this task.
+
+###How to... create stand-alone RApps
+
+###How to... creating RApps that use RAPP Platform functionalities
+
+###How to... upload and distribute your RApps.
 
 ##RAPP Platform enrichment
 
