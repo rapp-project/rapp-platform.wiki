@@ -81,6 +81,7 @@ RAPP Platform functionalities can be utilized by robots via standard web service
  - [RAPP Object Recognition](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Object-Recognition) - Under development
  - RAPP Face Recognition - Under development
 
+In order to check the functionality of your RApps, RAPP Platform must be installed / deployed somewhere. Below you can find several tutorials on how to install it, or instructions to use an already deployed version:
 - [How can I set-up the RAPP Platform in my PC?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-set-up-the-RAPP-Platform-in-my-PC%3F)
 - [How do I launch the RAPP Platform?](https://github.com/rapp-project/rapp-platform/wiki/How-do-I-launch-the-RAPP-Platform%3F)
 - [How can I see that everything is working properly?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-see-that-everything-is-working-properly%3F)
@@ -103,11 +104,19 @@ In order to enrich the RAPP Platform with new functionalities, you must gain kno
 
 Furthermore, you must be aware of the RAPP Platform multithreading policy, since RAPP Platform is meant to be deployed in the cloud. You can find more information here: [**RAPP Multithreading issues**](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Multithreading-issues).
 
-###RAPP Web services
+As you have seen, the front-end of the RAPP Platform are its web services. You can find more information on the Web services below:
  - [General Information](https://github.com/rapp-project/rapp-platform/wiki/HOP-Services---General-Information)
  - [RAPP HOP Web services description](https://github.com/rapp-project/rapp-platform/wiki/RAPP-HOP-Web-services)
 
-- [How can I contribute?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-contribute%3F)
+There are various ways to contribute to RAPP Platform.
+
+ - First of all, you can try our scripts and our services and if you identify any errors, please let us know by [submitting an issue](https://github.com/rapp-project/rapp-platform/issues). We will be happy to help you out!
+
+ - If you want to engage more actively, you can fork our repository into your GitHub account and fix the issue yourself. Then you can create a pull request and we will add your contribution in our code.
+
+ - Finally, if you want to engage further, you can enrich the RAPP Platform with new algorithms, by [creating ROS packages](https://github.com/rapp-project/rapp-platform/wiki/How-to-create-a-new-RAPP-Platform-ROS-node%3F), as well as the [corresponding HOP services](https://github.com/rapp-project/rapp-platform/wiki/How-to-create-a-HOP-service-for-a-ROS-service%3F) and the [API](https://github.com/rapp-project/rapp-platform/wiki/How-to-write-the-API-for-a-HOP-service%3F). Then with a pull request, we will check the code and we will merge your contributions.
+
+In order to follow the third contribution alternative, you should take a look at the following tutorials:
 - [How to create a new RAPP Platform ROS node?](https://github.com/rapp-project/rapp-platform/wiki/How-to-create-a-new-RAPP-Platform-ROS-node%3F)
 - [How to create a HOP service for a ROS service?](https://github.com/rapp-project/rapp-platform/wiki/How-to-create-a-HOP-service-for-a-ROS-service%3F)
 - [How to write the API for a HOP service?](https://github.com/rapp-project/rapp-platform/wiki/How-to-write-the-API-for-a-HOP-service%3F)
@@ -115,6 +124,7 @@ Furthermore, you must be aware of the RAPP Platform multithreading policy, since
 - [How to implement an integration test?](https://github.com/rapp-project/rapp-platform/wiki/How-to-implement-an-integration-test%3F)
 - [Create and authenticate a new RAPP User](https://github.com/rapp-project/rapp-platform/wiki/Create-a-new-RAPP-user)
 
+Finally, two full-scale tutorials on how to enrich the RAPP Platfom can be found below:
 - [A full RAPP Platform service creation example: Simple addition (easy)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example)
 - [A full RAPP Platform service creation example: Simple addition & RAPP Platform service invocation & testing (advanced)](https://github.com/rapp-project/rapp-platform/wiki/A-full-RAPP-Platform-service-creation-example-advanced)
 
