@@ -39,12 +39,19 @@ Two full tutorials on how to create Python RApps for the NAO case follow:
 
 ####3.1.2. RAPP Robot API - C++
 
-**INPUT NEEDED!**
+**INPUT NEEDED! + Tutorials**
 
 ###3.2. How to: Create RApps that use RAPP Platform functionalities
 
-
 - [What is the RAPP Platform? Why is it useful?](https://github.com/rapp-project/rapp-platform/wiki/What-is-the-RAPP-Platform%3F-Why-is-it-useful%3F)
+
+In order to check your RApps, RAPP Platform must be installed / deployed somewhere. Below you can find several tutorials on how to install it, or instructions to use an already deployed version:
+- [How can I set-up the RAPP Platform in my PC?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-set-up-the-RAPP-Platform-in-my-PC%3F)
+- [How do I launch the RAPP Platform?](https://github.com/rapp-project/rapp-platform/wiki/How-do-I-launch-the-RAPP-Platform%3F)
+- [How can I see that everything is working properly?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-see-that-everything-is-working-properly%3F)
+- [Everything is set-up and working! What now?](https://github.com/rapp-project/rapp-platform/wiki/Everything-is-set-up-and-working!-What-now%3F)
+- [I do not want to install RAPP Platform. Is there an easier way to use it?](https://github.com/rapp-project/rapp-platform/wiki/I-do-not-want-to-install-RAPP-Platform.-Is-there-an-easier-way-to-use-it%3F)
+- [I do not even want to try the easier way. Do you have something up and running to test?](https://github.com/rapp-project/rapp-platform/wiki/I-do-not-even-want-to-try-the-easier-way.-Do-you-have-something-up-and-running-to-test%3F)
 
 For manipulating robots that invoke some of the RAPP Platform functionalities, you must use two APIs: the RAPP Robot API and the RAPP Platform API. The RAPP Platform API is offered in Python, C++ and JS. The documentation for each of the three languages follows:
 - [Python RAPP Platform API - General information](https://github.com/rapp-project/rapp-api/tree/master/python)
@@ -81,18 +88,14 @@ RAPP Platform functionalities can be utilized by robots via standard web service
  - [RAPP Object Recognition](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Object-Recognition) - Under development
  - RAPP Face Recognition - Under development
 
-In order to check the functionality of your RApps, RAPP Platform must be installed / deployed somewhere. Below you can find several tutorials on how to install it, or instructions to use an already deployed version:
-- [How can I set-up the RAPP Platform in my PC?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-set-up-the-RAPP-Platform-in-my-PC%3F)
-- [How do I launch the RAPP Platform?](https://github.com/rapp-project/rapp-platform/wiki/How-do-I-launch-the-RAPP-Platform%3F)
-- [How can I see that everything is working properly?](https://github.com/rapp-project/rapp-platform/wiki/How-can-I-see-that-everything-is-working-properly%3F)
-- [Everything is set-up and working! What now?](https://github.com/rapp-project/rapp-platform/wiki/Everything-is-set-up-and-working!-What-now%3F)
-- [I do not want to install RAPP Platform. Is there an easier way to use it?](https://github.com/rapp-project/rapp-platform/wiki/I-do-not-want-to-install-RAPP-Platform.-Is-there-an-easier-way-to-use-it%3F)
-- [I do not even want to try the easier way. Do you have something up and running to test?](https://github.com/rapp-project/rapp-platform/wiki/I-do-not-even-want-to-try-the-easier-way.-Do-you-have-something-up-and-running-to-test%3F)
-
 Some RApp full tutorials for the Python language follow:
 - [Remote application for NAO in Python: Detect and track QR tags (normal)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Detect-and-track-QR-tags-(normal))
 - [Remote application for NAO in Python: Use ROS & TLD tracker to approach arbitrary objects (hard)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Use-ROS-&-TLD-tracker-to-approach-arbitrary-objects-(hard))
 - [In-robot application for NAO in Python: Create a cognitive game (hard)](https://github.com/rapp-project/rapp-platform/wiki/In-robot-application-for-NAO-in-Python:-Create-a-cognitive-game-(hard))
+
+Some full tutorials for the C++ language follow:
+
+**INPUT NEEDED**
 
 ###3.3. How to: Upload and distribute your RApps
 
