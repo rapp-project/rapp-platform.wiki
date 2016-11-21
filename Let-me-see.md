@@ -6,14 +6,12 @@ Most of the robots, that are designed to interact with people, are equipped with
 
 Simple, yes useful, application using vision module could be color recognition app. Person puts an object in front of a robot and, after image acquisition, robot recognizes dominant color and tells its name. We will be using OpenCV library to accomplish the task.
 
-[[images/cpp_samples/hue_scale.png]]
-
 The algorithm is rather short and easy to understand:
 * capture image
 * convert it to `cv::Mat` representation
 * convert image to HSV color space
 * cut middle part to further analysis
-* calculate number of pixels for each of the color ranges
+* calculate number of pixels for each of the color ranges (see also hue scale diagram below)
   * H <= 18 - Red
   * H <= 40 - Orange
   * H <= 69 - Yellow
@@ -22,6 +20,8 @@ The algorithm is rather short and easy to understand:
   * H <= 318 - Violet
   * H <= 360 - Red
 * tell the name of the color
+
+[[images/cpp_samples/hue_scale.png|hue scale]]
 
 ### Coding time!
 
