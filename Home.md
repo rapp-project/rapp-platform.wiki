@@ -62,9 +62,9 @@ For manipulating robots that invoke some of the RAPP Platform functionalities, y
 - [Python RAPP Platform API - General information](https://github.com/rapp-project/rapp-api/tree/master/python)
 - [Python RAPP Platform API - API calls](https://github.com/rapp-project/rapp-api/tree/master/python/RappCloud)
 - [C++ RAPP Platform API - General information](https://github.com/rapp-project/rapp-api/tree/master/cpp)
-- [C++ RAPP Platform API - API calls]() **INPUT NEEDED**
+- [C++ RAPP Platform API - API calls](https://github.com/rapp-project/rapp-api/blob/cpp_dev/cpp/DOCUMENTATION.md)
 - [JS RAPP Platform API - General information](https://github.com/rapp-project/rapp-api/tree/master/js)
-- [JS RAPP Platform API - API calls]() **INPUT NEEDED**
+- [JS RAPP Platform API - API calls](https://github.com/rapp-project/rapp-api/blob/js/js/includes/README.md)
 
 RAPP Platform functionalities can be utilized by robots via standard web services. The service layer has been developed using HOP consisting of a web server implementation, an http/https server, and the web services developed in Hop.js framework. Web services are executed within forked server-side web workers, each of which can include more than one web services allowing concurrent execution. Currently, the RAPP Platform hosts 27 web services, allowing robot platforms to gain access to the RIC functionalities described previously. The RAPP Platform nodes are fully described below:
  - [RAPP Application Authentication](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Application-Authentication)
@@ -98,9 +98,7 @@ Some RApp full tutorials for the Python language follow:
 - [Remote application for NAO in Python: Use ROS & TLD tracker to approach arbitrary objects (hard)](https://github.com/rapp-project/rapp-platform/wiki/Remote-application-for-NAO-in-Python:-Use-ROS-&-TLD-tracker-to-approach-arbitrary-objects-(hard))
 - [In-robot application for NAO in Python: Create a cognitive game (hard)](https://github.com/rapp-project/rapp-platform/wiki/In-robot-application-for-NAO-in-Python:-Create-a-cognitive-game-(hard))
 
-Some full tutorials for the C++ language follow:
-
-**INPUT NEEDED**
+Some full tutorials for the C++ language can be found [**here**](https://github.com/ortelio/rapp_beginner_tutorials/tree/master/cpp).
 
 ###3.3. How to: Upload and distribute your RApps
 
