@@ -39,7 +39,12 @@ Two full tutorials on how to create Python RApps for the NAO case follow:
 
 ####3.1.2. RAPP Robot API - C++
 
-**INPUT NEEDED! + Tutorials**
+Robot-agnostic API is available also for C++ developers. Code documentation can be found in [**C++ API repository**](https://github.com/rapp-project/rapp-robots-api/tree/master/cpp).
+
+Following tutorials are prepared to guide developers through the process of creating new RApps.
+- [[Creating new C++ Rapp]] - download and compile API packages, prepare new RApp template.
+- [[Talk to me]] - number guessing game as an example of robot communication module.
+- [[Let me see]] - recognize dominant color on the image; shows how to use robot vision module and convert images back and forth between `rapp::object::picture` and OpenCV format.
 
 ###3.2. How to: Create RApps that use RAPP Platform functionalities
 
