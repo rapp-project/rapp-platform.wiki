@@ -6,6 +6,8 @@ Most of the robots, that are designed to interact with people, are equipped with
 
 Simple, yes useful, application using vision module could be color recognition app. Person puts an object in front of a robot and, after image acquisition, robot recognizes dominant color and tells its name. We will be using OpenCV library to accomplish the task.
 
+[[images/cpp_samples/hue_range.png]]
+
 The algorithm is rather short and easy to understand:
 * capture image
 * convert it to `cv::Mat` representation
