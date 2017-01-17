@@ -63,8 +63,8 @@ For manipulating robots that invoke some of the RAPP Platform functionalities, y
 - [Python RAPP Platform API - API calls](https://github.com/rapp-project/rapp-api/tree/master/python/RappCloud)
 - [C++ RAPP Platform API - General information](https://github.com/rapp-project/rapp-api/tree/master/cpp)
 - [C++ RAPP Platform API - API calls](https://github.com/rapp-project/rapp-api/blob/cpp_dev/cpp/DOCUMENTATION.md)
-- [JS RAPP Platform API - General information](https://github.com/rapp-project/rapp-api/tree/master/js)
-- [JS RAPP Platform API - API calls](https://github.com/rapp-project/rapp-api/blob/js/js/includes/README.md)
+- [JS RAPP Platform API - General information](https://github.com/rapp-project/rapp-api-js/tree/js/js)
+- [JS RAPP Platform API - API calls](https://github.com/rapp-project/rapp-api-js/blob/js/js/lib/README.md)
 
 RAPP Platform functionalities can be utilized by robots via standard web services. The service layer has been developed using HOP consisting of a web server implementation, an http/https server, and the web services developed in Hop.js framework. Web services are executed within forked server-side web workers, each of which can include more than one web services allowing concurrent execution. Currently, the RAPP Platform hosts 27 web services, allowing robot platforms to gain access to the RIC functionalities described previously. The RAPP Platform nodes are fully described below:
  - [RAPP Application Authentication](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Application-Authentication)
