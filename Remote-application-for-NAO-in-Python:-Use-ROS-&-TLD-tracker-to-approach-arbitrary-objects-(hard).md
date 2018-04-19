@@ -4,18 +4,18 @@ In this application we will track an object using the NAO front camera and the [
 
 Thus for this tutorial we will need:
 - A real NAO robot
-- the NaoQi Python libraries
+- the NAOqi Python libraries
 - the rapp-robots-api GitHub repository
 - the OpenTLD GitHub repository
 - the PANDORA OpenTLD wrapper
 - ROS Indigo installed
-- ROS packages for NaoQi
+- ROS packages for NAOqi
 
 This application's code can be found [here](https://github.com/rapp-project/rapps-nao/tree/master/3.track_object_TLD/tld_tracker_nao) in the form of a ROS package.
 
 ##Preparation
 
-####Setup the NaoQi Python libraries
+####Setup the NAOqi Python libraries
 
 Check [here](https://github.com/rapp-project/rapp-platform/wiki/Create-a-remote-robotic-application-for-NAO-in-Python-(novice)#naoqi-python-libraries-setup) for details.
 
@@ -23,11 +23,11 @@ Check [here](https://github.com/rapp-project/rapp-platform/wiki/Create-a-remote-
 
 Check [here](https://github.com/rapp-project/rapp-platform/wiki/Create-a-remote-robotic-application-for-NAO-in-Python-(novice)#rapp-robots-api-libraries-setup) for details.
 
-####Install ROS Indigo and ROS packages for NaoQi
+####Install ROS Indigo and ROS packages for NAOqi
 
 The installation procedure can be found [here](http://wiki.ros.org/indigo/Installation/Ubuntu) for the Ubuntu 14.04 distribution.
 
-After ROS installation, install the NaoQi ROS packages by:
+After ROS installation, install the NAOqi ROS packages by:
 
 ```bash
 sudo apt-get install ros-indigo-naoqi-*
