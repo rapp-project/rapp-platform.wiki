@@ -103,15 +103,14 @@ inner_word = ''
 if res['error'] == None:
     word = res['word']
 
+# The motors must be enabled for NAO to move
+rh.motion.enableMotors()
+
 # Check which command was dictated by the human
 if word == 'sit':
-    # The motors must be enabled for NAO to move
-    rh.motion.enableMotors()
     # NAO sits with 75% of its maximum speed
     rh.humanoid_motion.goToPosture('Sit', 0.75)
 elif word == 'get up':
-    # The motors must be enabled for NAO to move
-    rh.motion.enableMotors()
     # NAO stands with 75% of its maximum speed
     rh.humanoid_motion.goToPosture('Stand', 0.75)
 else:
