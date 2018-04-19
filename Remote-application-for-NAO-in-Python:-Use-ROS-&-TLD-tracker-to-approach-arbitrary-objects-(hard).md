@@ -40,8 +40,7 @@ Initially, a ```catkin_repository``` must be created and the ROS packages cloned
 
 ```bash
 # Create the proper folders
-mkdir -p ~/rapp_nao/rapps && cd ~/rapp_nao/rapps
-mkdir -p rapp_catkin_ws/src && cd rapp_catkin_ws/src
+mkdir -p ~/rapp_nao/rapps/rapp_catkin_ws/src && cd ~/rapp_nao/rapps/rapp_catkin_ws/src
 # Initialize the Catkin workspace
 catkin_init_workspace
 # Clone the OpenTLD and PANDORA TLD packages
